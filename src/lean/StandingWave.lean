@@ -5,5 +5,5 @@ Authors: Wayne Brassem
 -/
 
 import StandingWave.CausalDistance
-import StandingWave.WavePropagation
+import StandingWave.JointModes
 import StandingWave.WavePropagation
