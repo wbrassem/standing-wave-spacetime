@@ -3,8 +3,11 @@ version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["StandingWave"]
 
+# Retain traditional Lean module conventions.
+allowNonModules = true
+
 [leanOptions]
-pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+pp.unicode.fun = true
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3

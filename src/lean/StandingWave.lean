@@ -7,3 +7,4 @@ Authors: Wayne Brassem
 import StandingWave.CausalDistance
 import StandingWave.JointModes
 import StandingWave.WavePropagation
+import StandingWave.EvolutionAnalysis
