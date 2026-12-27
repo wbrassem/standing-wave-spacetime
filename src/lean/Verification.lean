@@ -134,3 +134,88 @@ example : (symmetric_network_midpoint_update
 example (h : ℝ) (hh : h ≠ 0) :
     (symmetric_network_midpoint_update exampleChain 1 h exampleInitial 2).p ≠ 0 :=
   exampleCayleyAtStep_two_hop_nonzero h hh
+
+/-! ## Complex representation and conservation -/
+
+section ComplexRegression
+
+variable {V : Type*} [Fintype V]
+
+example (X : OscillatorConfiguration V) :
+    (oscillator_configuration_complex_equiv V).symm
+      (oscillator_configuration_complex_equiv V X) = X :=
+  (oscillator_configuration_complex_equiv V).symm_apply_apply X
+
+example (net : OscillatorNetwork V) (κ : ℝ) (X : ℝ → OscillatorConfiguration V) :
+    (∀ t, network_generator_evolution_at net κ X t) ↔
+      ∀ t, network_schrodinger_at net κ
+        (fun s => oscillator_configuration_complex_equiv V (X s)) t :=
+  network_generator_evolution_iff_schrodinger net κ X
+
+example (net : OscillatorNetwork V) (κ : ℝ) (φ : ℝ → V → ℂ)
+    (hs : ∀ t, network_schrodinger_at net κ φ t) (t : ℝ) :
+    (∑ v, Complex.normSq (φ t v)) = ∑ v, Complex.normSq (φ 0 v) :=
+  network_schrodinger_normSq_conserved net κ φ hs 0 t
+
+example (net : OscillatorNetwork V) (κ : ℝ) (a : V → ℂ)
+    (ha : ∀ v, complex_network_adjacency net a v = 0) (t : ℝ) :
+    network_schrodinger_at net κ
+      (fun s v => Complex.exp ((s : ℂ) * (-Complex.I)) * a v) t :=
+  network_schrodinger_adjacency_kernel_mode net κ a ha t
+
+end ComplexRegression
+
+/-! ## Interference and phase -/
+
+example (z : ℂ) :
+    Complex.normSq (z + z) = 4 * oscillator_magnitude_sq
+      (oscillator_complex_equiv.symm z) := by
+  rw [complex_interference_constructive, ← oscillator_complex_normSq,
+    Equiv.apply_symm_apply]
+
+example (t : ℝ) :
+    ChainInterference.signal 1 t 1 + ChainInterference.signal (-1) t 1 = 0 :=
+  ChainInterference.persistent_node t
+
+example (x y : ℝ) (z : ℂ) :
+    Complex.normSq (cayleyPhase x * (cayleyPhase y * z)) = Complex.normSq z := by
+  rw [cayleyPhase_preserves_normSq, cayleyPhase_preserves_normSq]
+
+example (h ω : ℝ) (z w : ℂ)
+    (hs : w - z = (h : ℂ) * (-Complex.I * (ω : ℂ)) * ((z + w) / 2)) :
+    Complex.normSq w = Complex.normSq z := by
+  rw [(cayleyPhase_frequency_midpoint_iff h ω z w).mpr hs,
+    cayleyPhase_preserves_normSq]
+
+/-! ## Two vertices and finite subdivision -/
+
+section SubdivisionRegression
+
+open StandingWave.TwoVertexComparison
+
+example (h : ℝ) : endpoint h = trajectory (Real.arctan h) :=
+  endpoint_eq_trajectory_arctan h
+
+example : trajectory Real.pi ≠ endpoint Real.pi := by
+  intro heq
+  have h := target_strict_gap_at_pi
+  rw [heq] at h
+  exact (lt_irrefl _) h
+
+example (δ : ℝ) :
+    complex_network_midpoint network 1 δ initial (stepState δ 1) := by
+  have hs := stepState_succ δ 0
+  rw [stepState_zero] at hs
+  exact hs
+
+/-- At elapsed parameter one, twenty equal steps guarantee an absolute
+target error below one thousandth. -/
+example :
+    |Complex.normSq (stepState (1 / 20) 20 1) - Complex.normSq (trajectory 1 1)| <
+      1 / 1000 := by
+  have h := subdivided_target_within 1 (1 / 1000) 20
+    (by norm_num) (by norm_num) (by norm_num)
+  norm_num at h ⊢
+  exact h
+
+end SubdivisionRegression

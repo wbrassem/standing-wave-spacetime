@@ -95,3 +95,79 @@ Quot.sound. The print commands report dependencies without enforcing a policy.
 /-! ## Exact three-vertex response -/
 
 #print axioms StandingWave.exampleCayleyAtStep_nonlocal_response
+
+/-! ## Complex fields and generator identities -/
+
+#print axioms StandingWave.oscillator_complex_normSq
+#print axioms StandingWave.oscillator_configuration_complex_normSq_sum
+#print axioms StandingWave.symmetric_network_generator_complex
+#print axioms StandingWave.complex_network_adjacency_self_adjoint
+#print axioms StandingWave.complex_network_coupling_self_adjoint
+#print axioms StandingWave.complex_network_generator_skew_adjoint
+
+/-! ## Continuous evolution and conservation -/
+
+#print axioms StandingWave.network_generator_evolution_iff_schrodinger
+#print axioms StandingWave.network_schrodinger_inner_conserved
+#print axioms StandingWave.network_schrodinger_normSq_conserved
+#print axioms StandingWave.network_generator_evolution_magnitude_sq_conserved
+#print axioms StandingWave.network_schrodinger_eigenmode
+#print axioms StandingWave.network_schrodinger_adjacency_kernel_mode
+
+/-! ## Superposition and phase -/
+
+#print axioms StandingWave.network_schrodinger_at.add
+#print axioms StandingWave.network_superposition_normSq_off_cancelled_vertex
+#print axioms StandingWave.complex_interference_phase_weighted
+#print axioms StandingWave.complex_interference_half_angle
+#print axioms StandingWave.oscillator_interference_phase
+
+/-! ## Three-vertex interference -/
+
+#print axioms StandingWave.ChainInterference.signal_solves
+#print axioms StandingWave.ChainInterference.initial_sources
+#print axioms StandingWave.ChainInterference.combined_solves
+#print axioms StandingWave.ChainInterference.persistent_node
+#print axioms StandingWave.ChainInterference.nontrivial_cancellation
+
+/-! ## Coupling independence on the chain -/
+
+#print axioms StandingWave.exampleChain_antisymmetric_kernel
+#print axioms StandingWave.exampleChain_coupling_independent_mode
+
+/-! ## Scalar Cayley phase -/
+
+#print axioms StandingWave.cayleyPhase_normSq
+#print axioms StandingWave.cayleyPhase_preserves_normSq
+#print axioms StandingWave.cayleyPhase_frequency_midpoint_iff
+#print axioms StandingWave.cayleyPhase_eq_exp
+#print axioms StandingWave.cayleyPhaseAngle_div_tendsto
+#print axioms StandingWave.cayleyEvolution_hasDerivAt_zero
+
+/-! ## Network midpoint modes -/
+
+#print axioms StandingWave.complex_network_cayley_eigenmode
+#print axioms StandingWave.complex_network_midpoint_add
+#print axioms StandingWave.complex_network_cayley_two_modes
+
+/-! ## Two-vertex comparison -/
+
+#print axioms StandingWave.TwoVertexComparison.trajectory_zero
+#print axioms StandingWave.TwoVertexComparison.trajectory_solves
+#print axioms StandingWave.TwoVertexComparison.endpoint_solves
+#print axioms StandingWave.TwoVertexComparison.endpoint_eq_trajectory_arctan
+#print axioms StandingWave.TwoVertexComparison.trajectory_source_normSq
+#print axioms StandingWave.TwoVertexComparison.trajectory_target_normSq
+#print axioms StandingWave.TwoVertexComparison.endpoint_source_normSq
+#print axioms StandingWave.TwoVertexComparison.endpoint_target_normSq
+#print axioms StandingWave.TwoVertexComparison.both_totals_one
+#print axioms StandingWave.TwoVertexComparison.target_strict_gap_at_pi
+
+/-! ## Finite subdivision -/
+
+#print axioms StandingWave.TwoVertexComparison.stepState_zero
+#print axioms StandingWave.TwoVertexComparison.stepState_succ
+#print axioms StandingWave.TwoVertexComparison.subdivided_target_normSq
+#print axioms StandingWave.TwoVertexComparison.effectiveTime_error
+#print axioms StandingWave.TwoVertexComparison.subdivided_target_error
+#print axioms StandingWave.TwoVertexComparison.subdivided_target_within
