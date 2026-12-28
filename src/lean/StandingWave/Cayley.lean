@@ -9,5 +9,6 @@ import StandingWave.Cayley.CayleyExpansion
 import StandingWave.Cayley.CayleyAnalysis
 import StandingWave.Cayley.CayleyPhase
 import StandingWave.Cayley.CayleyEigenmode
+import StandingWave.Cayley.MidpointCorrespondence
 
 /-! # Cayley modules of StandingWave -/

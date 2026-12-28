@@ -171,3 +171,11 @@ Quot.sound. The print commands report dependencies without enforcing a policy.
 #print axioms StandingWave.TwoVertexComparison.effectiveTime_error
 #print axioms StandingWave.TwoVertexComparison.subdivided_target_error
 #print axioms StandingWave.TwoVertexComparison.subdivided_target_within
+
+/-! ## Real and complex midpoint correspondence -/
+
+#print axioms StandingWave.oscillator_configuration_complex_midpoint
+#print axioms StandingWave.complex_network_midpoint_iff_real
+#print axioms StandingWave.complex_network_midpoint_iff_update
+#print axioms StandingWave.complex_network_midpoint_existsUnique
+#print axioms StandingWave.complex_network_midpoint_conserves

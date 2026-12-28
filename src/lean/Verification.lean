@@ -219,3 +219,20 @@ example :
   exact h
 
 end SubdivisionRegression
+
+/-! ## The explicit two-vertex endpoints agree with the general update. -/
+
+section MidpointCorrespondenceRegression
+
+open StandingWave.TwoVertexComparison
+
+example (h : ℝ) :
+    endpoint h = complex_network_midpoint_update network 1 h initial :=
+  (complex_network_midpoint_iff_update network 1 h initial (endpoint h)).mp
+    (endpoint_solves h)
+
+example (δ : ℝ) (k : ℕ) :
+    stepState δ (k + 1) = complex_network_midpoint_update network 1 δ (stepState δ k) :=
+  (complex_network_midpoint_iff_update network 1 δ _ _).mp (stepState_succ δ k)
+
+end MidpointCorrespondenceRegression

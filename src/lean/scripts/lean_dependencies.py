@@ -15,7 +15,7 @@ GROUPS = {
     "Oscillators, interactions and local mixing":
         "Oscillator Coupling Locality JointModes CausalDistance ConfigurationAlgebra LocalMixing MixingPaths",
     "Generator, midpoint and series estimates":
-        "NetworkGenerator GeneratorAnalysis MidpointEvolution CayleyExpansion CayleyAnalysis ThreeVertexExample",
+        "NetworkGenerator GeneratorAnalysis MidpointEvolution MidpointCorrespondence CayleyExpansion CayleyAnalysis ThreeVertexExample",
     "Complex fields and mode evolution":
         "ComplexRepresentation ComplexGenerator ComplexAdjoint SchrodingerCorrespondence SchrodingerEigenmode ComplexConservation ComplexInterference PhaseInterference CayleyPhase CayleyEigenmode",
     "Interference and subdivision examples":
