@@ -2,6 +2,8 @@
 
 This repository contains the LaTeX source, figures, and simulation code for the *Discrete Standing Wave Spacetime* paper.
 
+The [StandingWave Lean library](src/lean/README.md) contains the machine-checked mathematics of finite oscillator networks. Its build instructions and license are independent of the paper and simulations.
+
 ---
 
 ## 🛠️ Canonical Build

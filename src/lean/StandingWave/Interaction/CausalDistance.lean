@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.Locality
+import StandingWave.Core.Locality
 
 /-!
 # Structural Reachability, Hop Distance, and Bounded Propagation
@@ -14,7 +14,7 @@ relational locality in a fixed oscillator network.
 
 Building on the oscillator configurations, admissible local
 interactions, and finite event histories defined in
-`StandingWave.Locality`, it develops structural connectivity,
+`StandingWave.Core.Locality`, it develops structural connectivity,
 a derived extended hop metric, and finite-event bounds on
 the propagation of configuration differences.
 

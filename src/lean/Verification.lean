@@ -1,0 +1,238 @@
+/-
+Copyright (c) 2026 Wayne Brassem. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wayne Brassem
+-/
+
+import StandingWave
+
+/-!
+# StandingWave regression examples
+
+Run this file from the Lean project directory with `lake env lean Verification.lean`.
+Each example must elaborate against the public interface. Keep this file outside
+the production import tree. Logical dependencies are reported separately in
+`AxiomAudit.lean`.
+-/
+
+open StandingWave
+
+/-! ## Rotation group and its matrix representation -/
+
+example (r₁ r₂ : NormalizedRotation) :
+    r₁ * r₂ = r₂ * r₁ := by
+  exact mul_comm r₁ r₂
+
+example (r : NormalizedRotation) :
+    r⁻¹ * r = 1 := by
+  exact inv_mul_cancel r
+
+example (r₁ r₂ r₃ : NormalizedRotation) :
+    (r₁ * r₂) * r₃ = r₁ * (r₂ * r₃) := by
+  exact mul_assoc r₁ r₂ r₃
+
+example (r₁ r₂ : NormalizedRotation) :
+    normalized_rotation_equiv_so2 (r₁ * r₂) =
+      normalized_rotation_equiv_so2 r₁ *
+        normalized_rotation_equiv_so2 r₂ := by
+  exact normalized_rotation_equiv_so2.map_mul r₁ r₂
+
+example :
+    normalized_rotation_equiv_so2 (1 : NormalizedRotation) =
+      1 := by
+  exact normalized_rotation_equiv_so2.map_one
+
+example (r : NormalizedRotation) :
+    normalized_rotation_equiv_so2 r⁻¹ =
+      (normalized_rotation_equiv_so2 r)⁻¹ := by
+  exact normalized_rotation_equiv_so2.map_inv r
+
+/-! ## Complete and partial transfer of quadratic magnitude -/
+
+example :
+    let r : NormalizedRotation :=
+      ⟨0, 1, by norm_num⟩
+    let A : OscillatorState := ⟨1, 0⟩
+    let B : OscillatorState := ⟨0, 0⟩
+    let output := mix_oscillators r (A, B)
+    oscillator_magnitude_sq output.1 = 0 ∧
+      oscillator_magnitude_sq output.2 = 1 ∧
+      combined_magnitude_sq output.1 output.2 =
+        combined_magnitude_sq A B := by
+  norm_num [mix_oscillators, oscillator_magnitude_sq,
+    combined_magnitude_sq]
+
+example :
+    let r : NormalizedRotation :=
+      ⟨3 / 5, 4 / 5, by norm_num⟩
+    let A : OscillatorState := ⟨1, 0⟩
+    let B : OscillatorState := ⟨0, 0⟩
+    let output := mix_oscillators r (A, B)
+    oscillator_magnitude_sq output.1 = 9 / 25 ∧
+      oscillator_magnitude_sq output.2 = 16 / 25 ∧
+      combined_magnitude_sq output.1 output.2 =
+        combined_magnitude_sq A B := by
+  norm_num [mix_oscillators, oscillator_magnitude_sq,
+    combined_magnitude_sq]
+
+/-! ## Composition of interactions -/
+
+example (F G H : OscillatorInteraction) :
+    (F * G) * H = F * (G * H) := by
+  exact mul_assoc F G H
+
+/-!
+## Two distinct entry flips
+
+Flipping the lower-right entry and then the upper-right entry negates the
+second column. Separability returns even though the final matrix changes.
+-/
+
+section DoubleFlipExperiment
+
+private noncomputable def walkM : JointModeState :=
+  !![4, 6; 2, 3]
+
+private noncomputable def walkAfterD : JointModeState :=
+  joint_mode_flip_at (1, 1) walkM
+
+private noncomputable def walkAfterDB : JointModeState :=
+  joint_mode_flip_at (0, 1) walkAfterD
+
+private theorem initial_det : Matrix.det walkM = 0 := by
+  norm_num [Matrix.det_fin_two, walkM]
+
+private theorem first_flip_det : Matrix.det walkAfterD = -24 := by
+  norm_num [Matrix.det_fin_two, walkAfterD, joint_mode_flip_at, walkM]
+
+example : Matrix.det walkAfterDB = 0 := by
+  norm_num [Matrix.det_fin_two, walkAfterDB, walkAfterD, joint_mode_flip_at, walkM]
+
+private theorem initial_separable : joint_mode_separable walkM :=
+  (joint_mode_separable_iff_det_eq_zero walkM).2 initial_det
+
+example : ¬ joint_mode_separable walkAfterD := by
+  rw [joint_mode_separable_iff_det_eq_zero, first_flip_det]
+  norm_num
+
+example : joint_mode_separable walkAfterDB :=
+  (joint_mode_double_flip_separable_iff walkM (1, 1) (0, 1)).2 initial_separable
+
+example : walkAfterDB ≠ walkM := by
+  intro h
+  have hb := congrArg (fun M : JointModeState => M 0 1) h
+  norm_num [walkAfterDB, walkAfterD, joint_mode_flip_at, walkM] at hb
+
+end DoubleFlipExperiment
+
+/-! ## The public midpoint update on the three-vertex chain -/
+
+example : (symmetric_network_midpoint_update
+    exampleChain 1 1 exampleInitial 2).q = (-24 : ℝ) / 205 :=
+  exampleCayley_two_hop_response
+
+example (h : ℝ) (hh : h ≠ 0) :
+    (symmetric_network_midpoint_update exampleChain 1 h exampleInitial 2).p ≠ 0 :=
+  exampleCayleyAtStep_two_hop_nonzero h hh
+
+/-! ## Complex representation and conservation -/
+
+section ComplexRegression
+
+variable {V : Type*} [Fintype V]
+
+example (X : OscillatorConfiguration V) :
+    (oscillator_configuration_complex_equiv V).symm
+      (oscillator_configuration_complex_equiv V X) = X :=
+  (oscillator_configuration_complex_equiv V).symm_apply_apply X
+
+example (net : OscillatorNetwork V) (κ : ℝ) (X : ℝ → OscillatorConfiguration V) :
+    (∀ t, network_generator_evolution_at net κ X t) ↔
+      ∀ t, network_schrodinger_at net κ
+        (fun s => oscillator_configuration_complex_equiv V (X s)) t :=
+  network_generator_evolution_iff_schrodinger net κ X
+
+example (net : OscillatorNetwork V) (κ : ℝ) (φ : ℝ → V → ℂ)
+    (hs : ∀ t, network_schrodinger_at net κ φ t) (t : ℝ) :
+    (∑ v, Complex.normSq (φ t v)) = ∑ v, Complex.normSq (φ 0 v) :=
+  network_schrodinger_normSq_conserved net κ φ hs 0 t
+
+example (net : OscillatorNetwork V) (κ : ℝ) (a : V → ℂ)
+    (ha : ∀ v, complex_network_adjacency net a v = 0) (t : ℝ) :
+    network_schrodinger_at net κ
+      (fun s v => Complex.exp ((s : ℂ) * (-Complex.I)) * a v) t :=
+  network_schrodinger_adjacency_kernel_mode net κ a ha t
+
+end ComplexRegression
+
+/-! ## Interference and phase -/
+
+example (z : ℂ) :
+    Complex.normSq (z + z) = 4 * oscillator_magnitude_sq
+      (oscillator_complex_equiv.symm z) := by
+  rw [complex_interference_constructive, ← oscillator_complex_normSq,
+    Equiv.apply_symm_apply]
+
+example (t : ℝ) :
+    ChainInterference.signal 1 t 1 + ChainInterference.signal (-1) t 1 = 0 :=
+  ChainInterference.persistent_node t
+
+example (x y : ℝ) (z : ℂ) :
+    Complex.normSq (cayleyPhase x * (cayleyPhase y * z)) = Complex.normSq z := by
+  rw [cayleyPhase_preserves_normSq, cayleyPhase_preserves_normSq]
+
+example (h ω : ℝ) (z w : ℂ)
+    (hs : w - z = (h : ℂ) * (-Complex.I * (ω : ℂ)) * ((z + w) / 2)) :
+    Complex.normSq w = Complex.normSq z := by
+  rw [(cayleyPhase_frequency_midpoint_iff h ω z w).mpr hs,
+    cayleyPhase_preserves_normSq]
+
+/-! ## Two vertices and finite subdivision -/
+
+section SubdivisionRegression
+
+open StandingWave.TwoVertexComparison
+
+example (h : ℝ) : endpoint h = trajectory (Real.arctan h) :=
+  endpoint_eq_trajectory_arctan h
+
+example : trajectory Real.pi ≠ endpoint Real.pi := by
+  intro heq
+  have h := target_strict_gap_at_pi
+  rw [heq] at h
+  exact (lt_irrefl _) h
+
+example (δ : ℝ) :
+    complex_network_midpoint network 1 δ initial (stepState δ 1) := by
+  have hs := stepState_succ δ 0
+  rw [stepState_zero] at hs
+  exact hs
+
+/-- At elapsed parameter one, twenty equal steps guarantee an absolute
+target error below one thousandth. -/
+example :
+    |Complex.normSq (stepState (1 / 20) 20 1) - Complex.normSq (trajectory 1 1)| <
+      1 / 1000 := by
+  have h := subdivided_target_within 1 (1 / 1000) 20
+    (by norm_num) (by norm_num) (by norm_num)
+  norm_num at h ⊢
+  exact h
+
+end SubdivisionRegression
+
+/-! ## The explicit two-vertex endpoints agree with the general update. -/
+
+section MidpointCorrespondenceRegression
+
+open StandingWave.TwoVertexComparison
+
+example (h : ℝ) :
+    endpoint h = complex_network_midpoint_update network 1 h initial :=
+  (complex_network_midpoint_iff_update network 1 h initial (endpoint h)).mp
+    (endpoint_solves h)
+
+example (δ : ℝ) (k : ℕ) :
+    stepState δ (k + 1) = complex_network_midpoint_update network 1 δ (stepState δ k) :=
+  (complex_network_midpoint_iff_update network 1 δ _ _).mp (stepState_succ δ k)
+
+end MidpointCorrespondenceRegression
