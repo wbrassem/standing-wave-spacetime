@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.ThreeVertexInterference
-import StandingWave.TwoVertexSubdivision
+import StandingWave.Examples.ThreeVertexInterference
+import StandingWave.Examples.TwoVertexSubdivision
 
 /-!
 # Complex evolution on finite oscillator networks

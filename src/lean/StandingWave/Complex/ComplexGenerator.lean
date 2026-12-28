@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.ComplexRepresentation
-import StandingWave.NetworkGenerator
+import StandingWave.Complex.ComplexRepresentation
+import StandingWave.Generator.NetworkGenerator
 
 /-!
 # The simultaneous generator in complex coordinates

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.Coupling
+import StandingWave.Core.Coupling
 
 /-!
 # Joint-Mode Amplitudes, Separability, and Conservative Transformations
@@ -22,7 +22,7 @@ phase flips, finite sequences of flips, and continuous
 conditional rotations.
 
 The module also establishes an algebraic connection to the
-pairwise oscillator interactions defined in `StandingWave.Coupling`.
+pairwise oscillator interactions defined in `StandingWave.Core.Coupling`.
 
 No physical interpretation of matrix nonseparability as
 quantum entanglement is assumed.
@@ -213,7 +213,7 @@ Two primitive oscillator states can be represented
 as the rows of a joint-mode coordinate matrix.
 
 The normalized mixing operation defined in
-`StandingWave.Coupling` preserves the determinant
+`StandingWave.Core.Coupling` preserves the determinant
 of this matrix.
 
 Thus the particular normalized pairwise mixing

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.GeneratorAnalysis
+import StandingWave.Generator.GeneratorAnalysis
 
 /-!
 # Cayley expansions of the network generator
@@ -22,7 +22,7 @@ estimate controls two different tails.
   The resulting error estimate holds for the entire configuration.
 
 The identification of the series with the implicit midpoint update belongs
-to `StandingWave.CayleyAnalysis`.
+to `StandingWave.Cayley.CayleyAnalysis`.
 -/
 
 namespace StandingWave

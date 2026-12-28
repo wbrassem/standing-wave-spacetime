@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.CayleyAnalysis
-import StandingWave.ThreeVertexExample
+import StandingWave.Cayley.CayleyAnalysis
+import StandingWave.Examples.ThreeVertexExample
 
 /-!
 # Analysis of oscillator network evolution
@@ -15,7 +15,7 @@ the Cayley series and the spatial reach of an exact midpoint update.
 
 ## Generator powers and finite expansions
 
-In `StandingWave.GeneratorAnalysis`, each application of the generator
+In `StandingWave.Generator.GeneratorAnalysis`, each application of the generator
 extends the radius of dependence by at most one edge. A polynomial of
 degree at most N therefore cannot carry a single-source excitation beyond
 N edges, regardless of its coefficients.
@@ -23,8 +23,8 @@ N edges, regardless of its coefficients.
 ## Exact midpoint bounds
 
 Let Δ be the maximum neighbor count and r = |h| (1 + |κ| Δ) / 2.
-For r < 1, `StandingWave.CayleyExpansion` establishes absolute convergence
-of the coordinate series. `StandingWave.CayleyAnalysis` identifies the
+For r < 1, `StandingWave.Cayley.CayleyExpansion` establishes absolute convergence
+of the coordinate series. `StandingWave.Cayley.CayleyAnalysis` identifies the
 sum with the unique midpoint endpoint Y for input X.
 
 * `StandingWave.symmetric_network_midpoint_exponential_bound` bounds the
@@ -37,7 +37,7 @@ sum with the unique midpoint endpoint Y for input X.
 
 ## Exact example
 
-`StandingWave.ThreeVertexExample` checks the midpoint equation directly
+`StandingWave.Examples.ThreeVertexExample` checks the midpoint equation directly
 on a three-vertex chain with unit coupling. A unit q excitation at one
 end produces a nonzero p component at the other end for every nonzero
 step parameter. This includes arbitrarily small steps satisfying r < 1.

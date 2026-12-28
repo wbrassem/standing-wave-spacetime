@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.CayleyEigenmode
-import StandingWave.ComplexInterference
-import StandingWave.SchrodingerEigenmode
+import StandingWave.Cayley.CayleyEigenmode
+import StandingWave.Complex.ComplexInterference
+import StandingWave.Complex.SchrodingerEigenmode
 
 /-!
 # Two modes on a single edge

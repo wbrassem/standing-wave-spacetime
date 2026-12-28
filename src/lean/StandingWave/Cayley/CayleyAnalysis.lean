@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.CayleyExpansion
-import StandingWave.MidpointEvolution
+import StandingWave.Cayley.CayleyExpansion
+import StandingWave.Cayley.MidpointEvolution
 
 /-!
 # The Cayley series and implicit midpoint evolution

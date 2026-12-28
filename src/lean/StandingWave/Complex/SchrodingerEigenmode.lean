@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.ComplexAdjoint
-import StandingWave.SchrodingerCorrespondence
+import StandingWave.Complex.ComplexAdjoint
+import StandingWave.Complex.SchrodingerCorrespondence
 
 /-!
 # Continuous eigenmodes of a finite oscillator network

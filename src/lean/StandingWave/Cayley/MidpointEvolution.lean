@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.NetworkGenerator
+import StandingWave.Generator.NetworkGenerator
 
 /-!
 # Implicit midpoint evolution on finite oscillator networks

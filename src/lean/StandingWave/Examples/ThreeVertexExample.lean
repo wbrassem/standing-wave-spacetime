@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.MidpointEvolution
+import StandingWave.Cayley.MidpointEvolution
 
 /-!
 # An exact two-hop response on three vertices

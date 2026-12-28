@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.Oscillator
+import StandingWave.Core.Oscillator
 
 /-!
 # Pairwise Oscillator Coupling and Magnitude Invariants
@@ -13,7 +13,7 @@ This module extends the primitive oscillator framework to
 interactions between pairs of abstract oscillator states.
 
 Each oscillator retains the two-component structure
-introduced in `StandingWave.Oscillator`. A combined
+introduced in `StandingWave.Core.Oscillator`. A combined
 quadratic magnitude is defined for pairs of states, and
 general interactions are represented as transformations
 from pairs of oscillator states to pairs of oscillator

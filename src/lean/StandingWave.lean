@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.CausalDistance
-import StandingWave.JointModes
+import StandingWave.Core
+import StandingWave.Interaction
+import StandingWave.Generator
+import StandingWave.Cayley
+import StandingWave.Complex
+import StandingWave.Examples
 import StandingWave.WavePropagation
 import StandingWave.EvolutionAnalysis
 import StandingWave.ComplexEvolution

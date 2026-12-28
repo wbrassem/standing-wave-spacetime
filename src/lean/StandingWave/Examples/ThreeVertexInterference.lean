@@ -4,9 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.ComplexInterference
-import StandingWave.SchrodingerEigenmode
-import StandingWave.ThreeVertexExample
+import StandingWave.Complex.ComplexInterference
+import StandingWave.Complex.SchrodingerEigenmode
+import StandingWave.Examples.ThreeVertexExample
 
 /-!
 # A persistent interference node on the chain 0–1–2

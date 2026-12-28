@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
 
-import StandingWave.ComplexInterference
+import StandingWave.Complex.ComplexInterference
 
 /-!
 # Interference under a relative phase shift
