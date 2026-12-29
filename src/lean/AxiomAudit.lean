@@ -206,3 +206,15 @@ Quot.sound. The print commands report dependencies without enforcing a policy.
 #print axioms StandingWave.ChainInterference.intensityGap_lt_peak
 #print axioms StandingWave.ChainInterference.intensityGap_le_inv_sq
 #print axioms StandingWave.ChainInterference.intensityGap_tendsto_atTop
+
+/-! ## Large-step field and intensities -/
+
+#print axioms StandingWave.cayleyPhase_tendsto_atTop
+#print axioms StandingWave.ChainInterference.limitingField_apply
+#print axioms StandingWave.ChainInterference.midpoint_tendsto_limitingField
+#print axioms StandingWave.ChainInterference.signal_half_pi_apply
+#print axioms StandingWave.ChainInterference.limitingField_normSq_eq_signal
+#print axioms StandingWave.ChainInterference.midpoint_normSq_tendsto_half_pi
+#print axioms StandingWave.ChainInterference.limitingField_phaseDefect
+#print axioms StandingWave.ChainInterference.midpoint_phaseDefect_tendsto_one
+#print axioms StandingWave.ChainInterference.limitingField_ne_scaled_signal

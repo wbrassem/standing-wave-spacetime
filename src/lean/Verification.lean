@@ -292,3 +292,23 @@ example : intensityGap (-intensityPeakStep) = intensityGap intensityPeakStep := 
     (intensityGap_abs (-intensityPeakStep)).symm
 
 end IntensityPeakRegression
+
+section IntensityLimitRegression
+
+open StandingWave.ChainInterference
+open Filter Topology
+
+example : (∀ v, Complex.normSq (limitingField v) =
+    Complex.normSq (signal 1 (Real.pi / 2) v)) ∧
+    ¬ ∃ c : ℂ, limitingField = fun v => c * signal 1 (Real.pi / 2) v := by
+  refine ⟨limitingField_normSq_eq_signal, ?_⟩
+  rintro ⟨c, hc⟩
+  exact limitingField_ne_scaled_signal _ c hc
+
+example : Tendsto intensityGap atTop (𝓝 0) ∧
+    Tendsto (fun h => phaseDefect
+      (complex_network_midpoint_update exampleChain coupling h (signal 1 0)))
+      atTop (𝓝 1) :=
+  ⟨intensityGap_tendsto_atTop, midpoint_phaseDefect_tendsto_one⟩
+
+end IntensityLimitRegression

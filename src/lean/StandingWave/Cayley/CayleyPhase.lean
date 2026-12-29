@@ -303,6 +303,23 @@ theorem cayleyPhase_double_eq_sq_iff (x : ℝ) :
   · rintro rfl
     simp [cayleyPhase]
 
+/-- At large positive arguments the scalar Cayley phase tends to a half-turn. -/
+theorem cayleyPhase_tendsto_atTop :
+    Filter.Tendsto cayleyPhase Filter.atTop (𝓝 (-1 : ℂ)) := by
+  let f : ℝ → ℂ := fun y => Complex.exp (((-2 * y : ℝ) : ℂ) * Complex.I)
+  have hf : Continuous f := by unfold f; fun_prop
+  have ht : Filter.Tendsto Real.arctan Filter.atTop (𝓝 (Real.pi / 2)) :=
+    Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds
+  have he : f (Real.pi / 2) = -1 := by
+    unfold f
+    rw [show -2 * (Real.pi / 2) = -Real.pi by ring, Complex.ofReal_neg,
+      neg_mul, Complex.exp_neg, Complex.exp_pi_mul_I]
+    norm_num
+  have hl := (hf.tendsto (Real.pi / 2)).comp ht
+  rw [he] at hl
+  rw [show cayleyPhase = f ∘ Real.arctan from funext cayleyPhase_eq_exp]
+  exact hl
+
 end ScalarCayleyPhase
 
 end StandingWave

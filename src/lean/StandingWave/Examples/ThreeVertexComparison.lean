@@ -205,4 +205,93 @@ theorem midpoint_intensities_ne_signal (h : ℝ) (hh : h ≠ 0) (t : ℝ) :
   rw [intensityDiscriminant, he 0, he 1, he 2] at hn
   exact (ne_of_lt hn) (signal_intensityDiscriminant t)
 
+/-! ## Large-step agreement of intensities and disagreement of fields -/
+
+open Filter Topology
+
+/-- The stationary mode is unchanged and both moving modes reverse sign. -/
+noncomputable def limitingField : Fin 3 → ℂ := modes (-1) (-1)
+
+/-- Coordinates of the large-step field in left-to-right order. -/
+theorem limitingField_apply (v : Fin 3) :
+    limitingField v =
+      if v = 0 then -1 / 2 else if v = 1 then -(coupling : ℂ) else 1 / 2 := by
+  fin_cases v <;> norm_num [limitingField, modes, low, high, oddMode]
+  all_goals ring
+
+/-- The entire field converges as the size of one midpoint step grows. -/
+theorem midpoint_tendsto_limitingField :
+    Tendsto (fun h => complex_network_midpoint_update exampleChain coupling h (signal 1 0))
+      atTop (𝓝 limitingField) := by
+  have ht : Tendsto (fun h : ℝ => h / 2) atTop atTop := by
+    refine tendsto_atTop.2 fun b => ?_
+    filter_upwards [eventually_ge_atTop (2 * b)] with h hh
+    change b ≤ h / 2
+    linarith
+  have hz : Tendsto (fun h : ℝ => cayleyPhase (h / 2)) atTop (𝓝 (-1 : ℂ)) :=
+    cayleyPhase_tendsto_atTop.comp ht
+  apply tendsto_pi_nhds.mpr
+  intro v
+  simp only [update_modes, limitingField, modes]
+  exact (tendsto_const_nhds.add (cayleyPhase_tendsto_atTop.mul_const (high 1 v))).add
+    (hz.mul_const (oddMode v))
+
+/-- At π/2 the frequency-one mode has made a quarter-turn. -/
+theorem signal_half_pi_apply (v : Fin 3) :
+    signal 1 (Real.pi / 2) v =
+      if v = 0 then -Complex.I / 2 else if v = 1 then -(coupling : ℂ)
+      else Complex.I / 2 := by
+  have h₁ : Complex.exp (((Real.pi / 2 : ℝ) : ℂ) * (-Complex.I * 1)) =
+      -Complex.I := by
+    push_cast
+    rw [mul_one, mul_neg,
+      Complex.exp_neg, Complex.exp_pi_div_two_mul_I]
+    simp
+  have h₂ : Complex.exp (((Real.pi / 2 : ℝ) : ℂ) * (-Complex.I * 2)) = -1 := by
+    rw [show (((Real.pi / 2 : ℝ) : ℂ) * (-Complex.I * 2)) =
+        -((Real.pi : ℂ) * Complex.I) by push_cast; ring,
+      Complex.exp_neg, Complex.exp_pi_mul_I]
+    norm_num
+  rw [signal, h₁, h₂]
+  fin_cases v <;> norm_num [low, high, oddMode]
+  all_goals ring
+
+/-- Intensity measurements agree vertex by vertex at the limiting field. -/
+theorem limitingField_normSq_eq_signal (v : Fin 3) :
+    Complex.normSq (limitingField v) = Complex.normSq (signal 1 (Real.pi / 2) v) := by
+  rw [limitingField_apply, signal_half_pi_apply]
+  fin_cases v <;> norm_num [map_div₀, Complex.normSq_apply]
+
+/-- The midpoint intensities approach the continuous intensities at π/2. -/
+theorem midpoint_normSq_tendsto_half_pi (v : Fin 3) :
+    Tendsto (fun h => Complex.normSq
+      (complex_network_midpoint_update exampleChain coupling h (signal 1 0) v))
+      atTop (𝓝 (Complex.normSq (signal 1 (Real.pi / 2) v))) := by
+  rw [← limitingField_normSq_eq_signal]
+  exact (Complex.continuous_normSq.tendsto _).comp
+    (tendsto_pi_nhds.mp midpoint_tendsto_limitingField v)
+
+/-- The complex phase defect remains nonzero at the limiting field. -/
+theorem limitingField_phaseDefect : phaseDefect limitingField = 1 := by
+  rw [limitingField, modes_defect]
+  norm_num
+
+/-- The complex phase defect tends to one even as the intensity gap vanishes. -/
+theorem midpoint_phaseDefect_tendsto_one :
+    Tendsto (fun h => phaseDefect
+      (complex_network_midpoint_update exampleChain coupling h (signal 1 0)))
+      atTop (𝓝 1) := by
+  have hc : Continuous phaseDefect := by unfold phaseDefect; fun_prop
+  have ht := (hc.tendsto limitingField).comp midpoint_tendsto_limitingField
+  rw [limitingField_phaseDefect] at ht
+  exact ht
+
+/-- No common rescaling of the continuous field at any time gives this limit. -/
+theorem limitingField_ne_scaled_signal (t : ℝ) (c : ℂ) :
+    limitingField ≠ fun v => c * signal 1 t v := by
+  intro he
+  have hd := limitingField_phaseDefect
+  rw [he, phaseDefect_scale, signal_phaseDefect, mul_zero] at hd
+  exact zero_ne_one hd
+
 end StandingWave.ChainInterference
