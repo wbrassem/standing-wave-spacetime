@@ -420,3 +420,36 @@ example (h : ℝ) :
   midpointSubdivision_network_tendsto _ _ _ _
 
 end NetworkSubdivisionRegression
+
+/-! ## Global uniqueness and subdivision against an independently supplied solution -/
+
+section GlobalEvolutionRegression
+
+open Filter Topology
+open StandingWave.ChainInterference
+
+example (κ : ℝ) (X : OscillatorConfiguration (Fin 3)) :
+    ∃! Y : ℝ → OscillatorConfiguration (Fin 3), Y 0 = X ∧
+      ∀ t, network_generator_evolution_at exampleChain κ Y t :=
+  network_generator_evolution_existsUnique exampleChain κ X
+
+example (network : OscillatorNetwork (Fin 0)) (κ : ℝ) (x : Fin 0 → ℂ) :
+    ∃! ψ : ℝ → Fin 0 → ℂ, ψ 0 = x ∧ ∀ t, network_schrodinger_at network κ ψ t :=
+  network_schrodinger_existsUnique network κ x
+
+example (a : ℂ) (s : ℝ) (ψ : ℝ → Fin 3 → ℂ)
+    (hs : ∀ t, network_schrodinger_at exampleChain coupling ψ t)
+    (he : ψ s = signal a s) : ψ = signal a :=
+  network_schrodinger_unique exampleChain coupling ψ (signal a) hs (signal_solves a) s he
+
+example (a : ℂ) (h : ℝ) :
+    Tendsto (fun N => midpointSubdivision exampleChain coupling h N (signal a 0))
+      atTop (𝓝 (signal a h)) :=
+  midpointSubdivision_solution_tendsto exampleChain coupling h (signal a 0)
+    (signal a) rfl (signal_solves a)
+
+example (z : ℂ) (B : ℝ) (he : ‖z‖ ≤ B) : ‖z‖ ^ 2 ≤ B ^ 2 := by
+  have h := complex_intensity_error_le z 0 B (by simpa using he)
+  simpa [pow_two] using h
+
+end GlobalEvolutionRegression

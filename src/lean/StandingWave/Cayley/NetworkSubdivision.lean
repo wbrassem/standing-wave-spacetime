@@ -20,23 +20,6 @@ open Filter Topology
 
 variable {V : Type*} [Fintype V]
 
-/-- Continuous evolution obtained by rotating every weighted eigenmode. -/
-noncomputable def networkSpectralTrajectory (network : OscillatorNetwork V)
-    (κ : ℝ) (x : V → ℂ) : ℝ → V → ℂ :=
-  modeTrajectory Finset.univ (networkFrequency network κ) (networkMode network κ x)
-
-/-- At time zero the spectral trajectory recovers its prescribed initial field. -/
-theorem networkSpectralTrajectory_zero (network : OscillatorNetwork V)
-    (κ : ℝ) (x : V → ℂ) : networkSpectralTrajectory network κ x 0 = x := by
-  rw [networkSpectralTrajectory, modeTrajectory_zero, networkMode_sum]
-
-/-- Existence of a trajectory satisfying the network equation at every real time. -/
-theorem networkSpectralTrajectory_solves (network : OscillatorNetwork V)
-    (κ : ℝ) (x : V → ℂ) (t : ℝ) :
-    network_schrodinger_at network κ (networkSpectralTrajectory network κ x) t :=
-  modeTrajectory_solves network κ Finset.univ (networkFrequency network κ)
-    (networkMode network κ x) (fun j _ => networkMode_eigen network κ x j) t
-
 /-- Finite subdivision error at a vertex for arbitrary initial data.
 The frequency weight is fixed independently of the subdivision count. -/
 theorem midpointSubdivision_network_error (network : OscillatorNetwork V)
@@ -61,5 +44,36 @@ theorem midpointSubdivision_network_tendsto (network : OscillatorNetwork V)
     (fun j _ => networkMode_eigen network κ x j)
   rw [networkMode_sum] at ht
   exact ht
+
+/-- The finite error bound holds against any solution with the same initial field. -/
+theorem midpointSubdivision_solution_error (network : OscillatorNetwork V)
+    (κ h : ℝ) (x : V → ℂ) (ψ : ℝ → V → ℂ) (h0 : ψ 0 = x)
+    (hs : ∀ t, network_schrodinger_at network κ ψ t)
+    (N : ℕ) (hN : 0 < N) (v : V) :
+    ‖midpointSubdivision network κ h N x v - ψ h v‖ ≤
+      |h| ^ 3 / (12 * (N : ℝ) ^ 2) *
+        modeCubicWeight Finset.univ (networkFrequency network κ) (networkMode network κ x) v := by
+  rw [network_schrodinger_eq_spectral network κ x ψ h0 hs]
+  exact midpointSubdivision_network_error network κ h x N hN v
+
+/-- Explicit vertex intensity error for a positive number of equal steps. -/
+theorem midpointSubdivision_solution_intensity_error (network : OscillatorNetwork V)
+    (κ h : ℝ) (x : V → ℂ) (ψ : ℝ → V → ℂ) (h0 : ψ 0 = x)
+    (hs : ∀ t, network_schrodinger_at network κ ψ t)
+    (N : ℕ) (hN : 0 < N) (v : V) :
+    let B := |h| ^ 3 / (12 * (N : ℝ) ^ 2) *
+      modeCubicWeight Finset.univ (networkFrequency network κ) (networkMode network κ x) v
+    |‖midpointSubdivision network κ h N x v‖ ^ 2 - ‖ψ h v‖ ^ 2| ≤ B * (2 * ‖ψ h v‖ + B) :=
+  complex_intensity_error_le _ _ _
+    (midpointSubdivision_solution_error network κ h x ψ h0 hs N hN v)
+
+/-- At fixed total time, subdivision converges to the field specified by
+the differential equation and initial data alone. -/
+theorem midpointSubdivision_solution_tendsto (network : OscillatorNetwork V)
+    (κ h : ℝ) (x : V → ℂ) (ψ : ℝ → V → ℂ) (h0 : ψ 0 = x)
+    (hs : ∀ t, network_schrodinger_at network κ ψ t) :
+    Tendsto (fun N => midpointSubdivision network κ h N x) atTop (𝓝 (ψ h)) := by
+  rw [network_schrodinger_eq_spectral network κ x ψ h0 hs]
+  exact midpointSubdivision_network_tendsto network κ h x
 
 end StandingWave

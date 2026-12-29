@@ -259,3 +259,16 @@ Quot.sound. The print commands report dependencies without enforcing a policy.
 #print axioms StandingWave.networkSpectralTrajectory_solves
 #print axioms StandingWave.midpointSubdivision_network_error
 #print axioms StandingWave.midpointSubdivision_network_tendsto
+
+/-! ## Global solutions and convergence to any solution with matching data -/
+
+#print axioms StandingWave.network_schrodinger_at.sub
+#print axioms StandingWave.network_schrodinger_distance_sq_conserved
+#print axioms StandingWave.network_schrodinger_unique
+#print axioms StandingWave.network_schrodinger_eq_spectral
+#print axioms StandingWave.network_schrodinger_existsUnique
+#print axioms StandingWave.network_generator_evolution_existsUnique
+#print axioms StandingWave.midpointSubdivision_solution_error
+#print axioms StandingWave.midpointSubdivision_solution_tendsto
+#print axioms StandingWave.complex_intensity_error_le
+#print axioms StandingWave.midpointSubdivision_solution_intensity_error

@@ -13,5 +13,6 @@ import StandingWave.Complex.SchrodingerEigenmode
 import StandingWave.Complex.ComplexConservation
 import StandingWave.Complex.ComplexInterference
 import StandingWave.Complex.PhaseInterference
+import StandingWave.Complex.SchrodingerEvolution
 
 /-! # Complex modules of StandingWave -/

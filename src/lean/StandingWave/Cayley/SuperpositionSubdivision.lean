@@ -5,7 +5,7 @@ Authors: Wayne Brassem
 -/
 
 import StandingWave.Cayley.EigenmodeSubdivision
-import StandingWave.Complex.ComplexInterference
+import StandingWave.Complex.SchrodingerEvolution
 
 /-!
 # Finite superpositions under midpoint subdivision
@@ -22,44 +22,7 @@ open Filter Topology
 
 variable {V J : Type*}
 
-/-- A finite sum of continuous modes with specified real frequencies. -/
-noncomputable def modeTrajectory (S : Finset J) (ω : J → ℝ)
-    (φ : J → V → ℂ) (t : ℝ) (v : V) : ℂ :=
-  ∑ j ∈ S, Complex.exp ((t : ℂ) * (-Complex.I * (ω j : ℂ))) * φ j v
-
-/-- The initial condition is the pointwise sum of the mode fields. -/
-theorem modeTrajectory_zero (S : Finset J) (ω : J → ℝ) (φ : J → V → ℂ) :
-    modeTrajectory S ω φ 0 = ∑ j ∈ S, φ j := by
-  funext v
-  simp [modeTrajectory, Finset.sum_apply]
-
 variable [Fintype V]
-
-/-- The prescribed superposition solves the same network equation at all times. -/
-theorem modeTrajectory_solves (network : OscillatorNetwork V) (κ : ℝ)
-    (S : Finset J) (ω : J → ℝ) (φ : J → V → ℂ)
-    (ha : ∀ j ∈ S, ∀ v, complex_network_coupling network κ (φ j) v =
-      (ω j : ℂ) * φ j v) (t : ℝ) :
-    network_schrodinger_at network κ (modeTrajectory S ω φ) t := by
-  classical
-  induction S using Finset.induction_on with
-  | empty =>
-    intro v
-    refine ⟨0, ?_, ?_⟩
-    · simpa only [modeTrajectory, Finset.sum_empty] using!
-        (hasDerivAt_const t (0 : ℂ))
-    · simp [modeTrajectory, complex_network_coupling, complex_network_adjacency]
-  | @insert j S hj ih =>
-    have hj' := network_schrodinger_eigenmode network κ (ω j : ℂ) (φ j)
-      (ha j (Finset.mem_insert_self j S)) t
-    have hs := ih (fun i hi => ha i (Finset.mem_insert_of_mem hi))
-    have he : modeTrajectory (insert j S) ω φ = fun (s : ℝ) (v : V) =>
-        Complex.exp ((s : ℂ) * (-Complex.I * (ω j : ℂ))) * φ j v +
-          modeTrajectory S ω φ s v := by
-      funext s v
-      simp only [modeTrajectory, Finset.sum_insert hj]
-    rw [he]
-    exact hj'.add hs
 
 /-- A single midpoint update respects addition of arbitrary complex fields. -/
 theorem complex_network_midpoint_update_add (network : OscillatorNetwork V)

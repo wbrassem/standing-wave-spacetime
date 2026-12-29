@@ -102,4 +102,54 @@ theorem network_generator_evolution_magnitude_sq_conserved
   exact network_schrodinger_normSq_conserved network κ
     (fun r => oscillator_configuration_complex_equiv V (X r)) hφ s t
 
+/-- The difference of two solutions satisfies the same linear equation. -/
+theorem network_schrodinger_at.sub
+    {network : OscillatorNetwork V} {κ : ℝ} {φ ψ : ℝ → V → ℂ} {t : ℝ}
+    (hφ : network_schrodinger_at network κ φ t)
+    (hψ : network_schrodinger_at network κ ψ t) :
+    network_schrodinger_at network κ (fun r v => φ r v - ψ r v) t := by
+  intro v
+  obtain ⟨a, ha, ea⟩ := hφ v
+  obtain ⟨b, hb, eb⟩ := hψ v
+  refine ⟨a - b, ha.sub hb, ?_⟩
+  rw [mul_sub, ea, eb]
+  simpa only [one_mul, neg_one_mul, sub_eq_add_neg] using!
+    (complex_network_coupling_linear_combination network κ 1 (-1) (φ t) (ψ t) v).symm
+
+/-- The total squared distance between two solutions stays constant. -/
+theorem network_schrodinger_distance_sq_conserved
+    (network : OscillatorNetwork V) (κ : ℝ) (φ ψ : ℝ → V → ℂ)
+    (hφ : ∀ t, network_schrodinger_at network κ φ t)
+    (hψ : ∀ t, network_schrodinger_at network κ ψ t) (s t : ℝ) :
+    (∑ v, Complex.normSq (φ t v - ψ t v)) = ∑ v, Complex.normSq (φ s v - ψ s v) :=
+  network_schrodinger_normSq_conserved network κ (fun r v => φ r v - ψ r v)
+    (fun r => (hφ r).sub (hψ r)) s t
+
+/-- Agreement of the full field at any one time determines the whole trajectory. -/
+theorem network_schrodinger_unique
+    (network : OscillatorNetwork V) (κ : ℝ) (φ ψ : ℝ → V → ℂ)
+    (hφ : ∀ t, network_schrodinger_at network κ φ t)
+    (hψ : ∀ t, network_schrodinger_at network κ ψ t)
+    (s : ℝ) (hs : φ s = ψ s) : φ = ψ := by
+  funext t v
+  have hsum : (∑ w, Complex.normSq (φ t w - ψ t w)) = 0 := by
+    simpa [hs] using network_schrodinger_distance_sq_conserved network κ φ ψ hφ hψ s t
+  have hn : ∀ w ∈ (Finset.univ : Finset V), 0 ≤ Complex.normSq (φ t w - ψ t w) := by
+    intro w _
+    simp only [Complex.normSq_apply, ← pow_two]
+    positivity
+  have hv := (Finset.sum_eq_zero_iff_of_nonneg hn).mp hsum v (Finset.mem_univ v)
+  exact sub_eq_zero.mp (Complex.normSq_eq_zero.mp hv)
+
+/-- An amplitude error bound gives a squared magnitude error bound.
+At a zero of the reference field the linear term vanishes. -/
+theorem complex_intensity_error_le (z w : ℂ) (B : ℝ) (he : ‖z - w‖ ≤ B) :
+    |‖z‖ ^ 2 - ‖w‖ ^ 2| ≤ B * (2 * ‖w‖ + B) := by
+  have hd : |‖z‖ - ‖w‖| ≤ B := (abs_norm_sub_norm_le z w).trans he
+  have hp : 0 ≤ ‖z‖ + ‖w‖ := add_nonneg (norm_nonneg _) (norm_nonneg _)
+  rw [show ‖z‖ ^ 2 - ‖w‖ ^ 2 = (‖z‖ - ‖w‖) * (‖z‖ + ‖w‖) by ring,
+    abs_mul, abs_of_nonneg hp]
+  exact mul_le_mul hd (by linarith [le_abs_self (‖z‖ - ‖w‖)]) hp
+    ((norm_nonneg _).trans he)
+
 end StandingWave
