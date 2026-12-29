@@ -312,3 +312,25 @@ example : Tendsto intensityGap atTop (𝓝 0) ∧
   ⟨intensityGap_tendsto_atTop, midpoint_phaseDefect_tendsto_one⟩
 
 end IntensityLimitRegression
+
+section PhaseReadoutRegression
+
+open StandingWave.ChainInterference
+
+example : ConservesCombinedMagnitude (readoutEvent balancedReadout).1.interaction :=
+  readoutEvent_conserves balancedReadout
+
+example :
+    centreReadout balancedReadout limitingField -
+      centreReadout balancedReadout (signal 1 (Real.pi / 2)) = Real.sqrt 2 / 4 := by
+  rw [balancedReadout_values.1, balancedReadout_values.2]
+  ring
+
+example (r : NormalizedRotation) :
+    |centreReadout r limitingField - centreReadout r (signal 1 (Real.pi / 2))| ≤
+      Real.sqrt 2 / 4 := by
+  have h := balancedReadout_optimal r
+  rw [balancedReadout_values.1, balancedReadout_values.2, add_sub_cancel_left] at h
+  exact h
+
+end PhaseReadoutRegression

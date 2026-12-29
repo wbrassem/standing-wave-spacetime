@@ -48,7 +48,7 @@ After moving files, review the entry points above and the diagram groups in the 
 
 ## Current import map
 
-**40 library modules** under `StandingWave/`, one root and 3 standalone files. The graph contains 91 direct local imports.
+**41 library modules** under `StandingWave/`, one root and 3 standalone files. The graph contains 94 direct local imports.
 
 The root reaches every library module.
 
@@ -60,7 +60,7 @@ Read **A → B** as **A imports B**. Each diagram shows the outgoing imports of 
 flowchart TD
     m0["AxiomAudit"]
     m1["Scratch"]
-    m42["StandingWave"]
+    m43["StandingWave"]
     m8["Cayley"]
     style m8 stroke-dasharray: 4 3
     m17["Complex"]
@@ -71,27 +71,27 @@ flowchart TD
     style m24 stroke-dasharray: 4 3
     m25["EvolutionAnalysis"]
     style m25 stroke-dasharray: 4 3
-    m33["Examples"]
-    style m33 stroke-dasharray: 4 3
-    m36["Generator"]
-    style m36 stroke-dasharray: 4 3
-    m40["Interaction"]
-    style m40 stroke-dasharray: 4 3
-    m41["WavePropagation"]
+    m34["Examples"]
+    style m34 stroke-dasharray: 4 3
+    m37["Generator"]
+    style m37 stroke-dasharray: 4 3
+    m41["Interaction"]
     style m41 stroke-dasharray: 4 3
-    m43["Verification"]
-    m0 --> m42
-    m1 --> m42
-    m42 --> m8
-    m42 --> m17
-    m42 --> m18
-    m42 --> m24
-    m42 --> m25
-    m42 --> m33
-    m42 --> m36
-    m42 --> m40
-    m42 --> m41
+    m42["WavePropagation"]
+    style m42 stroke-dasharray: 4 3
+    m44["Verification"]
+    m0 --> m43
+    m1 --> m43
+    m43 --> m8
+    m43 --> m17
+    m43 --> m18
+    m43 --> m24
+    m43 --> m25
+    m43 --> m34
+    m43 --> m37
+    m43 --> m41
     m43 --> m42
+    m44 --> m43
 ```
 
 ### Directory and subject entry points
@@ -141,7 +141,7 @@ flowchart TD
     m23["Core.Oscillator"]
     style m23 stroke-dasharray: 4 3
     m25["EvolutionAnalysis"]
-    m33["Examples"]
+    m34["Examples"]
     m26["Examples.ThreeVertexComparison"]
     style m26 stroke-dasharray: 4 3
     m27["Examples.ThreeVertexDiscriminant"]
@@ -150,25 +150,27 @@ flowchart TD
     style m28 stroke-dasharray: 4 3
     m29["Examples.ThreeVertexInterference"]
     style m29 stroke-dasharray: 4 3
-    m30["Examples.TwoVertexComparison"]
+    m30["Examples.ThreeVertexReadout"]
     style m30 stroke-dasharray: 4 3
-    m31["Examples.TwoVertexMagnitudes"]
+    m31["Examples.TwoVertexComparison"]
     style m31 stroke-dasharray: 4 3
-    m32["Examples.TwoVertexSubdivision"]
+    m32["Examples.TwoVertexMagnitudes"]
     style m32 stroke-dasharray: 4 3
-    m36["Generator"]
-    m34["Generator.GeneratorAnalysis"]
-    style m34 stroke-dasharray: 4 3
-    m35["Generator.NetworkGenerator"]
+    m33["Examples.TwoVertexSubdivision"]
+    style m33 stroke-dasharray: 4 3
+    m37["Generator"]
+    m35["Generator.GeneratorAnalysis"]
     style m35 stroke-dasharray: 4 3
-    m40["Interaction"]
-    m37["Interaction.CausalDistance"]
-    style m37 stroke-dasharray: 4 3
-    m38["Interaction.LocalMixing"]
+    m36["Generator.NetworkGenerator"]
+    style m36 stroke-dasharray: 4 3
+    m41["Interaction"]
+    m38["Interaction.CausalDistance"]
     style m38 stroke-dasharray: 4 3
-    m39["Interaction.MixingPaths"]
+    m39["Interaction.LocalMixing"]
     style m39 stroke-dasharray: 4 3
-    m41["WavePropagation"]
+    m40["Interaction.MixingPaths"]
+    style m40 stroke-dasharray: 4 3
+    m42["WavePropagation"]
     m8 --> m2
     m8 --> m3
     m8 --> m4
@@ -184,7 +186,7 @@ flowchart TD
     m17 --> m15
     m17 --> m16
     m18 --> m29
-    m18 --> m32
+    m18 --> m33
     m24 --> m19
     m24 --> m20
     m24 --> m21
@@ -192,21 +194,22 @@ flowchart TD
     m24 --> m23
     m25 --> m2
     m25 --> m28
-    m33 --> m26
-    m33 --> m27
-    m33 --> m28
-    m33 --> m29
-    m33 --> m30
-    m33 --> m31
-    m33 --> m32
-    m36 --> m34
-    m36 --> m35
-    m40 --> m37
-    m40 --> m38
-    m40 --> m39
-    m41 --> m7
-    m41 --> m37
+    m34 --> m26
+    m34 --> m27
+    m34 --> m28
+    m34 --> m29
+    m34 --> m30
+    m34 --> m31
+    m34 --> m32
+    m34 --> m33
+    m37 --> m35
+    m37 --> m36
+    m41 --> m38
     m41 --> m39
+    m41 --> m40
+    m42 --> m7
+    m42 --> m38
+    m42 --> m40
 ```
 
 ### Oscillators, interactions and local mixing
@@ -218,16 +221,16 @@ flowchart TD
     m21["Core.JointModes"]
     m22["Core.Locality"]
     m23["Core.Oscillator"]
-    m37["Interaction.CausalDistance"]
-    m38["Interaction.LocalMixing"]
-    m39["Interaction.MixingPaths"]
+    m38["Interaction.CausalDistance"]
+    m39["Interaction.LocalMixing"]
+    m40["Interaction.MixingPaths"]
     m19 --> m22
     m20 --> m23
     m21 --> m20
     m22 --> m20
-    m37 --> m22
-    m38 --> m19
-    m39 --> m38
+    m38 --> m22
+    m39 --> m19
+    m40 --> m39
 ```
 
 ### Generator, midpoint and series estimates
@@ -243,17 +246,17 @@ flowchart TD
     m19["Core.ConfigurationAlgebra"]
     style m19 stroke-dasharray: 4 3
     m28["Examples.ThreeVertexExample"]
-    m34["Generator.GeneratorAnalysis"]
-    m35["Generator.NetworkGenerator"]
+    m35["Generator.GeneratorAnalysis"]
+    m36["Generator.NetworkGenerator"]
     m2 --> m4
     m2 --> m7
-    m4 --> m34
+    m4 --> m35
     m6 --> m3
     m6 --> m7
-    m7 --> m35
+    m7 --> m36
     m28 --> m7
-    m34 --> m35
-    m35 --> m19
+    m35 --> m36
+    m36 --> m19
 ```
 
 ### Complex fields and mode evolution
@@ -272,15 +275,15 @@ flowchart TD
     m16["Complex.SchrodingerEigenmode"]
     m19["Core.ConfigurationAlgebra"]
     style m19 stroke-dasharray: 4 3
-    m35["Generator.NetworkGenerator"]
-    style m35 stroke-dasharray: 4 3
+    m36["Generator.NetworkGenerator"]
+    style m36 stroke-dasharray: 4 3
     m3 --> m5
     m3 --> m9
     m9 --> m11
     m10 --> m9
     m10 --> m15
     m11 --> m13
-    m11 --> m35
+    m11 --> m36
     m12 --> m10
     m13 --> m19
     m14 --> m12
@@ -308,21 +311,26 @@ flowchart TD
     m28["Examples.ThreeVertexExample"]
     style m28 stroke-dasharray: 4 3
     m29["Examples.ThreeVertexInterference"]
-    m30["Examples.TwoVertexComparison"]
-    m31["Examples.TwoVertexMagnitudes"]
-    m32["Examples.TwoVertexSubdivision"]
+    m30["Examples.ThreeVertexReadout"]
+    m31["Examples.TwoVertexComparison"]
+    m32["Examples.TwoVertexMagnitudes"]
+    m33["Examples.TwoVertexSubdivision"]
+    m39["Interaction.LocalMixing"]
+    style m39 stroke-dasharray: 4 3
     m26 --> m6
     m26 --> m29
     m27 --> m26
     m29 --> m12
     m29 --> m16
     m29 --> m28
-    m30 --> m3
-    m30 --> m12
-    m30 --> m16
-    m31 --> m14
-    m31 --> m30
+    m30 --> m26
+    m30 --> m39
+    m31 --> m3
+    m31 --> m12
+    m31 --> m16
+    m32 --> m14
     m32 --> m31
+    m33 --> m32
 ```
 
 ## Direct imports and impact of changes
@@ -334,42 +342,43 @@ The last column counts other local files that depend on the module directly or i
 | [AxiomAudit](AxiomAudit.lean) | [StandingWave](StandingWave.lean) | — | 0 |
 | [Cayley](StandingWave/Cayley.lean) | [Cayley.CayleyAnalysis](StandingWave/Cayley/CayleyAnalysis.lean), [Cayley.CayleyEigenmode](StandingWave/Cayley/CayleyEigenmode.lean), [Cayley.CayleyExpansion](StandingWave/Cayley/CayleyExpansion.lean), [Cayley.CayleyPhase](StandingWave/Cayley/CayleyPhase.lean), [Cayley.MidpointCorrespondence](StandingWave/Cayley/MidpointCorrespondence.lean), [Cayley.MidpointEvolution](StandingWave/Cayley/MidpointEvolution.lean) | — | 4 |
 | [Cayley.CayleyAnalysis](StandingWave/Cayley/CayleyAnalysis.lean) | [Cayley.CayleyExpansion](StandingWave/Cayley/CayleyExpansion.lean), [Cayley.MidpointEvolution](StandingWave/Cayley/MidpointEvolution.lean) | — | 6 |
-| [Cayley.CayleyEigenmode](StandingWave/Cayley/CayleyEigenmode.lean) | [Cayley.CayleyPhase](StandingWave/Cayley/CayleyPhase.lean), [Complex.ComplexAdjoint](StandingWave/Complex/ComplexAdjoint.lean) | — | 13 |
+| [Cayley.CayleyEigenmode](StandingWave/Cayley/CayleyEigenmode.lean) | [Cayley.CayleyPhase](StandingWave/Cayley/CayleyPhase.lean), [Complex.ComplexAdjoint](StandingWave/Complex/ComplexAdjoint.lean) | — | 14 |
 | [Cayley.CayleyExpansion](StandingWave/Cayley/CayleyExpansion.lean) | [Generator.GeneratorAnalysis](StandingWave/Generator/GeneratorAnalysis.lean) | — | 7 |
-| [Cayley.CayleyPhase](StandingWave/Cayley/CayleyPhase.lean) | — | Mathlib | 14 |
-| [Cayley.MidpointCorrespondence](StandingWave/Cayley/MidpointCorrespondence.lean) | [Cayley.CayleyEigenmode](StandingWave/Cayley/CayleyEigenmode.lean), [Cayley.MidpointEvolution](StandingWave/Cayley/MidpointEvolution.lean) | — | 8 |
-| [Cayley.MidpointEvolution](StandingWave/Cayley/MidpointEvolution.lean) | [Generator.NetworkGenerator](StandingWave/Generator/NetworkGenerator.lean) | — | 15 |
+| [Cayley.CayleyPhase](StandingWave/Cayley/CayleyPhase.lean) | — | Mathlib | 15 |
+| [Cayley.MidpointCorrespondence](StandingWave/Cayley/MidpointCorrespondence.lean) | [Cayley.CayleyEigenmode](StandingWave/Cayley/CayleyEigenmode.lean), [Cayley.MidpointEvolution](StandingWave/Cayley/MidpointEvolution.lean) | — | 9 |
+| [Cayley.MidpointEvolution](StandingWave/Cayley/MidpointEvolution.lean) | [Generator.NetworkGenerator](StandingWave/Generator/NetworkGenerator.lean) | — | 16 |
 | [Complex](StandingWave/Complex.lean) | [Complex.ComplexAdjoint](StandingWave/Complex/ComplexAdjoint.lean), [Complex.ComplexConservation](StandingWave/Complex/ComplexConservation.lean), [Complex.ComplexGenerator](StandingWave/Complex/ComplexGenerator.lean), [Complex.ComplexInterference](StandingWave/Complex/ComplexInterference.lean), [Complex.ComplexRepresentation](StandingWave/Complex/ComplexRepresentation.lean), [Complex.PhaseInterference](StandingWave/Complex/PhaseInterference.lean), [Complex.SchrodingerCorrespondence](StandingWave/Complex/SchrodingerCorrespondence.lean), [Complex.SchrodingerEigenmode](StandingWave/Complex/SchrodingerEigenmode.lean) | — | 4 |
-| [Complex.ComplexAdjoint](StandingWave/Complex/ComplexAdjoint.lean) | [Complex.ComplexGenerator](StandingWave/Complex/ComplexGenerator.lean) | — | 20 |
-| [Complex.ComplexConservation](StandingWave/Complex/ComplexConservation.lean) | [Complex.ComplexAdjoint](StandingWave/Complex/ComplexAdjoint.lean), [Complex.SchrodingerCorrespondence](StandingWave/Complex/SchrodingerCorrespondence.lean) | — | 15 |
-| [Complex.ComplexGenerator](StandingWave/Complex/ComplexGenerator.lean) | [Complex.ComplexRepresentation](StandingWave/Complex/ComplexRepresentation.lean), [Generator.NetworkGenerator](StandingWave/Generator/NetworkGenerator.lean) | — | 22 |
-| [Complex.ComplexInterference](StandingWave/Complex/ComplexInterference.lean) | [Complex.ComplexConservation](StandingWave/Complex/ComplexConservation.lean) | — | 14 |
-| [Complex.ComplexRepresentation](StandingWave/Complex/ComplexRepresentation.lean) | [Core.ConfigurationAlgebra](StandingWave/Core/ConfigurationAlgebra.lean) | — | 23 |
+| [Complex.ComplexAdjoint](StandingWave/Complex/ComplexAdjoint.lean) | [Complex.ComplexGenerator](StandingWave/Complex/ComplexGenerator.lean) | — | 21 |
+| [Complex.ComplexConservation](StandingWave/Complex/ComplexConservation.lean) | [Complex.ComplexAdjoint](StandingWave/Complex/ComplexAdjoint.lean), [Complex.SchrodingerCorrespondence](StandingWave/Complex/SchrodingerCorrespondence.lean) | — | 16 |
+| [Complex.ComplexGenerator](StandingWave/Complex/ComplexGenerator.lean) | [Complex.ComplexRepresentation](StandingWave/Complex/ComplexRepresentation.lean), [Generator.NetworkGenerator](StandingWave/Generator/NetworkGenerator.lean) | — | 23 |
+| [Complex.ComplexInterference](StandingWave/Complex/ComplexInterference.lean) | [Complex.ComplexConservation](StandingWave/Complex/ComplexConservation.lean) | — | 15 |
+| [Complex.ComplexRepresentation](StandingWave/Complex/ComplexRepresentation.lean) | [Core.ConfigurationAlgebra](StandingWave/Core/ConfigurationAlgebra.lean) | — | 24 |
 | [Complex.PhaseInterference](StandingWave/Complex/PhaseInterference.lean) | [Complex.ComplexInterference](StandingWave/Complex/ComplexInterference.lean) | — | 9 |
-| [Complex.SchrodingerCorrespondence](StandingWave/Complex/SchrodingerCorrespondence.lean) | [Complex.ComplexGenerator](StandingWave/Complex/ComplexGenerator.lean) | — | 17 |
-| [Complex.SchrodingerEigenmode](StandingWave/Complex/SchrodingerEigenmode.lean) | [Complex.ComplexAdjoint](StandingWave/Complex/ComplexAdjoint.lean), [Complex.SchrodingerCorrespondence](StandingWave/Complex/SchrodingerCorrespondence.lean) | — | 13 |
+| [Complex.SchrodingerCorrespondence](StandingWave/Complex/SchrodingerCorrespondence.lean) | [Complex.ComplexGenerator](StandingWave/Complex/ComplexGenerator.lean) | — | 18 |
+| [Complex.SchrodingerEigenmode](StandingWave/Complex/SchrodingerEigenmode.lean) | [Complex.ComplexAdjoint](StandingWave/Complex/ComplexAdjoint.lean), [Complex.SchrodingerCorrespondence](StandingWave/Complex/SchrodingerCorrespondence.lean) | — | 14 |
 | [ComplexEvolution](StandingWave/ComplexEvolution.lean) | [Examples.ThreeVertexInterference](StandingWave/Examples/ThreeVertexInterference.lean), [Examples.TwoVertexSubdivision](StandingWave/Examples/TwoVertexSubdivision.lean) | — | 4 |
 | [Core](StandingWave/Core.lean) | [Core.ConfigurationAlgebra](StandingWave/Core/ConfigurationAlgebra.lean), [Core.Coupling](StandingWave/Core/Coupling.lean), [Core.JointModes](StandingWave/Core/JointModes.lean), [Core.Locality](StandingWave/Core/Locality.lean), [Core.Oscillator](StandingWave/Core/Oscillator.lean) | — | 4 |
-| [Core.ConfigurationAlgebra](StandingWave/Core/ConfigurationAlgebra.lean) | [Core.Locality](StandingWave/Core/Locality.lean) | — | 37 |
-| [Core.Coupling](StandingWave/Core/Coupling.lean) | [Core.Oscillator](StandingWave/Core/Oscillator.lean) | — | 41 |
+| [Core.ConfigurationAlgebra](StandingWave/Core/ConfigurationAlgebra.lean) | [Core.Locality](StandingWave/Core/Locality.lean) | — | 38 |
+| [Core.Coupling](StandingWave/Core/Coupling.lean) | [Core.Oscillator](StandingWave/Core/Oscillator.lean) | — | 42 |
 | [Core.JointModes](StandingWave/Core/JointModes.lean) | [Core.Coupling](StandingWave/Core/Coupling.lean) | — | 5 |
-| [Core.Locality](StandingWave/Core/Locality.lean) | [Core.Coupling](StandingWave/Core/Coupling.lean) | — | 39 |
-| [Core.Oscillator](StandingWave/Core/Oscillator.lean) | — | Mathlib | 42 |
+| [Core.Locality](StandingWave/Core/Locality.lean) | [Core.Coupling](StandingWave/Core/Coupling.lean) | — | 40 |
+| [Core.Oscillator](StandingWave/Core/Oscillator.lean) | — | Mathlib | 43 |
 | [EvolutionAnalysis](StandingWave/EvolutionAnalysis.lean) | [Cayley.CayleyAnalysis](StandingWave/Cayley/CayleyAnalysis.lean), [Examples.ThreeVertexExample](StandingWave/Examples/ThreeVertexExample.lean) | — | 4 |
-| [Examples](StandingWave/Examples.lean) | [Examples.ThreeVertexComparison](StandingWave/Examples/ThreeVertexComparison.lean), [Examples.ThreeVertexDiscriminant](StandingWave/Examples/ThreeVertexDiscriminant.lean), [Examples.ThreeVertexExample](StandingWave/Examples/ThreeVertexExample.lean), [Examples.ThreeVertexInterference](StandingWave/Examples/ThreeVertexInterference.lean), [Examples.TwoVertexComparison](StandingWave/Examples/TwoVertexComparison.lean), [Examples.TwoVertexMagnitudes](StandingWave/Examples/TwoVertexMagnitudes.lean), [Examples.TwoVertexSubdivision](StandingWave/Examples/TwoVertexSubdivision.lean) | — | 4 |
-| [Examples.ThreeVertexComparison](StandingWave/Examples/ThreeVertexComparison.lean) | [Cayley.MidpointCorrespondence](StandingWave/Cayley/MidpointCorrespondence.lean), [Examples.ThreeVertexInterference](StandingWave/Examples/ThreeVertexInterference.lean) | — | 6 |
+| [Examples](StandingWave/Examples.lean) | [Examples.ThreeVertexComparison](StandingWave/Examples/ThreeVertexComparison.lean), [Examples.ThreeVertexDiscriminant](StandingWave/Examples/ThreeVertexDiscriminant.lean), [Examples.ThreeVertexExample](StandingWave/Examples/ThreeVertexExample.lean), [Examples.ThreeVertexInterference](StandingWave/Examples/ThreeVertexInterference.lean), [Examples.ThreeVertexReadout](StandingWave/Examples/ThreeVertexReadout.lean), [Examples.TwoVertexComparison](StandingWave/Examples/TwoVertexComparison.lean), [Examples.TwoVertexMagnitudes](StandingWave/Examples/TwoVertexMagnitudes.lean), [Examples.TwoVertexSubdivision](StandingWave/Examples/TwoVertexSubdivision.lean) | — | 4 |
+| [Examples.ThreeVertexComparison](StandingWave/Examples/ThreeVertexComparison.lean) | [Cayley.MidpointCorrespondence](StandingWave/Cayley/MidpointCorrespondence.lean), [Examples.ThreeVertexInterference](StandingWave/Examples/ThreeVertexInterference.lean) | — | 7 |
 | [Examples.ThreeVertexDiscriminant](StandingWave/Examples/ThreeVertexDiscriminant.lean) | [Examples.ThreeVertexComparison](StandingWave/Examples/ThreeVertexComparison.lean) | — | 5 |
-| [Examples.ThreeVertexExample](StandingWave/Examples/ThreeVertexExample.lean) | [Cayley.MidpointEvolution](StandingWave/Cayley/MidpointEvolution.lean) | — | 10 |
-| [Examples.ThreeVertexInterference](StandingWave/Examples/ThreeVertexInterference.lean) | [Complex.ComplexInterference](StandingWave/Complex/ComplexInterference.lean), [Complex.SchrodingerEigenmode](StandingWave/Complex/SchrodingerEigenmode.lean), [Examples.ThreeVertexExample](StandingWave/Examples/ThreeVertexExample.lean) | — | 8 |
+| [Examples.ThreeVertexExample](StandingWave/Examples/ThreeVertexExample.lean) | [Cayley.MidpointEvolution](StandingWave/Cayley/MidpointEvolution.lean) | — | 11 |
+| [Examples.ThreeVertexInterference](StandingWave/Examples/ThreeVertexInterference.lean) | [Complex.ComplexInterference](StandingWave/Complex/ComplexInterference.lean), [Complex.SchrodingerEigenmode](StandingWave/Complex/SchrodingerEigenmode.lean), [Examples.ThreeVertexExample](StandingWave/Examples/ThreeVertexExample.lean) | — | 9 |
+| [Examples.ThreeVertexReadout](StandingWave/Examples/ThreeVertexReadout.lean) | [Examples.ThreeVertexComparison](StandingWave/Examples/ThreeVertexComparison.lean), [Interaction.LocalMixing](StandingWave/Interaction/LocalMixing.lean) | — | 5 |
 | [Examples.TwoVertexComparison](StandingWave/Examples/TwoVertexComparison.lean) | [Cayley.CayleyEigenmode](StandingWave/Cayley/CayleyEigenmode.lean), [Complex.ComplexInterference](StandingWave/Complex/ComplexInterference.lean), [Complex.SchrodingerEigenmode](StandingWave/Complex/SchrodingerEigenmode.lean) | — | 8 |
 | [Examples.TwoVertexMagnitudes](StandingWave/Examples/TwoVertexMagnitudes.lean) | [Complex.PhaseInterference](StandingWave/Complex/PhaseInterference.lean), [Examples.TwoVertexComparison](StandingWave/Examples/TwoVertexComparison.lean) | — | 7 |
 | [Examples.TwoVertexSubdivision](StandingWave/Examples/TwoVertexSubdivision.lean) | [Examples.TwoVertexMagnitudes](StandingWave/Examples/TwoVertexMagnitudes.lean) | — | 6 |
 | [Generator](StandingWave/Generator.lean) | [Generator.GeneratorAnalysis](StandingWave/Generator/GeneratorAnalysis.lean), [Generator.NetworkGenerator](StandingWave/Generator/NetworkGenerator.lean) | — | 4 |
 | [Generator.GeneratorAnalysis](StandingWave/Generator/GeneratorAnalysis.lean) | [Generator.NetworkGenerator](StandingWave/Generator/NetworkGenerator.lean) | — | 9 |
-| [Generator.NetworkGenerator](StandingWave/Generator/NetworkGenerator.lean) | [Core.ConfigurationAlgebra](StandingWave/Core/ConfigurationAlgebra.lean) | — | 31 |
+| [Generator.NetworkGenerator](StandingWave/Generator/NetworkGenerator.lean) | [Core.ConfigurationAlgebra](StandingWave/Core/ConfigurationAlgebra.lean) | — | 32 |
 | [Interaction](StandingWave/Interaction.lean) | [Interaction.CausalDistance](StandingWave/Interaction/CausalDistance.lean), [Interaction.LocalMixing](StandingWave/Interaction/LocalMixing.lean), [Interaction.MixingPaths](StandingWave/Interaction/MixingPaths.lean) | — | 4 |
 | [Interaction.CausalDistance](StandingWave/Interaction/CausalDistance.lean) | [Core.Locality](StandingWave/Core/Locality.lean) | — | 6 |
-| [Interaction.LocalMixing](StandingWave/Interaction/LocalMixing.lean) | [Core.ConfigurationAlgebra](StandingWave/Core/ConfigurationAlgebra.lean) | — | 7 |
+| [Interaction.LocalMixing](StandingWave/Interaction/LocalMixing.lean) | [Core.ConfigurationAlgebra](StandingWave/Core/ConfigurationAlgebra.lean) | — | 9 |
 | [Interaction.MixingPaths](StandingWave/Interaction/MixingPaths.lean) | [Interaction.LocalMixing](StandingWave/Interaction/LocalMixing.lean) | — | 6 |
 | [Scratch](Scratch.lean) | [StandingWave](StandingWave.lean) | — | 0 |
 | [StandingWave](StandingWave.lean) | [Cayley](StandingWave/Cayley.lean), [Complex](StandingWave/Complex.lean), [ComplexEvolution](StandingWave/ComplexEvolution.lean), [Core](StandingWave/Core.lean), [EvolutionAnalysis](StandingWave/EvolutionAnalysis.lean), [Examples](StandingWave/Examples.lean), [Generator](StandingWave/Generator.lean), [Interaction](StandingWave/Interaction.lean), [WavePropagation](StandingWave/WavePropagation.lean) | — | 3 |

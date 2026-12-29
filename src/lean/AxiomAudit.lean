@@ -218,3 +218,15 @@ Quot.sound. The print commands report dependencies without enforcing a policy.
 #print axioms StandingWave.ChainInterference.limitingField_phaseDefect
 #print axioms StandingWave.ChainInterference.midpoint_phaseDefect_tendsto_one
 #print axioms StandingWave.ChainInterference.limitingField_ne_scaled_signal
+
+/-! ## Relative phase revealed by conservative mixing -/
+
+#print axioms StandingWave.ChainInterference.readoutEvent_conserves
+#print axioms StandingWave.ChainInterference.centreReadout_eq
+#print axioms StandingWave.ChainInterference.centreReadout_half_pi
+#print axioms StandingWave.ChainInterference.centreReadout_limit
+#print axioms StandingWave.ChainInterference.centreReadout_contrast
+#print axioms StandingWave.ChainInterference.balancedReadout_values
+#print axioms StandingWave.ChainInterference.balancedReadout_distinguishes
+#print axioms StandingWave.ChainInterference.balancedReadout_optimal
+#print axioms StandingWave.ChainInterference.balancedReadout_tendsto
