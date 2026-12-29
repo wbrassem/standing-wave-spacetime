@@ -17,7 +17,7 @@ GROUPS = {
     "Generator, midpoint and series estimates":
         "NetworkGenerator GeneratorAnalysis MidpointEvolution MidpointCorrespondence CayleyExpansion CayleyAnalysis ThreeVertexExample",
     "Complex fields and mode evolution":
-        "ComplexRepresentation ComplexGenerator ComplexAdjoint SchrodingerCorrespondence SchrodingerEigenmode ComplexConservation ComplexInterference PhaseInterference CayleyPhase CayleyEigenmode",
+        "ComplexRepresentation ComplexGenerator ComplexAdjoint NetworkSpectrum SchrodingerCorrespondence SchrodingerEigenmode ComplexConservation ComplexInterference PhaseInterference CayleyPhase CayleyEigenmode EigenmodeSubdivision SuperpositionSubdivision NetworkSubdivision",
     "Interference and subdivision examples":
         "ThreeVertexInterference ThreeVertexComparison ThreeVertexDiscriminant ThreeVertexReadout TwoVertexComparison TwoVertexMagnitudes TwoVertexSubdivision",
 }

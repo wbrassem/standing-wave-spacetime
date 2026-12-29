@@ -7,6 +7,7 @@ Authors: Wayne Brassem
 import StandingWave.Complex.ComplexRepresentation
 import StandingWave.Complex.ComplexGenerator
 import StandingWave.Complex.ComplexAdjoint
+import StandingWave.Complex.NetworkSpectrum
 import StandingWave.Complex.SchrodingerCorrespondence
 import StandingWave.Complex.SchrodingerEigenmode
 import StandingWave.Complex.ComplexConservation

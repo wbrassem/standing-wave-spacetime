@@ -334,3 +334,89 @@ example (r : NormalizedRotation) :
   exact h
 
 end PhaseReadoutRegression
+
+/-! ## Subdivision on a single network eigenmode -/
+
+section EigenmodeSubdivisionRegression
+
+example (h : ℝ) (N : ℕ) (hN : 0 < N) :
+    cayleyPhase (h / N * (0 : ℝ) / 2) ^ N = 1 := by
+  have he := cayley_subdivision_multiplier_error h 0 N hN
+  simpa [sub_eq_zero] using he
+
+example : |(4 : ℝ) * cayleyPhaseAngle (-1 / 4) 2 - 2| ≤ 1 / 24 := by
+  have he := cayley_subdivision_angle_error (-1) 2 4 (by decide)
+  norm_num at he ⊢
+  exact he
+
+open StandingWave.TwoVertexComparison
+
+example (h : ℝ) (N : ℕ) (hN : 0 < N) (v : Fin 2) :
+    ‖midpointSubdivision network 1 h N symmetricMode v -
+      Complex.exp ((h : ℂ) * (-Complex.I * 2)) * symmetricMode v‖ ≤
+      |h * 2| ^ 3 / (12 * (N : ℝ) ^ 2) * ‖symmetricMode v‖ := by
+  simpa using midpointSubdivision_eigenmode_error network 1 h 2 symmetricMode
+    (by simpa using symmetric_eigen) N hN v
+
+end EigenmodeSubdivisionRegression
+
+/-! ## Finite sums and the original two-vertex field -/
+
+section SuperpositionSubdivisionRegression
+
+open StandingWave.TwoVertexComparison
+
+example (h : ℝ) (N : ℕ) :
+    midpointSubdivision network 1 h N (0 : Fin 2 → ℂ) = 0 := by
+  simpa using midpointSubdivision_sum network 1 h N (∅ : Finset ℕ)
+    (fun _ => symmetricMode)
+
+example (h : ℝ) (N : ℕ) (hN : 0 < N) (v : Fin 2) :
+    ‖midpointSubdivision network 1 h N initial v - trajectory h v‖ ≤
+      |h| ^ 3 / (12 * (N : ℝ) ^ 2) * 4 := by
+  let ω : Fin 2 → ℝ := ![2, 0]
+  let φ : Fin 2 → Fin 2 → ℂ := ![symmetricMode, antisymmetricMode]
+  have ha : ∀ j ∈ Finset.univ, ∀ w, complex_network_coupling network 1 (φ j) w =
+      (ω j : ℂ) * φ j w := by
+    intro j _
+    fin_cases j
+    · simpa [φ, ω] using symmetric_eigen
+    · simpa [φ, ω] using antisymmetric_eigen
+  have hi : ∑ j, φ j = initial := by
+    rw [Fin.sum_univ_two]
+    exact initial_eq_modes.symm
+  have ht : modeTrajectory Finset.univ ω φ h v = trajectory h v := by
+    simp [modeTrajectory, Fin.sum_univ_two, ω, φ, trajectory, field]
+  have hw : modeCubicWeight Finset.univ ω φ v = 4 := by
+    norm_num [modeCubicWeight, Fin.sum_univ_two, ω, φ, symmetricMode, norm_div]
+  have he := midpointSubdivision_modes_error network 1 h Finset.univ ω φ ha N hN v
+  rw [hi, ht, hw] at he
+  exact he
+
+end SuperpositionSubdivisionRegression
+
+/-! ## Arbitrary initial fields without a supplied mode decomposition -/
+
+section NetworkSubdivisionRegression
+
+open Filter Topology
+
+example (network : OscillatorNetwork (Fin 0)) (κ : ℝ) (x : Fin 0 → ℂ) :
+    networkSpectralTrajectory network κ x 0 = x :=
+  networkSpectralTrajectory_zero network κ x
+
+example (κ : ℝ) (x : Fin 3 → ℂ) :
+    ∃ ψ : ℝ → Fin 3 → ℂ, ψ 0 = x ∧
+      ∀ t, network_schrodinger_at exampleChain κ ψ t :=
+  ⟨networkSpectralTrajectory exampleChain κ x,
+    networkSpectralTrajectory_zero exampleChain κ x,
+    networkSpectralTrajectory_solves exampleChain κ x⟩
+
+example (h : ℝ) :
+    Tendsto (fun N => midpointSubdivision exampleChain ChainInterference.coupling h N
+      (ChainInterference.signal 1 0)) atTop
+      (𝓝 (networkSpectralTrajectory exampleChain ChainInterference.coupling
+        (ChainInterference.signal 1 0) h)) :=
+  midpointSubdivision_network_tendsto _ _ _ _
+
+end NetworkSubdivisionRegression

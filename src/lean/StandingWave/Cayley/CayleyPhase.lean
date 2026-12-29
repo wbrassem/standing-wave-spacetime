@@ -320,6 +320,27 @@ theorem cayleyPhase_tendsto_atTop :
   rw [show cayleyPhase = f ∘ Real.arctan from funext cayleyPhase_eq_exp]
   exact hl
 
+/-- A global cubic bound for the phase lag on the nonnegative axis. -/
+theorem arctan_lag_le (x : ℝ) (hx : 0 ≤ x) :
+    x - Real.arctan x ≤ x ^ 3 / 3 := by
+  let f : ℝ → ℝ := fun y => Real.arctan y - y + y ^ 3 / 3
+  have hd (y : ℝ) : HasDerivAt f (y ^ 4 / (1 + y ^ 2)) y := by
+    have h := ((Real.hasDerivAt_arctan y).sub (hasDerivAt_id' y)).add
+      (((hasDerivAt_id' y).pow 3).div_const 3)
+    have hp : 0 < 1 + y ^ 2 := by positivity
+    convert h using 1
+    norm_num
+    field_simp
+    ring
+  have hm : Monotone f := by
+    apply monotone_of_deriv_nonneg (fun y => (hd y).differentiableAt)
+    intro y
+    rw [(hd y).deriv]
+    positivity
+  have h := hm hx
+  simp [f] at h
+  linarith
+
 end ScalarCayleyPhase
 
 end StandingWave

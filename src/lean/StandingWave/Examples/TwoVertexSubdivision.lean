@@ -81,27 +81,6 @@ theorem subdivided_target_normSq (h : ℝ) (N : ℕ) :
     Complex.normSq (stepState (h / N) N 1) = Real.sin (effectiveTime h N) ^ 2 :=
   trajectory_target_normSq (effectiveTime h N)
 
-/-- A global cubic bound for the phase lag on the nonnegative axis. -/
-private theorem arctan_lag_le (x : ℝ) (hx : 0 ≤ x) :
-    x - Real.arctan x ≤ x ^ 3 / 3 := by
-  let f : ℝ → ℝ := fun y => Real.arctan y - y + y ^ 3 / 3
-  have hd (y : ℝ) : HasDerivAt f (y ^ 4 / (1 + y ^ 2)) y := by
-    have h := ((Real.hasDerivAt_arctan y).sub (hasDerivAt_id' y)).add
-      (((hasDerivAt_id' y).pow 3).div_const 3)
-    have hp : 0 < 1 + y ^ 2 := by positivity
-    convert h using 1
-    norm_num
-    field_simp
-    ring
-  have hm : Monotone f := by
-    apply monotone_of_deriv_nonneg (fun y => (hd y).differentiableAt)
-    intro y
-    rw [(hd y).deriv]
-    positivity
-  have h := hm hx
-  simp [f] at h
-  linarith
-
 /-- Accumulating the single-step lag yields a finite error estimate. -/
 theorem effectiveTime_error (h : ℝ) (N : ℕ) (hh : 0 ≤ h) (hN : 0 < N) :
     |h - effectiveTime h N| ≤ h ^ 3 / (3 * (N : ℝ) ^ 2) := by

@@ -230,3 +230,32 @@ Quot.sound. The print commands report dependencies without enforcing a policy.
 #print axioms StandingWave.ChainInterference.balancedReadout_distinguishes
 #print axioms StandingWave.ChainInterference.balancedReadout_optimal
 #print axioms StandingWave.ChainInterference.balancedReadout_tendsto
+
+/-! ## Subdivision of a network eigenmode -/
+
+#print axioms StandingWave.arctan_lag_le
+#print axioms StandingWave.abs_arctan_lag_le
+#print axioms StandingWave.cayley_subdivision_angle_error
+#print axioms StandingWave.cayley_subdivision_multiplier_error
+#print axioms StandingWave.midpoint_iterate_eigenmode
+#print axioms StandingWave.midpointSubdivision_eigenmode_error
+
+/-! ## Subdivision of finite superpositions -/
+
+#print axioms StandingWave.modeTrajectory_zero
+#print axioms StandingWave.modeTrajectory_solves
+#print axioms StandingWave.complex_network_midpoint_update_add
+#print axioms StandingWave.midpointSubdivision_sum
+#print axioms StandingWave.midpointSubdivision_modes_error
+#print axioms StandingWave.midpointSubdivision_modes_tendsto
+
+/-! ## Spectral decomposition and arbitrary finite network fields -/
+
+#print axioms StandingWave.networkCouplingOperator_symmetric
+#print axioms StandingWave.networkEigenbasis_apply
+#print axioms StandingWave.networkMode_sum
+#print axioms StandingWave.networkMode_eigen
+#print axioms StandingWave.networkSpectralTrajectory_zero
+#print axioms StandingWave.networkSpectralTrajectory_solves
+#print axioms StandingWave.midpointSubdivision_network_error
+#print axioms StandingWave.midpointSubdivision_network_tendsto
