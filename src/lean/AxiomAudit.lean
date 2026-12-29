@@ -179,3 +179,20 @@ Quot.sound. The print commands report dependencies without enforcing a policy.
 #print axioms StandingWave.complex_network_midpoint_iff_update
 #print axioms StandingWave.complex_network_midpoint_existsUnique
 #print axioms StandingWave.complex_network_midpoint_conserves
+
+/-! ## Three-frequency phase comparison -/
+
+#print axioms StandingWave.cayleyPhase_double_eq_sq_iff
+#print axioms StandingWave.ChainInterference.phaseDefect_scale
+#print axioms StandingWave.ChainInterference.signal_phaseDefect
+#print axioms StandingWave.ChainInterference.midpoint_phaseDefect
+#print axioms StandingWave.ChainInterference.midpoint_phaseDefect_eq_zero_iff
+#print axioms StandingWave.ChainInterference.midpoint_ne_scaled_signal
+
+/-! ## Three-vertex squared magnitudes -/
+
+#print axioms StandingWave.ChainInterference.signal_intensityDiscriminant
+#print axioms StandingWave.ChainInterference.midpoint_intensities
+#print axioms StandingWave.ChainInterference.midpoint_intensityDiscriminant
+#print axioms StandingWave.ChainInterference.midpoint_intensityDiscriminant_neg
+#print axioms StandingWave.ChainInterference.midpoint_intensities_ne_signal

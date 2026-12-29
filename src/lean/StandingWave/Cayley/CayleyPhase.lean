@@ -281,6 +281,28 @@ theorem cayleyEvolution_hasDerivAt_zero
       ((-Complex.I * (ω : ℂ)) * z) 0 := by
   exact (cayleyPhase_hasDerivAt_zero ω).mul_const z
 
+/--
+Doubling the frequency squares the Cayley multiplier exactly
+when the dimensionless argument vanishes. Comparing complex
+multipliers directly includes all possible full turns of phase.
+-/
+theorem cayleyPhase_double_eq_sq_iff (x : ℝ) :
+    cayleyPhase (2 * x) = cayleyPhase x ^ 2 ↔ x = 0 := by
+  constructor
+  · intro he
+    unfold cayleyPhase at he
+    rw [div_pow, div_eq_div_iff (cayleyPhase_denominator_ne_zero (2 * x))
+      (pow_ne_zero 2 (cayleyPhase_denominator_ne_zero x))] at he
+    push_cast at he
+    by_contra hx
+    have hx' : (x : ℂ) ≠ 0 := by exact_mod_cast hx
+    have hn : (4 : ℂ) * ((x : ℂ) * Complex.I) ^ 3 ≠ 0 :=
+      mul_ne_zero (by norm_num) (pow_ne_zero 3 (mul_ne_zero hx' Complex.I_ne_zero))
+    apply hn
+    linear_combination -1 * he
+  · rintro rfl
+    simp [cayleyPhase]
+
 end ScalarCayleyPhase
 
 end StandingWave

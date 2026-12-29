@@ -236,3 +236,46 @@ example (δ : ℝ) (k : ℕ) :
   (complex_network_midpoint_iff_update network 1 δ _ _).mp (stepState_succ δ k)
 
 end MidpointCorrespondenceRegression
+
+/-! ## A three-frequency obstruction to a common effective time -/
+
+section ThreeVertexComparisonRegression
+
+open StandingWave.ChainInterference
+
+example :
+    phaseDefect (complex_network_midpoint_update exampleChain coupling 0 (signal 1 0)) =
+      0 :=
+  (midpoint_phaseDefect_eq_zero_iff 0).mpr rfl
+
+example (h : ℝ) (hh : h ≠ 0) :
+    ¬ ∃ t : ℝ, complex_network_midpoint_update exampleChain coupling h (signal 1 0) =
+      signal 1 t := by
+  rintro ⟨t, he⟩
+  exact midpoint_ne_scaled_signal h hh t 1 (by simpa using he)
+
+example (t : ℝ) (c : ℂ) :
+    complex_network_midpoint_update exampleChain coupling 1 (signal 1 0) ≠
+      fun v => c * signal 1 t v :=
+  midpoint_ne_scaled_signal 1 one_ne_zero t c
+
+end ThreeVertexComparisonRegression
+
+section ThreeVertexIntensityRegression
+
+open StandingWave.ChainInterference
+
+example :
+    intensityDiscriminant
+      (complex_network_midpoint_update exampleChain coupling 1 (signal 1 0)) =
+      -(1 / 100) := by
+  rw [midpoint_intensityDiscriminant]
+  norm_num
+
+example (t : ℝ) :
+    ∃ v, Complex.normSq
+      (complex_network_midpoint_update exampleChain coupling 1 (signal 1 0) v) ≠
+      Complex.normSq (signal 1 t v) :=
+  midpoint_intensities_ne_signal 1 one_ne_zero t
+
+end ThreeVertexIntensityRegression

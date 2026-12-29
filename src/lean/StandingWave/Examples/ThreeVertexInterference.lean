@@ -29,32 +29,35 @@ private theorem coupling_sq_real : coupling ^ 2 = 1 / 2 := by
   rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
   norm_num
 
-private theorem coupling_sq : (coupling : ℂ) ^ 2 = 1 / 2 := by
+theorem coupling_sq : (coupling : ℂ) ^ 2 = 1 / 2 := by
   rw [← Complex.ofReal_pow, coupling_sq_real]
   norm_num
 
-private noncomputable def low (a : ℂ) : Fin 3 → ℂ :=
+/-- Frequency-zero component with endpoint amplitude a / 4. -/
+noncomputable def low (a : ℂ) : Fin 3 → ℂ :=
   fun v => if v = 1 then -(coupling : ℂ) * a / 2 else a / 4
 
-private noncomputable def high (a : ℂ) : Fin 3 → ℂ :=
+/-- Frequency-two component with endpoint amplitude a / 4. -/
+noncomputable def high (a : ℂ) : Fin 3 → ℂ :=
   fun v => if v = 1 then (coupling : ℂ) * a / 2 else a / 4
 
-private noncomputable def oddMode : Fin 3 → ℂ :=
+/-- Frequency-one component antisymmetric in the endpoints. -/
+noncomputable def oddMode : Fin 3 → ℂ :=
   fun v => if v = 0 then 1 / 2 else if v = 1 then 0 else -1 / 2
 
-private theorem low_eigen (a : ℂ) (v : Fin 3) :
+theorem low_eigen (a : ℂ) (v : Fin 3) :
     complex_network_coupling exampleChain coupling (low a) v = 0 * low a v := by
   fin_cases v <;> norm_num [complex_network_coupling, complex_network_adjacency,
     exampleChain, Fin.sum_univ_succ, low]
   all_goals first | ring1 | linear_combination (-a / 2) * coupling_sq
 
-private theorem high_eigen (a : ℂ) (v : Fin 3) :
+theorem high_eigen (a : ℂ) (v : Fin 3) :
     complex_network_coupling exampleChain coupling (high a) v = 2 * high a v := by
   fin_cases v <;> norm_num [complex_network_coupling, complex_network_adjacency,
     exampleChain, Fin.sum_univ_succ, high]
   all_goals first | ring1 | linear_combination (a / 2) * coupling_sq
 
-private theorem odd_eigen (v : Fin 3) :
+theorem odd_eigen (v : Fin 3) :
     complex_network_coupling exampleChain coupling oddMode v = 1 * oddMode v := by
   fin_cases v <;> norm_num [complex_network_coupling, complex_network_adjacency,
     exampleChain, Fin.sum_univ_succ, oddMode]
