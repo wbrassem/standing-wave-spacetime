@@ -19,7 +19,7 @@ GROUPS = {
     "Complex fields and mode evolution":
         "ComplexRepresentation ComplexGenerator ComplexAdjoint SchrodingerCorrespondence SchrodingerEigenmode ComplexConservation ComplexInterference PhaseInterference CayleyPhase CayleyEigenmode",
     "Interference and subdivision examples":
-        "ThreeVertexInterference ThreeVertexComparison TwoVertexComparison TwoVertexMagnitudes TwoVertexSubdivision",
+        "ThreeVertexInterference ThreeVertexComparison ThreeVertexDiscriminant TwoVertexComparison TwoVertexMagnitudes TwoVertexSubdivision",
 }
 
 

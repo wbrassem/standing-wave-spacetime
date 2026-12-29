@@ -279,3 +279,16 @@ example (t : ℝ) :
   midpoint_intensities_ne_signal 1 one_ne_zero t
 
 end ThreeVertexIntensityRegression
+
+section IntensityPeakRegression
+
+open StandingWave.ChainInterference
+
+example : intensityGap 0 < intensityGap intensityPeakStep :=
+  intensityGap_lt_peak 0 (by rw [abs_zero]; exact intensityPeakStep_pos.ne)
+
+example : intensityGap (-intensityPeakStep) = intensityGap intensityPeakStep := by
+  simpa only [abs_neg, abs_of_pos intensityPeakStep_pos] using
+    (intensityGap_abs (-intensityPeakStep)).symm
+
+end IntensityPeakRegression

@@ -196,3 +196,13 @@ Quot.sound. The print commands report dependencies without enforcing a policy.
 #print axioms StandingWave.ChainInterference.midpoint_intensityDiscriminant
 #print axioms StandingWave.ChainInterference.midpoint_intensityDiscriminant_neg
 #print axioms StandingWave.ChainInterference.midpoint_intensities_ne_signal
+
+/-! ## Peak and positive tail of the intensity discrepancy -/
+
+#print axioms StandingWave.ChainInterference.intensityGap_zero
+#print axioms StandingWave.ChainInterference.intensityGap_abs
+#print axioms StandingWave.ChainInterference.intensityGap_increasing
+#print axioms StandingWave.ChainInterference.intensityGap_decreasing
+#print axioms StandingWave.ChainInterference.intensityGap_lt_peak
+#print axioms StandingWave.ChainInterference.intensityGap_le_inv_sq
+#print axioms StandingWave.ChainInterference.intensityGap_tendsto_atTop
