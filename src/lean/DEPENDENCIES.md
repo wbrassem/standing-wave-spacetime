@@ -61,344 +61,376 @@ The root reaches every library module.
 
 Read **A → B** as **A imports B**. Each diagram shows the outgoing imports of one group. A dependency can reappear in another diagram. Dotted borders mark dependencies whose own imports appear elsewhere. External imports appear only in the table.
 
-### Library entry points and standalone checks
+### Library entry point and standalone checks
 
 ```mermaid
 flowchart TD
-    m0["AxiomAudit"]
-    m1["Scratch"]
-    m53["StandingWave"]
-    m11["Cayley"]
-    style m11 stroke-dasharray: 4 3
-    m22["Complex"]
-    style m22 stroke-dasharray: 4 3
-    m23["ComplexEvolution"]
-    style m23 stroke-dasharray: 4 3
-    m29["Core"]
-    style m29 stroke-dasharray: 4 3
-    m30["EvolutionAnalysis"]
-    style m30 stroke-dasharray: 4 3
-    m40["Examples"]
-    style m40 stroke-dasharray: 4 3
-    m43["Generator"]
-    style m43 stroke-dasharray: 4 3
-    m47["Interaction"]
-    style m47 stroke-dasharray: 4 3
-    m51["Wave"]
-    style m51 stroke-dasharray: 4 3
-    m52["WavePropagation"]
-    style m52 stroke-dasharray: 4 3
-    m54["Verification"]
-    m0 --> m53
-    m1 --> m53
-    m53 --> m11
-    m53 --> m22
-    m53 --> m23
-    m53 --> m29
-    m53 --> m30
-    m53 --> m40
-    m53 --> m43
-    m53 --> m47
-    m53 --> m51
-    m53 --> m52
-    m54 --> m53
+    m_AxiomAudit["AxiomAudit"]
+    m_Scratch["Scratch"]
+    m_StandingWave["StandingWave"]
+    m_StandingWave_2e_Cayley["Cayley"]
+    style m_StandingWave_2e_Cayley stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex["Complex"]
+    style m_StandingWave_2e_Complex stroke-dasharray: 4 3
+    m_StandingWave_2e_ComplexEvolution["ComplexEvolution"]
+    style m_StandingWave_2e_ComplexEvolution stroke-dasharray: 4 3
+    m_StandingWave_2e_Core["Core"]
+    style m_StandingWave_2e_Core stroke-dasharray: 4 3
+    m_StandingWave_2e_EvolutionAnalysis["EvolutionAnalysis"]
+    style m_StandingWave_2e_EvolutionAnalysis stroke-dasharray: 4 3
+    m_StandingWave_2e_Examples["Examples"]
+    style m_StandingWave_2e_Examples stroke-dasharray: 4 3
+    m_StandingWave_2e_Generator["Generator"]
+    style m_StandingWave_2e_Generator stroke-dasharray: 4 3
+    m_StandingWave_2e_Interaction["Interaction"]
+    style m_StandingWave_2e_Interaction stroke-dasharray: 4 3
+    m_StandingWave_2e_Wave["Wave"]
+    style m_StandingWave_2e_Wave stroke-dasharray: 4 3
+    m_StandingWave_2e_WavePropagation["WavePropagation"]
+    style m_StandingWave_2e_WavePropagation stroke-dasharray: 4 3
+    m_Verification["Verification"]
+    m_AxiomAudit --> m_StandingWave
+    m_Scratch --> m_StandingWave
+    m_StandingWave --> m_StandingWave_2e_Cayley
+    m_StandingWave --> m_StandingWave_2e_Complex
+    m_StandingWave --> m_StandingWave_2e_ComplexEvolution
+    m_StandingWave --> m_StandingWave_2e_Core
+    m_StandingWave --> m_StandingWave_2e_EvolutionAnalysis
+    m_StandingWave --> m_StandingWave_2e_Examples
+    m_StandingWave --> m_StandingWave_2e_Generator
+    m_StandingWave --> m_StandingWave_2e_Interaction
+    m_StandingWave --> m_StandingWave_2e_Wave
+    m_StandingWave --> m_StandingWave_2e_WavePropagation
+    m_Verification --> m_StandingWave
 ```
 
 ### Directory and subject entry points
 
 ```mermaid
 flowchart TD
-    m11["Cayley"]
-    m2["Cayley.CayleyAnalysis"]
-    style m2 stroke-dasharray: 4 3
-    m3["Cayley.CayleyEigenmode"]
-    style m3 stroke-dasharray: 4 3
-    m4["Cayley.CayleyExpansion"]
-    style m4 stroke-dasharray: 4 3
-    m5["Cayley.CayleyPhase"]
-    style m5 stroke-dasharray: 4 3
-    m6["Cayley.EigenmodeSubdivision"]
-    style m6 stroke-dasharray: 4 3
-    m7["Cayley.MidpointCorrespondence"]
-    style m7 stroke-dasharray: 4 3
-    m8["Cayley.MidpointEvolution"]
-    style m8 stroke-dasharray: 4 3
-    m9["Cayley.NetworkSubdivision"]
-    style m9 stroke-dasharray: 4 3
-    m10["Cayley.SuperpositionSubdivision"]
-    style m10 stroke-dasharray: 4 3
-    m22["Complex"]
-    m12["Complex.ComplexAdjoint"]
-    style m12 stroke-dasharray: 4 3
-    m13["Complex.ComplexConservation"]
-    style m13 stroke-dasharray: 4 3
-    m14["Complex.ComplexGenerator"]
-    style m14 stroke-dasharray: 4 3
-    m15["Complex.ComplexInterference"]
-    style m15 stroke-dasharray: 4 3
-    m16["Complex.ComplexRepresentation"]
-    style m16 stroke-dasharray: 4 3
-    m17["Complex.NetworkSpectrum"]
-    style m17 stroke-dasharray: 4 3
-    m18["Complex.PhaseInterference"]
-    style m18 stroke-dasharray: 4 3
-    m19["Complex.SchrodingerCorrespondence"]
-    style m19 stroke-dasharray: 4 3
-    m20["Complex.SchrodingerEigenmode"]
-    style m20 stroke-dasharray: 4 3
-    m21["Complex.SchrodingerEvolution"]
-    style m21 stroke-dasharray: 4 3
-    m23["ComplexEvolution"]
-    m29["Core"]
-    m24["Core.ConfigurationAlgebra"]
-    style m24 stroke-dasharray: 4 3
-    m25["Core.Coupling"]
-    style m25 stroke-dasharray: 4 3
-    m26["Core.JointModes"]
-    style m26 stroke-dasharray: 4 3
-    m27["Core.Locality"]
-    style m27 stroke-dasharray: 4 3
-    m28["Core.Oscillator"]
-    style m28 stroke-dasharray: 4 3
-    m30["EvolutionAnalysis"]
-    m40["Examples"]
-    m31["Examples.FourVertexCycle"]
-    style m31 stroke-dasharray: 4 3
-    m32["Examples.ThreeVertexComparison"]
-    style m32 stroke-dasharray: 4 3
-    m33["Examples.ThreeVertexDiscriminant"]
-    style m33 stroke-dasharray: 4 3
-    m34["Examples.ThreeVertexExample"]
-    style m34 stroke-dasharray: 4 3
-    m35["Examples.ThreeVertexInterference"]
-    style m35 stroke-dasharray: 4 3
-    m36["Examples.ThreeVertexReadout"]
-    style m36 stroke-dasharray: 4 3
-    m37["Examples.TwoVertexComparison"]
-    style m37 stroke-dasharray: 4 3
-    m38["Examples.TwoVertexMagnitudes"]
-    style m38 stroke-dasharray: 4 3
-    m39["Examples.TwoVertexSubdivision"]
-    style m39 stroke-dasharray: 4 3
-    m43["Generator"]
-    m41["Generator.GeneratorAnalysis"]
-    style m41 stroke-dasharray: 4 3
-    m42["Generator.NetworkGenerator"]
-    style m42 stroke-dasharray: 4 3
-    m47["Interaction"]
-    m44["Interaction.CausalDistance"]
-    style m44 stroke-dasharray: 4 3
-    m45["Interaction.LocalMixing"]
-    style m45 stroke-dasharray: 4 3
-    m46["Interaction.MixingPaths"]
-    style m46 stroke-dasharray: 4 3
-    m51["Wave"]
-    m48["Wave.GraphLaplacian"]
-    style m48 stroke-dasharray: 4 3
-    m49["Wave.SecondOrder"]
-    style m49 stroke-dasharray: 4 3
-    m50["Wave.WaveCriterion"]
-    style m50 stroke-dasharray: 4 3
-    m52["WavePropagation"]
-    m11 --> m2
-    m11 --> m3
-    m11 --> m4
-    m11 --> m5
-    m11 --> m6
-    m11 --> m7
-    m11 --> m8
-    m11 --> m9
-    m11 --> m10
-    m22 --> m12
-    m22 --> m13
-    m22 --> m14
-    m22 --> m15
-    m22 --> m16
-    m22 --> m17
-    m22 --> m18
-    m22 --> m19
-    m22 --> m20
-    m22 --> m21
-    m23 --> m35
-    m23 --> m39
-    m29 --> m24
-    m29 --> m25
-    m29 --> m26
-    m29 --> m27
-    m29 --> m28
-    m30 --> m2
-    m30 --> m34
-    m40 --> m31
-    m40 --> m32
-    m40 --> m33
-    m40 --> m34
-    m40 --> m35
-    m40 --> m36
-    m40 --> m37
-    m40 --> m38
-    m40 --> m39
-    m43 --> m41
-    m43 --> m42
-    m47 --> m44
-    m47 --> m45
-    m47 --> m46
-    m51 --> m48
-    m51 --> m49
-    m51 --> m50
-    m52 --> m8
-    m52 --> m44
-    m52 --> m46
+    m_StandingWave_2e_Cayley["Cayley"]
+    m_StandingWave_2e_Cayley_2e_CayleyAnalysis["Cayley.CayleyAnalysis"]
+    style m_StandingWave_2e_Cayley_2e_CayleyAnalysis stroke-dasharray: 4 3
+    m_StandingWave_2e_Cayley_2e_CayleyEigenmode["Cayley.CayleyEigenmode"]
+    style m_StandingWave_2e_Cayley_2e_CayleyEigenmode stroke-dasharray: 4 3
+    m_StandingWave_2e_Cayley_2e_CayleyExpansion["Cayley.CayleyExpansion"]
+    style m_StandingWave_2e_Cayley_2e_CayleyExpansion stroke-dasharray: 4 3
+    m_StandingWave_2e_Cayley_2e_CayleyPhase["Cayley.CayleyPhase"]
+    style m_StandingWave_2e_Cayley_2e_CayleyPhase stroke-dasharray: 4 3
+    m_StandingWave_2e_Cayley_2e_EigenmodeSubdivision["Cayley.EigenmodeSubdivision"]
+    style m_StandingWave_2e_Cayley_2e_EigenmodeSubdivision stroke-dasharray: 4 3
+    m_StandingWave_2e_Cayley_2e_MidpointCorrespondence["Cayley.MidpointCorrespondence"]
+    style m_StandingWave_2e_Cayley_2e_MidpointCorrespondence stroke-dasharray: 4 3
+    m_StandingWave_2e_Cayley_2e_MidpointEvolution["Cayley.MidpointEvolution"]
+    style m_StandingWave_2e_Cayley_2e_MidpointEvolution stroke-dasharray: 4 3
+    m_StandingWave_2e_Cayley_2e_NetworkSubdivision["Cayley.NetworkSubdivision"]
+    style m_StandingWave_2e_Cayley_2e_NetworkSubdivision stroke-dasharray: 4 3
+    m_StandingWave_2e_Cayley_2e_SuperpositionSubdivision["Cayley.SuperpositionSubdivision"]
+    style m_StandingWave_2e_Cayley_2e_SuperpositionSubdivision stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex["Complex"]
+    m_StandingWave_2e_Complex_2e_ComplexAdjoint["Complex.ComplexAdjoint"]
+    style m_StandingWave_2e_Complex_2e_ComplexAdjoint stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_ComplexConservation["Complex.ComplexConservation"]
+    style m_StandingWave_2e_Complex_2e_ComplexConservation stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_ComplexGenerator["Complex.ComplexGenerator"]
+    style m_StandingWave_2e_Complex_2e_ComplexGenerator stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_ComplexInterference["Complex.ComplexInterference"]
+    style m_StandingWave_2e_Complex_2e_ComplexInterference stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_ComplexRepresentation["Complex.ComplexRepresentation"]
+    style m_StandingWave_2e_Complex_2e_ComplexRepresentation stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_NetworkSpectrum["Complex.NetworkSpectrum"]
+    style m_StandingWave_2e_Complex_2e_NetworkSpectrum stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_PhaseInterference["Complex.PhaseInterference"]
+    style m_StandingWave_2e_Complex_2e_PhaseInterference stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_SchrodingerCorrespondence["Complex.SchrodingerCorrespondence"]
+    style m_StandingWave_2e_Complex_2e_SchrodingerCorrespondence stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_SchrodingerEigenmode["Complex.SchrodingerEigenmode"]
+    style m_StandingWave_2e_Complex_2e_SchrodingerEigenmode stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_SchrodingerEvolution["Complex.SchrodingerEvolution"]
+    style m_StandingWave_2e_Complex_2e_SchrodingerEvolution stroke-dasharray: 4 3
+    m_StandingWave_2e_ComplexEvolution["ComplexEvolution"]
+    m_StandingWave_2e_Core["Core"]
+    m_StandingWave_2e_Core_2e_ConfigurationAlgebra["Core.ConfigurationAlgebra"]
+    style m_StandingWave_2e_Core_2e_ConfigurationAlgebra stroke-dasharray: 4 3
+    m_StandingWave_2e_Core_2e_Coupling["Core.Coupling"]
+    style m_StandingWave_2e_Core_2e_Coupling stroke-dasharray: 4 3
+    m_StandingWave_2e_Core_2e_JointModes["Core.JointModes"]
+    style m_StandingWave_2e_Core_2e_JointModes stroke-dasharray: 4 3
+    m_StandingWave_2e_Core_2e_Locality["Core.Locality"]
+    style m_StandingWave_2e_Core_2e_Locality stroke-dasharray: 4 3
+    m_StandingWave_2e_Core_2e_Oscillator["Core.Oscillator"]
+    style m_StandingWave_2e_Core_2e_Oscillator stroke-dasharray: 4 3
+    m_StandingWave_2e_EvolutionAnalysis["EvolutionAnalysis"]
+    m_StandingWave_2e_Examples["Examples"]
+    m_StandingWave_2e_Examples_2e_FourVertexCycle["Examples.FourVertexCycle"]
+    style m_StandingWave_2e_Examples_2e_FourVertexCycle stroke-dasharray: 4 3
+    m_StandingWave_2e_Examples_2e_ThreeVertexComparison["Examples.ThreeVertexComparison"]
+    style m_StandingWave_2e_Examples_2e_ThreeVertexComparison stroke-dasharray: 4 3
+    m_StandingWave_2e_Examples_2e_ThreeVertexDiscriminant["Examples.ThreeVertexDiscriminant"]
+    style m_StandingWave_2e_Examples_2e_ThreeVertexDiscriminant stroke-dasharray: 4 3
+    m_StandingWave_2e_Examples_2e_ThreeVertexExample["Examples.ThreeVertexExample"]
+    style m_StandingWave_2e_Examples_2e_ThreeVertexExample stroke-dasharray: 4 3
+    m_StandingWave_2e_Examples_2e_ThreeVertexInterference["Examples.ThreeVertexInterference"]
+    style m_StandingWave_2e_Examples_2e_ThreeVertexInterference stroke-dasharray: 4 3
+    m_StandingWave_2e_Examples_2e_ThreeVertexReadout["Examples.ThreeVertexReadout"]
+    style m_StandingWave_2e_Examples_2e_ThreeVertexReadout stroke-dasharray: 4 3
+    m_StandingWave_2e_Examples_2e_TwoVertexComparison["Examples.TwoVertexComparison"]
+    style m_StandingWave_2e_Examples_2e_TwoVertexComparison stroke-dasharray: 4 3
+    m_StandingWave_2e_Examples_2e_TwoVertexMagnitudes["Examples.TwoVertexMagnitudes"]
+    style m_StandingWave_2e_Examples_2e_TwoVertexMagnitudes stroke-dasharray: 4 3
+    m_StandingWave_2e_Examples_2e_TwoVertexSubdivision["Examples.TwoVertexSubdivision"]
+    style m_StandingWave_2e_Examples_2e_TwoVertexSubdivision stroke-dasharray: 4 3
+    m_StandingWave_2e_Generator["Generator"]
+    m_StandingWave_2e_Generator_2e_GeneratorAnalysis["Generator.GeneratorAnalysis"]
+    style m_StandingWave_2e_Generator_2e_GeneratorAnalysis stroke-dasharray: 4 3
+    m_StandingWave_2e_Generator_2e_NetworkGenerator["Generator.NetworkGenerator"]
+    style m_StandingWave_2e_Generator_2e_NetworkGenerator stroke-dasharray: 4 3
+    m_StandingWave_2e_Interaction["Interaction"]
+    m_StandingWave_2e_Interaction_2e_CausalDistance["Interaction.CausalDistance"]
+    style m_StandingWave_2e_Interaction_2e_CausalDistance stroke-dasharray: 4 3
+    m_StandingWave_2e_Interaction_2e_LocalMixing["Interaction.LocalMixing"]
+    style m_StandingWave_2e_Interaction_2e_LocalMixing stroke-dasharray: 4 3
+    m_StandingWave_2e_Interaction_2e_MixingPaths["Interaction.MixingPaths"]
+    style m_StandingWave_2e_Interaction_2e_MixingPaths stroke-dasharray: 4 3
+    m_StandingWave_2e_Wave["Wave"]
+    m_StandingWave_2e_Wave_2e_GraphLaplacian["Wave.GraphLaplacian"]
+    style m_StandingWave_2e_Wave_2e_GraphLaplacian stroke-dasharray: 4 3
+    m_StandingWave_2e_Wave_2e_SecondOrder["Wave.SecondOrder"]
+    style m_StandingWave_2e_Wave_2e_SecondOrder stroke-dasharray: 4 3
+    m_StandingWave_2e_Wave_2e_WaveCriterion["Wave.WaveCriterion"]
+    style m_StandingWave_2e_Wave_2e_WaveCriterion stroke-dasharray: 4 3
+    m_StandingWave_2e_WavePropagation["WavePropagation"]
+    m_StandingWave_2e_Cayley --> m_StandingWave_2e_Cayley_2e_CayleyAnalysis
+    m_StandingWave_2e_Cayley --> m_StandingWave_2e_Cayley_2e_CayleyEigenmode
+    m_StandingWave_2e_Cayley --> m_StandingWave_2e_Cayley_2e_CayleyExpansion
+    m_StandingWave_2e_Cayley --> m_StandingWave_2e_Cayley_2e_CayleyPhase
+    m_StandingWave_2e_Cayley --> m_StandingWave_2e_Cayley_2e_EigenmodeSubdivision
+    m_StandingWave_2e_Cayley --> m_StandingWave_2e_Cayley_2e_MidpointCorrespondence
+    m_StandingWave_2e_Cayley --> m_StandingWave_2e_Cayley_2e_MidpointEvolution
+    m_StandingWave_2e_Cayley --> m_StandingWave_2e_Cayley_2e_NetworkSubdivision
+    m_StandingWave_2e_Cayley --> m_StandingWave_2e_Cayley_2e_SuperpositionSubdivision
+    m_StandingWave_2e_Complex --> m_StandingWave_2e_Complex_2e_ComplexAdjoint
+    m_StandingWave_2e_Complex --> m_StandingWave_2e_Complex_2e_ComplexConservation
+    m_StandingWave_2e_Complex --> m_StandingWave_2e_Complex_2e_ComplexGenerator
+    m_StandingWave_2e_Complex --> m_StandingWave_2e_Complex_2e_ComplexInterference
+    m_StandingWave_2e_Complex --> m_StandingWave_2e_Complex_2e_ComplexRepresentation
+    m_StandingWave_2e_Complex --> m_StandingWave_2e_Complex_2e_NetworkSpectrum
+    m_StandingWave_2e_Complex --> m_StandingWave_2e_Complex_2e_PhaseInterference
+    m_StandingWave_2e_Complex --> m_StandingWave_2e_Complex_2e_SchrodingerCorrespondence
+    m_StandingWave_2e_Complex --> m_StandingWave_2e_Complex_2e_SchrodingerEigenmode
+    m_StandingWave_2e_Complex --> m_StandingWave_2e_Complex_2e_SchrodingerEvolution
+    m_StandingWave_2e_ComplexEvolution --> m_StandingWave_2e_Examples_2e_ThreeVertexInterference
+    m_StandingWave_2e_ComplexEvolution --> m_StandingWave_2e_Examples_2e_TwoVertexSubdivision
+    m_StandingWave_2e_Core --> m_StandingWave_2e_Core_2e_ConfigurationAlgebra
+    m_StandingWave_2e_Core --> m_StandingWave_2e_Core_2e_Coupling
+    m_StandingWave_2e_Core --> m_StandingWave_2e_Core_2e_JointModes
+    m_StandingWave_2e_Core --> m_StandingWave_2e_Core_2e_Locality
+    m_StandingWave_2e_Core --> m_StandingWave_2e_Core_2e_Oscillator
+    m_StandingWave_2e_EvolutionAnalysis --> m_StandingWave_2e_Cayley_2e_CayleyAnalysis
+    m_StandingWave_2e_EvolutionAnalysis --> m_StandingWave_2e_Examples_2e_ThreeVertexExample
+    m_StandingWave_2e_Examples --> m_StandingWave_2e_Examples_2e_FourVertexCycle
+    m_StandingWave_2e_Examples --> m_StandingWave_2e_Examples_2e_ThreeVertexComparison
+    m_StandingWave_2e_Examples --> m_StandingWave_2e_Examples_2e_ThreeVertexDiscriminant
+    m_StandingWave_2e_Examples --> m_StandingWave_2e_Examples_2e_ThreeVertexExample
+    m_StandingWave_2e_Examples --> m_StandingWave_2e_Examples_2e_ThreeVertexInterference
+    m_StandingWave_2e_Examples --> m_StandingWave_2e_Examples_2e_ThreeVertexReadout
+    m_StandingWave_2e_Examples --> m_StandingWave_2e_Examples_2e_TwoVertexComparison
+    m_StandingWave_2e_Examples --> m_StandingWave_2e_Examples_2e_TwoVertexMagnitudes
+    m_StandingWave_2e_Examples --> m_StandingWave_2e_Examples_2e_TwoVertexSubdivision
+    m_StandingWave_2e_Generator --> m_StandingWave_2e_Generator_2e_GeneratorAnalysis
+    m_StandingWave_2e_Generator --> m_StandingWave_2e_Generator_2e_NetworkGenerator
+    m_StandingWave_2e_Interaction --> m_StandingWave_2e_Interaction_2e_CausalDistance
+    m_StandingWave_2e_Interaction --> m_StandingWave_2e_Interaction_2e_LocalMixing
+    m_StandingWave_2e_Interaction --> m_StandingWave_2e_Interaction_2e_MixingPaths
+    m_StandingWave_2e_Wave --> m_StandingWave_2e_Wave_2e_GraphLaplacian
+    m_StandingWave_2e_Wave --> m_StandingWave_2e_Wave_2e_SecondOrder
+    m_StandingWave_2e_Wave --> m_StandingWave_2e_Wave_2e_WaveCriterion
+    m_StandingWave_2e_WavePropagation --> m_StandingWave_2e_Cayley_2e_MidpointEvolution
+    m_StandingWave_2e_WavePropagation --> m_StandingWave_2e_Interaction_2e_CausalDistance
+    m_StandingWave_2e_WavePropagation --> m_StandingWave_2e_Interaction_2e_MixingPaths
 ```
 
-### Oscillators, interactions and local mixing
+### Cayley modules
 
 ```mermaid
 flowchart TD
-    m24["Core.ConfigurationAlgebra"]
-    m25["Core.Coupling"]
-    m26["Core.JointModes"]
-    m27["Core.Locality"]
-    m28["Core.Oscillator"]
-    m44["Interaction.CausalDistance"]
-    m45["Interaction.LocalMixing"]
-    m46["Interaction.MixingPaths"]
-    m24 --> m27
-    m25 --> m28
-    m26 --> m25
-    m27 --> m25
-    m44 --> m27
-    m45 --> m24
-    m46 --> m45
+    m_StandingWave_2e_Cayley_2e_CayleyAnalysis["Cayley.CayleyAnalysis"]
+    m_StandingWave_2e_Cayley_2e_CayleyEigenmode["Cayley.CayleyEigenmode"]
+    m_StandingWave_2e_Cayley_2e_CayleyExpansion["Cayley.CayleyExpansion"]
+    m_StandingWave_2e_Cayley_2e_CayleyPhase["Cayley.CayleyPhase"]
+    m_StandingWave_2e_Cayley_2e_EigenmodeSubdivision["Cayley.EigenmodeSubdivision"]
+    m_StandingWave_2e_Cayley_2e_MidpointCorrespondence["Cayley.MidpointCorrespondence"]
+    m_StandingWave_2e_Cayley_2e_MidpointEvolution["Cayley.MidpointEvolution"]
+    m_StandingWave_2e_Cayley_2e_NetworkSubdivision["Cayley.NetworkSubdivision"]
+    m_StandingWave_2e_Cayley_2e_SuperpositionSubdivision["Cayley.SuperpositionSubdivision"]
+    m_StandingWave_2e_Complex_2e_ComplexAdjoint["Complex.ComplexAdjoint"]
+    style m_StandingWave_2e_Complex_2e_ComplexAdjoint stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_NetworkSpectrum["Complex.NetworkSpectrum"]
+    style m_StandingWave_2e_Complex_2e_NetworkSpectrum stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_SchrodingerEigenmode["Complex.SchrodingerEigenmode"]
+    style m_StandingWave_2e_Complex_2e_SchrodingerEigenmode stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_SchrodingerEvolution["Complex.SchrodingerEvolution"]
+    style m_StandingWave_2e_Complex_2e_SchrodingerEvolution stroke-dasharray: 4 3
+    m_StandingWave_2e_Generator_2e_GeneratorAnalysis["Generator.GeneratorAnalysis"]
+    style m_StandingWave_2e_Generator_2e_GeneratorAnalysis stroke-dasharray: 4 3
+    m_StandingWave_2e_Generator_2e_NetworkGenerator["Generator.NetworkGenerator"]
+    style m_StandingWave_2e_Generator_2e_NetworkGenerator stroke-dasharray: 4 3
+    m_StandingWave_2e_Cayley_2e_CayleyAnalysis --> m_StandingWave_2e_Cayley_2e_CayleyExpansion
+    m_StandingWave_2e_Cayley_2e_CayleyAnalysis --> m_StandingWave_2e_Cayley_2e_MidpointEvolution
+    m_StandingWave_2e_Cayley_2e_CayleyEigenmode --> m_StandingWave_2e_Cayley_2e_CayleyPhase
+    m_StandingWave_2e_Cayley_2e_CayleyEigenmode --> m_StandingWave_2e_Complex_2e_ComplexAdjoint
+    m_StandingWave_2e_Cayley_2e_CayleyExpansion --> m_StandingWave_2e_Generator_2e_GeneratorAnalysis
+    m_StandingWave_2e_Cayley_2e_EigenmodeSubdivision --> m_StandingWave_2e_Cayley_2e_MidpointCorrespondence
+    m_StandingWave_2e_Cayley_2e_EigenmodeSubdivision --> m_StandingWave_2e_Complex_2e_SchrodingerEigenmode
+    m_StandingWave_2e_Cayley_2e_MidpointCorrespondence --> m_StandingWave_2e_Cayley_2e_CayleyEigenmode
+    m_StandingWave_2e_Cayley_2e_MidpointCorrespondence --> m_StandingWave_2e_Cayley_2e_MidpointEvolution
+    m_StandingWave_2e_Cayley_2e_MidpointEvolution --> m_StandingWave_2e_Generator_2e_NetworkGenerator
+    m_StandingWave_2e_Cayley_2e_NetworkSubdivision --> m_StandingWave_2e_Cayley_2e_SuperpositionSubdivision
+    m_StandingWave_2e_Cayley_2e_NetworkSubdivision --> m_StandingWave_2e_Complex_2e_NetworkSpectrum
+    m_StandingWave_2e_Cayley_2e_SuperpositionSubdivision --> m_StandingWave_2e_Cayley_2e_EigenmodeSubdivision
+    m_StandingWave_2e_Cayley_2e_SuperpositionSubdivision --> m_StandingWave_2e_Complex_2e_SchrodingerEvolution
 ```
 
-### Generator, midpoint and series estimates
+### Complex modules
 
 ```mermaid
 flowchart TD
-    m2["Cayley.CayleyAnalysis"]
-    m3["Cayley.CayleyEigenmode"]
-    style m3 stroke-dasharray: 4 3
-    m4["Cayley.CayleyExpansion"]
-    m7["Cayley.MidpointCorrespondence"]
-    m8["Cayley.MidpointEvolution"]
-    m19["Complex.SchrodingerCorrespondence"]
-    style m19 stroke-dasharray: 4 3
-    m24["Core.ConfigurationAlgebra"]
-    style m24 stroke-dasharray: 4 3
-    m34["Examples.ThreeVertexExample"]
-    m41["Generator.GeneratorAnalysis"]
-    m42["Generator.NetworkGenerator"]
-    m48["Wave.GraphLaplacian"]
-    m49["Wave.SecondOrder"]
-    m50["Wave.WaveCriterion"]
-    m2 --> m4
-    m2 --> m8
-    m4 --> m41
-    m7 --> m3
-    m7 --> m8
-    m8 --> m42
-    m34 --> m8
-    m41 --> m42
-    m42 --> m24
-    m48 --> m49
-    m49 --> m19
-    m49 --> m41
-    m50 --> m48
+    m_StandingWave_2e_Complex_2e_ComplexAdjoint["Complex.ComplexAdjoint"]
+    m_StandingWave_2e_Complex_2e_ComplexConservation["Complex.ComplexConservation"]
+    m_StandingWave_2e_Complex_2e_ComplexGenerator["Complex.ComplexGenerator"]
+    m_StandingWave_2e_Complex_2e_ComplexInterference["Complex.ComplexInterference"]
+    m_StandingWave_2e_Complex_2e_ComplexRepresentation["Complex.ComplexRepresentation"]
+    m_StandingWave_2e_Complex_2e_NetworkSpectrum["Complex.NetworkSpectrum"]
+    m_StandingWave_2e_Complex_2e_PhaseInterference["Complex.PhaseInterference"]
+    m_StandingWave_2e_Complex_2e_SchrodingerCorrespondence["Complex.SchrodingerCorrespondence"]
+    m_StandingWave_2e_Complex_2e_SchrodingerEigenmode["Complex.SchrodingerEigenmode"]
+    m_StandingWave_2e_Complex_2e_SchrodingerEvolution["Complex.SchrodingerEvolution"]
+    m_StandingWave_2e_Core_2e_ConfigurationAlgebra["Core.ConfigurationAlgebra"]
+    style m_StandingWave_2e_Core_2e_ConfigurationAlgebra stroke-dasharray: 4 3
+    m_StandingWave_2e_Generator_2e_NetworkGenerator["Generator.NetworkGenerator"]
+    style m_StandingWave_2e_Generator_2e_NetworkGenerator stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_ComplexAdjoint --> m_StandingWave_2e_Complex_2e_ComplexGenerator
+    m_StandingWave_2e_Complex_2e_ComplexConservation --> m_StandingWave_2e_Complex_2e_ComplexAdjoint
+    m_StandingWave_2e_Complex_2e_ComplexConservation --> m_StandingWave_2e_Complex_2e_SchrodingerCorrespondence
+    m_StandingWave_2e_Complex_2e_ComplexGenerator --> m_StandingWave_2e_Complex_2e_ComplexRepresentation
+    m_StandingWave_2e_Complex_2e_ComplexGenerator --> m_StandingWave_2e_Generator_2e_NetworkGenerator
+    m_StandingWave_2e_Complex_2e_ComplexInterference --> m_StandingWave_2e_Complex_2e_ComplexConservation
+    m_StandingWave_2e_Complex_2e_ComplexRepresentation --> m_StandingWave_2e_Core_2e_ConfigurationAlgebra
+    m_StandingWave_2e_Complex_2e_NetworkSpectrum --> m_StandingWave_2e_Complex_2e_ComplexAdjoint
+    m_StandingWave_2e_Complex_2e_PhaseInterference --> m_StandingWave_2e_Complex_2e_ComplexInterference
+    m_StandingWave_2e_Complex_2e_SchrodingerCorrespondence --> m_StandingWave_2e_Complex_2e_ComplexGenerator
+    m_StandingWave_2e_Complex_2e_SchrodingerEigenmode --> m_StandingWave_2e_Complex_2e_ComplexAdjoint
+    m_StandingWave_2e_Complex_2e_SchrodingerEigenmode --> m_StandingWave_2e_Complex_2e_SchrodingerCorrespondence
+    m_StandingWave_2e_Complex_2e_SchrodingerEvolution --> m_StandingWave_2e_Complex_2e_ComplexInterference
+    m_StandingWave_2e_Complex_2e_SchrodingerEvolution --> m_StandingWave_2e_Complex_2e_NetworkSpectrum
+    m_StandingWave_2e_Complex_2e_SchrodingerEvolution --> m_StandingWave_2e_Complex_2e_SchrodingerEigenmode
 ```
 
-### Complex fields and mode evolution
+### Core modules
 
 ```mermaid
 flowchart TD
-    m3["Cayley.CayleyEigenmode"]
-    m5["Cayley.CayleyPhase"]
-    m6["Cayley.EigenmodeSubdivision"]
-    m7["Cayley.MidpointCorrespondence"]
-    style m7 stroke-dasharray: 4 3
-    m9["Cayley.NetworkSubdivision"]
-    m10["Cayley.SuperpositionSubdivision"]
-    m12["Complex.ComplexAdjoint"]
-    m13["Complex.ComplexConservation"]
-    m14["Complex.ComplexGenerator"]
-    m15["Complex.ComplexInterference"]
-    m16["Complex.ComplexRepresentation"]
-    m17["Complex.NetworkSpectrum"]
-    m18["Complex.PhaseInterference"]
-    m19["Complex.SchrodingerCorrespondence"]
-    m20["Complex.SchrodingerEigenmode"]
-    m21["Complex.SchrodingerEvolution"]
-    m24["Core.ConfigurationAlgebra"]
-    style m24 stroke-dasharray: 4 3
-    m42["Generator.NetworkGenerator"]
-    style m42 stroke-dasharray: 4 3
-    m3 --> m5
-    m3 --> m12
-    m6 --> m7
-    m6 --> m20
-    m9 --> m10
-    m9 --> m17
-    m10 --> m6
-    m10 --> m21
-    m12 --> m14
-    m13 --> m12
-    m13 --> m19
-    m14 --> m16
-    m14 --> m42
-    m15 --> m13
-    m16 --> m24
-    m17 --> m12
-    m18 --> m15
-    m19 --> m14
-    m20 --> m12
-    m20 --> m19
-    m21 --> m15
-    m21 --> m17
-    m21 --> m20
+    m_StandingWave_2e_Core_2e_ConfigurationAlgebra["Core.ConfigurationAlgebra"]
+    m_StandingWave_2e_Core_2e_Coupling["Core.Coupling"]
+    m_StandingWave_2e_Core_2e_JointModes["Core.JointModes"]
+    m_StandingWave_2e_Core_2e_Locality["Core.Locality"]
+    m_StandingWave_2e_Core_2e_Oscillator["Core.Oscillator"]
+    m_StandingWave_2e_Core_2e_ConfigurationAlgebra --> m_StandingWave_2e_Core_2e_Locality
+    m_StandingWave_2e_Core_2e_Coupling --> m_StandingWave_2e_Core_2e_Oscillator
+    m_StandingWave_2e_Core_2e_JointModes --> m_StandingWave_2e_Core_2e_Coupling
+    m_StandingWave_2e_Core_2e_Locality --> m_StandingWave_2e_Core_2e_Coupling
 ```
 
-### Interference and subdivision examples
+### Examples modules
 
 ```mermaid
 flowchart TD
-    m3["Cayley.CayleyEigenmode"]
-    style m3 stroke-dasharray: 4 3
-    m7["Cayley.MidpointCorrespondence"]
-    style m7 stroke-dasharray: 4 3
-    m15["Complex.ComplexInterference"]
-    style m15 stroke-dasharray: 4 3
-    m18["Complex.PhaseInterference"]
-    style m18 stroke-dasharray: 4 3
-    m20["Complex.SchrodingerEigenmode"]
-    style m20 stroke-dasharray: 4 3
-    m31["Examples.FourVertexCycle"]
-    m32["Examples.ThreeVertexComparison"]
-    m33["Examples.ThreeVertexDiscriminant"]
-    m34["Examples.ThreeVertexExample"]
-    style m34 stroke-dasharray: 4 3
-    m35["Examples.ThreeVertexInterference"]
-    m36["Examples.ThreeVertexReadout"]
-    m37["Examples.TwoVertexComparison"]
-    m38["Examples.TwoVertexMagnitudes"]
-    m39["Examples.TwoVertexSubdivision"]
-    m45["Interaction.LocalMixing"]
-    style m45 stroke-dasharray: 4 3
-    m50["Wave.WaveCriterion"]
-    style m50 stroke-dasharray: 4 3
-    m31 --> m50
-    m32 --> m7
-    m32 --> m35
-    m33 --> m32
-    m35 --> m15
-    m35 --> m20
-    m35 --> m34
-    m36 --> m32
-    m36 --> m45
-    m37 --> m3
-    m37 --> m15
-    m37 --> m20
-    m38 --> m18
-    m38 --> m37
-    m39 --> m38
+    m_StandingWave_2e_Cayley_2e_CayleyEigenmode["Cayley.CayleyEigenmode"]
+    style m_StandingWave_2e_Cayley_2e_CayleyEigenmode stroke-dasharray: 4 3
+    m_StandingWave_2e_Cayley_2e_MidpointCorrespondence["Cayley.MidpointCorrespondence"]
+    style m_StandingWave_2e_Cayley_2e_MidpointCorrespondence stroke-dasharray: 4 3
+    m_StandingWave_2e_Cayley_2e_MidpointEvolution["Cayley.MidpointEvolution"]
+    style m_StandingWave_2e_Cayley_2e_MidpointEvolution stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_ComplexInterference["Complex.ComplexInterference"]
+    style m_StandingWave_2e_Complex_2e_ComplexInterference stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_PhaseInterference["Complex.PhaseInterference"]
+    style m_StandingWave_2e_Complex_2e_PhaseInterference stroke-dasharray: 4 3
+    m_StandingWave_2e_Complex_2e_SchrodingerEigenmode["Complex.SchrodingerEigenmode"]
+    style m_StandingWave_2e_Complex_2e_SchrodingerEigenmode stroke-dasharray: 4 3
+    m_StandingWave_2e_Examples_2e_FourVertexCycle["Examples.FourVertexCycle"]
+    m_StandingWave_2e_Examples_2e_ThreeVertexComparison["Examples.ThreeVertexComparison"]
+    m_StandingWave_2e_Examples_2e_ThreeVertexDiscriminant["Examples.ThreeVertexDiscriminant"]
+    m_StandingWave_2e_Examples_2e_ThreeVertexExample["Examples.ThreeVertexExample"]
+    m_StandingWave_2e_Examples_2e_ThreeVertexInterference["Examples.ThreeVertexInterference"]
+    m_StandingWave_2e_Examples_2e_ThreeVertexReadout["Examples.ThreeVertexReadout"]
+    m_StandingWave_2e_Examples_2e_TwoVertexComparison["Examples.TwoVertexComparison"]
+    m_StandingWave_2e_Examples_2e_TwoVertexMagnitudes["Examples.TwoVertexMagnitudes"]
+    m_StandingWave_2e_Examples_2e_TwoVertexSubdivision["Examples.TwoVertexSubdivision"]
+    m_StandingWave_2e_Interaction_2e_LocalMixing["Interaction.LocalMixing"]
+    style m_StandingWave_2e_Interaction_2e_LocalMixing stroke-dasharray: 4 3
+    m_StandingWave_2e_Wave_2e_WaveCriterion["Wave.WaveCriterion"]
+    style m_StandingWave_2e_Wave_2e_WaveCriterion stroke-dasharray: 4 3
+    m_StandingWave_2e_Examples_2e_FourVertexCycle --> m_StandingWave_2e_Wave_2e_WaveCriterion
+    m_StandingWave_2e_Examples_2e_ThreeVertexComparison --> m_StandingWave_2e_Cayley_2e_MidpointCorrespondence
+    m_StandingWave_2e_Examples_2e_ThreeVertexComparison --> m_StandingWave_2e_Examples_2e_ThreeVertexInterference
+    m_StandingWave_2e_Examples_2e_ThreeVertexDiscriminant --> m_StandingWave_2e_Examples_2e_ThreeVertexComparison
+    m_StandingWave_2e_Examples_2e_ThreeVertexExample --> m_StandingWave_2e_Cayley_2e_MidpointEvolution
+    m_StandingWave_2e_Examples_2e_ThreeVertexInterference --> m_StandingWave_2e_Complex_2e_ComplexInterference
+    m_StandingWave_2e_Examples_2e_ThreeVertexInterference --> m_StandingWave_2e_Complex_2e_SchrodingerEigenmode
+    m_StandingWave_2e_Examples_2e_ThreeVertexInterference --> m_StandingWave_2e_Examples_2e_ThreeVertexExample
+    m_StandingWave_2e_Examples_2e_ThreeVertexReadout --> m_StandingWave_2e_Examples_2e_ThreeVertexComparison
+    m_StandingWave_2e_Examples_2e_ThreeVertexReadout --> m_StandingWave_2e_Interaction_2e_LocalMixing
+    m_StandingWave_2e_Examples_2e_TwoVertexComparison --> m_StandingWave_2e_Cayley_2e_CayleyEigenmode
+    m_StandingWave_2e_Examples_2e_TwoVertexComparison --> m_StandingWave_2e_Complex_2e_ComplexInterference
+    m_StandingWave_2e_Examples_2e_TwoVertexComparison --> m_StandingWave_2e_Complex_2e_SchrodingerEigenmode
+    m_StandingWave_2e_Examples_2e_TwoVertexMagnitudes --> m_StandingWave_2e_Complex_2e_PhaseInterference
+    m_StandingWave_2e_Examples_2e_TwoVertexMagnitudes --> m_StandingWave_2e_Examples_2e_TwoVertexComparison
+    m_StandingWave_2e_Examples_2e_TwoVertexSubdivision --> m_StandingWave_2e_Examples_2e_TwoVertexMagnitudes
+```
+
+### Generator modules
+
+```mermaid
+flowchart TD
+    m_StandingWave_2e_Core_2e_ConfigurationAlgebra["Core.ConfigurationAlgebra"]
+    style m_StandingWave_2e_Core_2e_ConfigurationAlgebra stroke-dasharray: 4 3
+    m_StandingWave_2e_Generator_2e_GeneratorAnalysis["Generator.GeneratorAnalysis"]
+    m_StandingWave_2e_Generator_2e_NetworkGenerator["Generator.NetworkGenerator"]
+    m_StandingWave_2e_Generator_2e_GeneratorAnalysis --> m_StandingWave_2e_Generator_2e_NetworkGenerator
+    m_StandingWave_2e_Generator_2e_NetworkGenerator --> m_StandingWave_2e_Core_2e_ConfigurationAlgebra
+```
+
+### Interaction modules
+
+```mermaid
+flowchart TD
+    m_StandingWave_2e_Core_2e_ConfigurationAlgebra["Core.ConfigurationAlgebra"]
+    style m_StandingWave_2e_Core_2e_ConfigurationAlgebra stroke-dasharray: 4 3
+    m_StandingWave_2e_Core_2e_Locality["Core.Locality"]
+    style m_StandingWave_2e_Core_2e_Locality stroke-dasharray: 4 3
+    m_StandingWave_2e_Interaction_2e_CausalDistance["Interaction.CausalDistance"]
+    m_StandingWave_2e_Interaction_2e_LocalMixing["Interaction.LocalMixing"]
+    m_StandingWave_2e_Interaction_2e_MixingPaths["Interaction.MixingPaths"]
+    m_StandingWave_2e_Interaction_2e_CausalDistance --> m_StandingWave_2e_Core_2e_Locality
+    m_StandingWave_2e_Interaction_2e_LocalMixing --> m_StandingWave_2e_Core_2e_ConfigurationAlgebra
+    m_StandingWave_2e_Interaction_2e_MixingPaths --> m_StandingWave_2e_Interaction_2e_LocalMixing
+```
+
+### Wave modules
+
+```mermaid
+flowchart TD
+    m_StandingWave_2e_Complex_2e_SchrodingerCorrespondence["Complex.SchrodingerCorrespondence"]
+    style m_StandingWave_2e_Complex_2e_SchrodingerCorrespondence stroke-dasharray: 4 3
+    m_StandingWave_2e_Generator_2e_GeneratorAnalysis["Generator.GeneratorAnalysis"]
+    style m_StandingWave_2e_Generator_2e_GeneratorAnalysis stroke-dasharray: 4 3
+    m_StandingWave_2e_Wave_2e_GraphLaplacian["Wave.GraphLaplacian"]
+    m_StandingWave_2e_Wave_2e_SecondOrder["Wave.SecondOrder"]
+    m_StandingWave_2e_Wave_2e_WaveCriterion["Wave.WaveCriterion"]
+    m_StandingWave_2e_Wave_2e_GraphLaplacian --> m_StandingWave_2e_Wave_2e_SecondOrder
+    m_StandingWave_2e_Wave_2e_SecondOrder --> m_StandingWave_2e_Complex_2e_SchrodingerCorrespondence
+    m_StandingWave_2e_Wave_2e_SecondOrder --> m_StandingWave_2e_Generator_2e_GeneratorAnalysis
+    m_StandingWave_2e_Wave_2e_WaveCriterion --> m_StandingWave_2e_Wave_2e_GraphLaplacian
 ```
 
 ## Direct imports and impact of changes
