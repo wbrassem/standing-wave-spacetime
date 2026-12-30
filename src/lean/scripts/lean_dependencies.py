@@ -1,6 +1,7 @@
 """Refresh the local Lean import map. Requires Python 3.9+ and no packages."""
 import argparse
 import re
+from collections import deque
 from graphlib import TopologicalSorter
 from pathlib import Path
 
@@ -48,7 +49,38 @@ def imports(path):
         yield match[1]
 
 
-def render():
+def check_blessing(sources, deps, lib):
+    """Only direct children of approved directory containers inherit approval."""
+    root = "StandingWave"
+    blessed = {root}
+    pending = [root]
+    while pending:
+        parent = pending.pop()
+        for child in deps[parent]:
+            if child.rpartition(".")[0] != parent:
+                continue
+            blessed.add(child)
+            # Subject entry points without a sibling directory grant no membership.
+            if sources[child].with_suffix("").is_dir():
+                pending.append(child)
+
+    # Follow all actual imports independently, retaining a shortest path to each.
+    paths = {root: [root]}
+    queue = deque([root])
+    while queue:
+        parent = queue.popleft()
+        for child in deps[parent]:
+            if child not in paths:
+                paths[child] = paths[parent] + [child]
+                queue.append(child)
+    unexpected = sorted(paths.keys() - blessed)
+    if unexpected:
+        details = [" -> ".join(paths[name]) for name in unexpected]
+        raise SystemExit("Unapproved project dependencies:\n" + "\n".join(details))
+    return sorted(lib - blessed)
+
+
+def render(*, blessing_only=False):
     # Compare path components as strings to keep Mermaid IDs stable on
     # Windows and POSIX, including when modules move into subdirectories.
     paths = sorted(
@@ -74,6 +106,13 @@ def render():
     leaks = (reach["StandingWave"] | set().union(*(reach[x] for x in lib))) & checks
     if leaks:
         raise SystemExit(f"Library imports standalone files: {sorted(leaks)}")
+    experimental = check_blessing(sources, deps, lib)
+    if blessing_only:
+        print(f"Blessing check passed: {len(lib) - len(experimental)} approved "
+              f"modules under StandingWave/, {len(experimental)} experimental.")
+        for name in experimental:
+            print(f"  Experimental: {name}")
+        return
     short = lambda n: n.removeprefix("StandingWave.")
     link = lambda n: f"[{short(n)}]({sources[n].relative_to(ROOT).as_posix()})"
     lines = [MARK, "", "## Current import map", "",
@@ -118,8 +157,14 @@ def render():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Report drift without writing")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check-blessing", action="store_true",
+                      help="Check container approval without reading or writing the map")
+    mode.add_argument("--check", action="store_true", help="Report drift without writing")
     args = parser.parse_args()
+    if args.check_blessing:
+        render(blessing_only=True)
+        raise SystemExit(0)
     old = DOC.read_text(encoding="utf-8")
     if old.count(MARK) != 1:
         raise SystemExit(f"Expected one generated marker in {DOC}")
