@@ -1,4 +1,6 @@
-# StandingWave
+# StandingWave 0.3.0
+
+[Release notes](CHANGELOG.md) · [Module dependencies](DEPENDENCIES.md)
 
 StandingWave is a Lean 4 library for finite networks of coupled oscillators.
 It studies how local interactions spread, which quantities evolution preserves,
