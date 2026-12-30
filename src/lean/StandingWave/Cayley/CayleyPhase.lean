@@ -281,6 +281,66 @@ theorem cayleyEvolution_hasDerivAt_zero
       ((-Complex.I * (ω : ℂ)) * z) 0 := by
   exact (cayleyPhase_hasDerivAt_zero ω).mul_const z
 
+/--
+Doubling the frequency squares the Cayley multiplier exactly
+when the dimensionless argument vanishes. Comparing complex
+multipliers directly includes all possible full turns of phase.
+-/
+theorem cayleyPhase_double_eq_sq_iff (x : ℝ) :
+    cayleyPhase (2 * x) = cayleyPhase x ^ 2 ↔ x = 0 := by
+  constructor
+  · intro he
+    unfold cayleyPhase at he
+    rw [div_pow, div_eq_div_iff (cayleyPhase_denominator_ne_zero (2 * x))
+      (pow_ne_zero 2 (cayleyPhase_denominator_ne_zero x))] at he
+    push_cast at he
+    by_contra hx
+    have hx' : (x : ℂ) ≠ 0 := by exact_mod_cast hx
+    have hn : (4 : ℂ) * ((x : ℂ) * Complex.I) ^ 3 ≠ 0 :=
+      mul_ne_zero (by norm_num) (pow_ne_zero 3 (mul_ne_zero hx' Complex.I_ne_zero))
+    apply hn
+    linear_combination -1 * he
+  · rintro rfl
+    simp [cayleyPhase]
+
+/-- At large positive arguments the scalar Cayley phase tends to a half-turn. -/
+theorem cayleyPhase_tendsto_atTop :
+    Filter.Tendsto cayleyPhase Filter.atTop (𝓝 (-1 : ℂ)) := by
+  let f : ℝ → ℂ := fun y => Complex.exp (((-2 * y : ℝ) : ℂ) * Complex.I)
+  have hf : Continuous f := by unfold f; fun_prop
+  have ht : Filter.Tendsto Real.arctan Filter.atTop (𝓝 (Real.pi / 2)) :=
+    Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds
+  have he : f (Real.pi / 2) = -1 := by
+    unfold f
+    rw [show -2 * (Real.pi / 2) = -Real.pi by ring, Complex.ofReal_neg,
+      neg_mul, Complex.exp_neg, Complex.exp_pi_mul_I]
+    norm_num
+  have hl := (hf.tendsto (Real.pi / 2)).comp ht
+  rw [he] at hl
+  rw [show cayleyPhase = f ∘ Real.arctan from funext cayleyPhase_eq_exp]
+  exact hl
+
+/-- A global cubic bound for the phase lag on the nonnegative axis. -/
+theorem arctan_lag_le (x : ℝ) (hx : 0 ≤ x) :
+    x - Real.arctan x ≤ x ^ 3 / 3 := by
+  let f : ℝ → ℝ := fun y => Real.arctan y - y + y ^ 3 / 3
+  have hd (y : ℝ) : HasDerivAt f (y ^ 4 / (1 + y ^ 2)) y := by
+    have h := ((Real.hasDerivAt_arctan y).sub (hasDerivAt_id' y)).add
+      (((hasDerivAt_id' y).pow 3).div_const 3)
+    have hp : 0 < 1 + y ^ 2 := by positivity
+    convert h using 1
+    norm_num
+    field_simp
+    ring
+  have hm : Monotone f := by
+    apply monotone_of_deriv_nonneg (fun y => (hd y).differentiableAt)
+    intro y
+    rw [(hd y).deriv]
+    positivity
+  have h := hm hx
+  simp [f] at h
+  linarith
+
 end ScalarCayleyPhase
 
 end StandingWave

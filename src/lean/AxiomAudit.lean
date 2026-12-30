@@ -179,3 +179,138 @@ Quot.sound. The print commands report dependencies without enforcing a policy.
 #print axioms StandingWave.complex_network_midpoint_iff_update
 #print axioms StandingWave.complex_network_midpoint_existsUnique
 #print axioms StandingWave.complex_network_midpoint_conserves
+
+/-! ## Three-frequency phase comparison -/
+
+#print axioms StandingWave.cayleyPhase_double_eq_sq_iff
+#print axioms StandingWave.ChainInterference.phaseDefect_scale
+#print axioms StandingWave.ChainInterference.signal_phaseDefect
+#print axioms StandingWave.ChainInterference.midpoint_phaseDefect
+#print axioms StandingWave.ChainInterference.midpoint_phaseDefect_eq_zero_iff
+#print axioms StandingWave.ChainInterference.midpoint_ne_scaled_signal
+
+/-! ## Three-vertex squared magnitudes -/
+
+#print axioms StandingWave.ChainInterference.signal_intensityDiscriminant
+#print axioms StandingWave.ChainInterference.midpoint_intensities
+#print axioms StandingWave.ChainInterference.midpoint_intensityDiscriminant
+#print axioms StandingWave.ChainInterference.midpoint_intensityDiscriminant_neg
+#print axioms StandingWave.ChainInterference.midpoint_intensities_ne_signal
+
+/-! ## Peak and positive tail of the intensity discrepancy -/
+
+#print axioms StandingWave.ChainInterference.intensityGap_zero
+#print axioms StandingWave.ChainInterference.intensityGap_abs
+#print axioms StandingWave.ChainInterference.intensityGap_increasing
+#print axioms StandingWave.ChainInterference.intensityGap_decreasing
+#print axioms StandingWave.ChainInterference.intensityGap_lt_peak
+#print axioms StandingWave.ChainInterference.intensityGap_le_inv_sq
+#print axioms StandingWave.ChainInterference.intensityGap_tendsto_atTop
+
+/-! ## Large-step field and intensities -/
+
+#print axioms StandingWave.cayleyPhase_tendsto_atTop
+#print axioms StandingWave.ChainInterference.limitingField_apply
+#print axioms StandingWave.ChainInterference.midpoint_tendsto_limitingField
+#print axioms StandingWave.ChainInterference.signal_half_pi_apply
+#print axioms StandingWave.ChainInterference.limitingField_normSq_eq_signal
+#print axioms StandingWave.ChainInterference.midpoint_normSq_tendsto_half_pi
+#print axioms StandingWave.ChainInterference.limitingField_phaseDefect
+#print axioms StandingWave.ChainInterference.midpoint_phaseDefect_tendsto_one
+#print axioms StandingWave.ChainInterference.limitingField_ne_scaled_signal
+
+/-! ## Relative phase revealed by conservative mixing -/
+
+#print axioms StandingWave.ChainInterference.readoutEvent_conserves
+#print axioms StandingWave.ChainInterference.centreReadout_eq
+#print axioms StandingWave.ChainInterference.centreReadout_half_pi
+#print axioms StandingWave.ChainInterference.centreReadout_limit
+#print axioms StandingWave.ChainInterference.centreReadout_contrast
+#print axioms StandingWave.ChainInterference.balancedReadout_values
+#print axioms StandingWave.ChainInterference.balancedReadout_distinguishes
+#print axioms StandingWave.ChainInterference.balancedReadout_optimal
+#print axioms StandingWave.ChainInterference.balancedReadout_tendsto
+
+/-! ## Subdivision of a network eigenmode -/
+
+#print axioms StandingWave.arctan_lag_le
+#print axioms StandingWave.abs_arctan_lag_le
+#print axioms StandingWave.cayley_subdivision_angle_error
+#print axioms StandingWave.cayley_subdivision_multiplier_error
+#print axioms StandingWave.midpoint_iterate_eigenmode
+#print axioms StandingWave.midpointSubdivision_eigenmode_error
+
+/-! ## Subdivision of finite superpositions -/
+
+#print axioms StandingWave.modeTrajectory_zero
+#print axioms StandingWave.modeTrajectory_solves
+#print axioms StandingWave.complex_network_midpoint_update_add
+#print axioms StandingWave.midpointSubdivision_sum
+#print axioms StandingWave.midpointSubdivision_modes_error
+#print axioms StandingWave.midpointSubdivision_modes_tendsto
+
+/-! ## Spectral decomposition and arbitrary finite network fields -/
+
+#print axioms StandingWave.networkCouplingOperator_symmetric
+#print axioms StandingWave.networkEigenbasis_apply
+#print axioms StandingWave.networkMode_sum
+#print axioms StandingWave.networkMode_eigen
+#print axioms StandingWave.networkSpectralTrajectory_zero
+#print axioms StandingWave.networkSpectralTrajectory_solves
+#print axioms StandingWave.midpointSubdivision_network_error
+#print axioms StandingWave.midpointSubdivision_network_tendsto
+
+/-! ## Global solutions and convergence to any solution with matching data -/
+
+#print axioms StandingWave.network_schrodinger_at.sub
+#print axioms StandingWave.network_schrodinger_distance_sq_conserved
+#print axioms StandingWave.network_schrodinger_unique
+#print axioms StandingWave.network_schrodinger_eq_spectral
+#print axioms StandingWave.network_schrodinger_existsUnique
+#print axioms StandingWave.network_generator_evolution_existsUnique
+#print axioms StandingWave.midpointSubdivision_solution_error
+#print axioms StandingWave.midpointSubdivision_solution_tendsto
+#print axioms StandingWave.complex_intensity_error_le
+#print axioms StandingWave.midpointSubdivision_solution_intensity_error
+
+/-! ## Second-order network equations -/
+
+#print axioms StandingWave.realNetworkCoupling_neg
+#print axioms StandingWave.networkNeighborSum_hasDerivAt
+#print axioms StandingWave.realNetworkCoupling_hasDerivAt
+#print axioms StandingWave.network_generator_evolution_at.coupled
+#print axioms StandingWave.network_generator_second_derivatives
+#print axioms StandingWave.network_second_order_at.equation
+#print axioms StandingWave.network_generator_second_order
+#print axioms StandingWave.networkTwoStepSum_return
+#print axioms StandingWave.networkNeighborSum_realNetworkCoupling
+#print axioms StandingWave.realNetworkCoupling_sq_apply
+#print axioms StandingWave.network_second_order_at.expanded
+
+/-! ## Graph Laplacian and irregular degree correction -/
+
+#print axioms StandingWave.networkLaplacian_eq_sum
+#print axioms StandingWave.networkLaplacian_const
+#print axioms StandingWave.networkDegreeCorrection_zero
+#print axioms StandingWave.networkTwoStepSum_laplacian
+#print axioms StandingWave.realNetworkCoupling_sq_laplacian
+#print axioms StandingWave.network_second_order_at.laplacian
+#print axioms StandingWave.network_second_order_at.laplacian_regular
+
+/-! ## Exact agreement with the scalar graph wave operator -/
+
+#print axioms StandingWave.realNetworkCoupling_sum
+#print axioms StandingWave.realNetworkCoupling_sq_sum_one
+#print axioms StandingWave.networkWaveAgreement.tuning
+#print axioms StandingWave.networkWaveAgreement.equal_degree
+#print axioms StandingWave.realNetworkCoupling_sq_tuned
+#print axioms StandingWave.networkWaveAgreement_iff
+#print axioms StandingWave.network_second_order_at.wave
+
+/-! ## Two-step obstruction on a regular periodic network -/
+
+#print axioms StandingWave.networkWaveAgreement.twoStep_zero
+#print axioms StandingWave.FourVertexCycle.degree_two
+#print axioms StandingWave.FourVertexCycle.opposite_sums
+#print axioms StandingWave.FourVertexCycle.opposite_operators
+#print axioms StandingWave.FourVertexCycle.no_wave_agreement

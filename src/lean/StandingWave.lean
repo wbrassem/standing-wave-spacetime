@@ -13,3 +13,4 @@ import StandingWave.Examples
 import StandingWave.WavePropagation
 import StandingWave.EvolutionAnalysis
 import StandingWave.ComplexEvolution
+import StandingWave.Wave

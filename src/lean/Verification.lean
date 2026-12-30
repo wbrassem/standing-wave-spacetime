@@ -236,3 +236,352 @@ example (δ : ℝ) (k : ℕ) :
   (complex_network_midpoint_iff_update network 1 δ _ _).mp (stepState_succ δ k)
 
 end MidpointCorrespondenceRegression
+
+/-! ## A three-frequency obstruction to a common effective time -/
+
+section ThreeVertexComparisonRegression
+
+open StandingWave.ChainInterference
+
+example :
+    phaseDefect (complex_network_midpoint_update exampleChain coupling 0 (signal 1 0)) =
+      0 :=
+  (midpoint_phaseDefect_eq_zero_iff 0).mpr rfl
+
+example (h : ℝ) (hh : h ≠ 0) :
+    ¬ ∃ t : ℝ, complex_network_midpoint_update exampleChain coupling h (signal 1 0) =
+      signal 1 t := by
+  rintro ⟨t, he⟩
+  exact midpoint_ne_scaled_signal h hh t 1 (by simpa using he)
+
+example (t : ℝ) (c : ℂ) :
+    complex_network_midpoint_update exampleChain coupling 1 (signal 1 0) ≠
+      fun v => c * signal 1 t v :=
+  midpoint_ne_scaled_signal 1 one_ne_zero t c
+
+end ThreeVertexComparisonRegression
+
+section ThreeVertexIntensityRegression
+
+open StandingWave.ChainInterference
+
+example :
+    intensityDiscriminant
+      (complex_network_midpoint_update exampleChain coupling 1 (signal 1 0)) =
+      -(1 / 100) := by
+  rw [midpoint_intensityDiscriminant]
+  norm_num
+
+example (t : ℝ) :
+    ∃ v, Complex.normSq
+      (complex_network_midpoint_update exampleChain coupling 1 (signal 1 0) v) ≠
+      Complex.normSq (signal 1 t v) :=
+  midpoint_intensities_ne_signal 1 one_ne_zero t
+
+end ThreeVertexIntensityRegression
+
+section IntensityPeakRegression
+
+open StandingWave.ChainInterference
+
+example : intensityGap 0 < intensityGap intensityPeakStep :=
+  intensityGap_lt_peak 0 (by rw [abs_zero]; exact intensityPeakStep_pos.ne)
+
+example : intensityGap (-intensityPeakStep) = intensityGap intensityPeakStep := by
+  simpa only [abs_neg, abs_of_pos intensityPeakStep_pos] using
+    (intensityGap_abs (-intensityPeakStep)).symm
+
+end IntensityPeakRegression
+
+section IntensityLimitRegression
+
+open StandingWave.ChainInterference
+open Filter Topology
+
+example : (∀ v, Complex.normSq (limitingField v) =
+    Complex.normSq (signal 1 (Real.pi / 2) v)) ∧
+    ¬ ∃ c : ℂ, limitingField = fun v => c * signal 1 (Real.pi / 2) v := by
+  refine ⟨limitingField_normSq_eq_signal, ?_⟩
+  rintro ⟨c, hc⟩
+  exact limitingField_ne_scaled_signal _ c hc
+
+example : Tendsto intensityGap atTop (𝓝 0) ∧
+    Tendsto (fun h => phaseDefect
+      (complex_network_midpoint_update exampleChain coupling h (signal 1 0)))
+      atTop (𝓝 1) :=
+  ⟨intensityGap_tendsto_atTop, midpoint_phaseDefect_tendsto_one⟩
+
+end IntensityLimitRegression
+
+section PhaseReadoutRegression
+
+open StandingWave.ChainInterference
+
+example : ConservesCombinedMagnitude (readoutEvent balancedReadout).1.interaction :=
+  readoutEvent_conserves balancedReadout
+
+example :
+    centreReadout balancedReadout limitingField -
+      centreReadout balancedReadout (signal 1 (Real.pi / 2)) = Real.sqrt 2 / 4 := by
+  rw [balancedReadout_values.1, balancedReadout_values.2]
+  ring
+
+example (r : NormalizedRotation) :
+    |centreReadout r limitingField - centreReadout r (signal 1 (Real.pi / 2))| ≤
+      Real.sqrt 2 / 4 := by
+  have h := balancedReadout_optimal r
+  rw [balancedReadout_values.1, balancedReadout_values.2, add_sub_cancel_left] at h
+  exact h
+
+end PhaseReadoutRegression
+
+/-! ## Subdivision on a single network eigenmode -/
+
+section EigenmodeSubdivisionRegression
+
+example (h : ℝ) (N : ℕ) (hN : 0 < N) :
+    cayleyPhase (h / N * (0 : ℝ) / 2) ^ N = 1 := by
+  have he := cayley_subdivision_multiplier_error h 0 N hN
+  simpa [sub_eq_zero] using he
+
+example : |(4 : ℝ) * cayleyPhaseAngle (-1 / 4) 2 - 2| ≤ 1 / 24 := by
+  have he := cayley_subdivision_angle_error (-1) 2 4 (by decide)
+  norm_num at he ⊢
+  exact he
+
+open StandingWave.TwoVertexComparison
+
+example (h : ℝ) (N : ℕ) (hN : 0 < N) (v : Fin 2) :
+    ‖midpointSubdivision network 1 h N symmetricMode v -
+      Complex.exp ((h : ℂ) * (-Complex.I * 2)) * symmetricMode v‖ ≤
+      |h * 2| ^ 3 / (12 * (N : ℝ) ^ 2) * ‖symmetricMode v‖ := by
+  simpa using midpointSubdivision_eigenmode_error network 1 h 2 symmetricMode
+    (by simpa using symmetric_eigen) N hN v
+
+end EigenmodeSubdivisionRegression
+
+/-! ## Finite sums and the original two-vertex field -/
+
+section SuperpositionSubdivisionRegression
+
+open StandingWave.TwoVertexComparison
+
+example (h : ℝ) (N : ℕ) :
+    midpointSubdivision network 1 h N (0 : Fin 2 → ℂ) = 0 := by
+  simpa using midpointSubdivision_sum network 1 h N (∅ : Finset ℕ)
+    (fun _ => symmetricMode)
+
+example (h : ℝ) (N : ℕ) (hN : 0 < N) (v : Fin 2) :
+    ‖midpointSubdivision network 1 h N initial v - trajectory h v‖ ≤
+      |h| ^ 3 / (12 * (N : ℝ) ^ 2) * 4 := by
+  let ω : Fin 2 → ℝ := ![2, 0]
+  let φ : Fin 2 → Fin 2 → ℂ := ![symmetricMode, antisymmetricMode]
+  have ha : ∀ j ∈ Finset.univ, ∀ w, complex_network_coupling network 1 (φ j) w =
+      (ω j : ℂ) * φ j w := by
+    intro j _
+    fin_cases j
+    · simpa [φ, ω] using symmetric_eigen
+    · simpa [φ, ω] using antisymmetric_eigen
+  have hi : ∑ j, φ j = initial := by
+    rw [Fin.sum_univ_two]
+    exact initial_eq_modes.symm
+  have ht : modeTrajectory Finset.univ ω φ h v = trajectory h v := by
+    simp [modeTrajectory, Fin.sum_univ_two, ω, φ, trajectory, field]
+  have hw : modeCubicWeight Finset.univ ω φ v = 4 := by
+    norm_num [modeCubicWeight, Fin.sum_univ_two, ω, φ, symmetricMode, norm_div]
+  have he := midpointSubdivision_modes_error network 1 h Finset.univ ω φ ha N hN v
+  rw [hi, ht, hw] at he
+  exact he
+
+end SuperpositionSubdivisionRegression
+
+/-! ## Arbitrary initial fields without a supplied mode decomposition -/
+
+section NetworkSubdivisionRegression
+
+open Filter Topology
+
+example (network : OscillatorNetwork (Fin 0)) (κ : ℝ) (x : Fin 0 → ℂ) :
+    networkSpectralTrajectory network κ x 0 = x :=
+  networkSpectralTrajectory_zero network κ x
+
+example (κ : ℝ) (x : Fin 3 → ℂ) :
+    ∃ ψ : ℝ → Fin 3 → ℂ, ψ 0 = x ∧
+      ∀ t, network_schrodinger_at exampleChain κ ψ t :=
+  ⟨networkSpectralTrajectory exampleChain κ x,
+    networkSpectralTrajectory_zero exampleChain κ x,
+    networkSpectralTrajectory_solves exampleChain κ x⟩
+
+example (h : ℝ) :
+    Tendsto (fun N => midpointSubdivision exampleChain ChainInterference.coupling h N
+      (ChainInterference.signal 1 0)) atTop
+      (𝓝 (networkSpectralTrajectory exampleChain ChainInterference.coupling
+        (ChainInterference.signal 1 0) h)) :=
+  midpointSubdivision_network_tendsto _ _ _ _
+
+end NetworkSubdivisionRegression
+
+/-! ## Global uniqueness and subdivision against an independently supplied solution -/
+
+section GlobalEvolutionRegression
+
+open Filter Topology
+open StandingWave.ChainInterference
+
+example (κ : ℝ) (X : OscillatorConfiguration (Fin 3)) :
+    ∃! Y : ℝ → OscillatorConfiguration (Fin 3), Y 0 = X ∧
+      ∀ t, network_generator_evolution_at exampleChain κ Y t :=
+  network_generator_evolution_existsUnique exampleChain κ X
+
+example (network : OscillatorNetwork (Fin 0)) (κ : ℝ) (x : Fin 0 → ℂ) :
+    ∃! ψ : ℝ → Fin 0 → ℂ, ψ 0 = x ∧ ∀ t, network_schrodinger_at network κ ψ t :=
+  network_schrodinger_existsUnique network κ x
+
+example (a : ℂ) (s : ℝ) (ψ : ℝ → Fin 3 → ℂ)
+    (hs : ∀ t, network_schrodinger_at exampleChain coupling ψ t)
+    (he : ψ s = signal a s) : ψ = signal a :=
+  network_schrodinger_unique exampleChain coupling ψ (signal a) hs (signal_solves a) s he
+
+example (a : ℂ) (h : ℝ) :
+    Tendsto (fun N => midpointSubdivision exampleChain coupling h N (signal a 0))
+      atTop (𝓝 (signal a h)) :=
+  midpointSubdivision_solution_tendsto exampleChain coupling h (signal a 0)
+    (signal a) rfl (signal_solves a)
+
+example (z : ℂ) (B : ℝ) (he : ‖z‖ ≤ B) : ‖z‖ ^ 2 ≤ B ^ 2 := by
+  have h := complex_intensity_error_le z 0 B (by simpa using he)
+  simpa [pow_two] using h
+
+end GlobalEvolutionRegression
+
+/-! ## Uncoupled oscillators have unit angular frequency on any network -/
+
+example {V : Type*} [Fintype V] (network : OscillatorNetwork V)
+    (X : ℝ → OscillatorConfiguration V)
+    (hx : ∀ s, network_generator_evolution_at network 0 X s) (t : ℝ) (v : V) :
+    HasDerivAt (deriv (fun s => (X s v).q)) (-(X t v).q) t ∧
+    HasDerivAt (deriv (fun s => (X s v).p)) (-(X t v).p) t := by
+  simpa [realNetworkCoupling] using!
+    network_generator_second_derivatives network 0 X hx t v
+
+/-! ## The two scalar equations alone do not enforce the first-order system -/
+
+example (network : OscillatorNetwork (Fin 1)) :
+    let X : ℝ → OscillatorConfiguration (Fin 1) :=
+      fun t _ => ⟨Real.cos t, 0⟩
+    (∀ t, network_second_order_at network 0 (fun s v => (X s v).q) t ∧
+      network_second_order_at network 0 (fun s v => (X s v).p) t) ∧
+    ¬ network_generator_evolution_at network 0 X 0 := by
+  dsimp only
+  constructor
+  · intro t
+    constructor
+    · intro v
+      refine ⟨(Real.hasDerivAt_cos t).differentiableAt, ?_⟩
+      have hd : deriv Real.cos = fun s => -Real.sin s :=
+        funext fun s => (Real.hasDerivAt_cos s).deriv
+      change HasDerivAt (deriv Real.cos) _ t
+      rw [hd]
+      simpa [realNetworkCoupling] using! (Real.hasDerivAt_sin t).neg
+    · intro v
+      have hz := hasDerivAt_const t (0 : ℝ)
+      refine ⟨hz.differentiableAt, ?_⟩
+      have hd : deriv (fun _ : ℝ => (0 : ℝ)) = fun _ => 0 :=
+        funext fun s => (hasDerivAt_const s (0 : ℝ)).deriv
+      rw [hd]
+      simpa [realNetworkCoupling] using! hz
+  · intro hx
+    have hp := (hx.coupled 0).2
+    have he := hp.unique (hasDerivAt_const (0 : ℝ) (0 : ℝ))
+    norm_num [realNetworkCoupling] at he
+
+/-! ## Two-step walks on the three-vertex chain -/
+
+example (f : Fin 3 → ℝ) :
+    networkTwoStepSum exampleChain f 0 = f 0 + f 2 ∧
+    networkTwoStepSum exampleChain f 1 = f 1 + f 1 ∧
+    networkTwoStepSum exampleChain f 2 = f 0 + f 2 := by
+  norm_num [networkTwoStepSum, networkNeighborSum, Finset.sum_filter,
+    exampleChain, Fin.sum_univ_succ]
+
+/-- A unit displacement at vertex 0 gives acceleration −κ² at vertex 2. -/
+example (κ : ℝ) (u : ℝ → Fin 3 → ℝ)
+    (hu : network_second_order_at exampleChain κ u 0)
+    (h0 : u 0 = fun v => (exampleInitial v).q) :
+    deriv (deriv (fun s => u s 2)) 0 = -(κ ^ 2) := by
+  have he := hu.expanded 2
+  rw [h0] at he
+  norm_num [networkTwoStepSum, networkNeighborSum, Finset.sum_filter,
+    exampleChain, exampleInitial, Fin.sum_univ_succ] at he
+  linarith only [he]
+
+/-! ## The Laplacian and its degree correction on the three-vertex chain -/
+
+example (f : Fin 3 → ℝ) :
+    networkLaplacian exampleChain f 1 = (f 1 - f 0) + (f 1 - f 2) := by
+  rw [networkLaplacian_eq_sum]
+  simp only [networkNeighborSum, Finset.sum_filter]
+  norm_num [exampleChain, Fin.sum_univ_succ]
+
+/-- The constant unit field has zero Laplacian but nonzero degree correction. -/
+example :
+    networkDegreeCorrection exampleChain (fun _ => 1) 0 = 1 ∧
+    networkDegreeCorrection exampleChain (fun _ => 1) 1 = -2 ∧
+    networkDegreeCorrection exampleChain (fun _ => 1) 2 = 1 := by
+  have hdeg (v : Fin 3) : (networkNeighborCount exampleChain v : ℝ) =
+      networkNeighborSum exampleChain v (fun _ => 1) := by
+    unfold networkNeighborCount networkNeighborSum
+    simp
+  unfold networkDegreeCorrection
+  simp only [hdeg, networkNeighborSum,
+    Finset.sum_filter, Fin.sum_univ_succ]
+  norm_num [exampleChain]
+
+/-! ## Exact graph wave agreement depends on the network -/
+
+/-- On a single edge, κ = −1 gives H = L and L² = 2L. -/
+example : networkWaveAgreement TwoVertexComparison.network (-1) 2 := by
+  intro f v
+  rw [realNetworkCoupling_sq_apply, networkLaplacian_eq_sum]
+  simp only [networkTwoStepSum, networkNeighborSum, Finset.sum_filter,
+    Fin.sum_univ_succ]
+  fin_cases v <;> norm_num [TwoVertexComparison.network] <;> ring
+
+/-- The endpoint and centre have different degrees, excluding every κ and b. -/
+example (κ b : ℝ) : ¬ networkWaveAgreement exampleChain κ b := by
+  intro ha
+  have hd := ha.equal_degree 0 1
+  have hc (v : Fin 3) : (networkNeighborCount exampleChain v : ℝ) =
+      networkNeighborSum exampleChain v (fun _ => 1) := by
+    unfold networkNeighborCount networkNeighborSum
+    simp
+  have he := congrArg (fun n : ℕ => (n : ℝ)) hd
+  simp only [hc, networkNeighborSum, Finset.sum_filter, Fin.sum_univ_succ] at he
+  norm_num [exampleChain] at he
+
+/-! ## Regularity alone is insufficient on a periodic four-cycle -/
+
+section FourVertexCycleRegression
+
+open StandingWave.FourVertexCycle
+
+example : (∀ v, networkNeighborCount network v = 2) ∧
+    ¬ ∃ κ b : ℝ, networkWaveAgreement network κ b := by
+  refine ⟨degree_two, ?_⟩
+  rintro ⟨κ, b, ha⟩
+  exact no_wave_agreement κ b ha
+
+/-- At the coupling required by degree two, the opposite vertex has
+acceleration −1/2 while the graph wave equation would give zero. -/
+example (u : ℝ → Fin 4 → ℝ) (hu : network_second_order_at network (-(1 / 2)) u 0)
+    (h0 : u 0 = pulse) :
+    deriv (deriv (fun s => u s 2)) 0 = -(1 / 2) ∧ networkLaplacian network (u 0) 2 = 0 := by
+  obtain ⟨hs, hl⟩ := opposite_operators (-(1 / 2))
+  have he := hu.equation 2
+  rw [h0, hs] at he
+  constructor
+  · linarith only [he]
+  · rw [h0]
+    exact hl
+
+end FourVertexCycleRegression

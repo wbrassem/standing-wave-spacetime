@@ -7,10 +7,12 @@ Authors: Wayne Brassem
 import StandingWave.Complex.ComplexRepresentation
 import StandingWave.Complex.ComplexGenerator
 import StandingWave.Complex.ComplexAdjoint
+import StandingWave.Complex.NetworkSpectrum
 import StandingWave.Complex.SchrodingerCorrespondence
 import StandingWave.Complex.SchrodingerEigenmode
 import StandingWave.Complex.ComplexConservation
 import StandingWave.Complex.ComplexInterference
 import StandingWave.Complex.PhaseInterference
+import StandingWave.Complex.SchrodingerEvolution
 
 /-! # Complex modules of StandingWave -/
