@@ -2,7 +2,13 @@
 
 This repository contains the LaTeX source, figures, and simulation code for the *Discrete Standing Wave Spacetime* paper.
 
-The [StandingWave Lean library](src/lean/README.md) contains the machine-checked mathematics of finite oscillator networks. Its build instructions and license are independent of the paper and simulations.
+The [StandingWave Lean library](src/lean/README.md) studies finite oscillator networks.
+It proves convergence of midpoint updates to continuous evolution and gives a
+[four-vertex counterexample](src/lean/StandingWave/Examples/FourVertexCycle.lean)
+to exact agreement with the scalar graph wave equation. These results concern
+the mathematical model. The physical hypotheses in the paper require separate tests.
+The library has its own [build instructions](src/lean/README.md#build-and-check)
+and [license](src/lean/LICENSE).
 
 ---
 

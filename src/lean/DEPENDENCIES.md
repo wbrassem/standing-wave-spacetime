@@ -13,7 +13,8 @@ Each directory has a sibling entry point. For example, `import StandingWave.Comp
 | [Generator](StandingWave/Generator.lean) | Simultaneous generators, iterates and locality estimates |
 | [Cayley](StandingWave/Cayley.lean) | Midpoint updates, convergence, phase and eigenmode results |
 | [Complex](StandingWave/Complex.lean) | Complex representation, adjoints, continuous evolution and interference |
-| [Examples](StandingWave/Examples.lean) | The three-vertex and two-vertex investigations |
+| [Wave](StandingWave/Wave.lean) | Second-order equations, Laplacian and wave agreement |
+| [Examples](StandingWave/Examples.lean) | Single edge, three-vertex chain and four-cycle |
 
 The root and the three subject imports below remain available. For older direct imports, insert the directory name before the filename. The source links below show the new paths.
 
@@ -26,7 +27,13 @@ The root and the three subject imports below remain available. For older direct 
 | Where are the complex evolution examples collected? | `ComplexEvolution` |
 | How can I work with continuous modes without importing a particular network example? | `Complex.SchrodingerEigenmode` |
 | Where is the scalar midpoint phase compared with continuous rotation? | `Cayley.CayleyPhase` |
-| Where is the repeated-step tolerance bound checked? | `Examples.TwoVertexSubdivision` |
+| Where is the two-vertex tolerance bound checked? | `Examples.TwoVertexSubdivision` |
+| How are existence and uniqueness proved? | `Complex.SchrodingerEvolution` |
+| How does subdivision converge for arbitrary initial data? | `Cayley.NetworkSubdivision` |
+| How does the real generator determine acceleration? | `Wave.SecondOrder` |
+| Where do unequal neighbor counts enter the equation? | `Wave.GraphLaplacian` |
+| When does the spatial operator equal a multiple of the Laplacian? | `Wave.WaveCriterion` |
+| Why can a regular periodic network fail the criterion? | `Examples.FourVertexCycle` |
 
 ## Keeping the map current
 
@@ -40,7 +47,7 @@ python .\scripts\lean_dependencies.py --check
 lake build
 ```
 
-The first command rewrites only the generated section. The second checks it without writing. The script scans top-level Lean files and the entire `StandingWave/` subtree, using one module per import line. It checks local cycles, unresolved `StandingWave.*` imports and accidental imports of standalone files by library modules. Lean remains the authority on elaboration and external imports.
+The first command rewrites only the generated section. Maintain the directory table and question guide above by hand. The second checks it without writing. The script scans top-level Lean files and the entire `StandingWave/` subtree, using one module per import line. It checks local cycles, unresolved `StandingWave.*` imports and accidental imports of standalone files by library modules. Lean remains the authority on elaboration and external imports.
 
 After moving files, review the entry points above and the diagram groups in the script. Unclassified files appear in the final group. A directory-level import such as `StandingWave.Complex` requires a corresponding `StandingWave/Complex.lean` entry point with explicit imports.
 
