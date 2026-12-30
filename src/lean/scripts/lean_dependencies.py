@@ -11,15 +11,15 @@ GROUPS = {
     "Library entry points and standalone checks":
         "StandingWave Scratch Verification AxiomAudit",
     "Directory and subject entry points":
-        "Core Interaction Generator Cayley Complex Examples WavePropagation EvolutionAnalysis ComplexEvolution",
+        "Core Interaction Generator Cayley Complex Wave Examples WavePropagation EvolutionAnalysis ComplexEvolution",
     "Oscillators, interactions and local mixing":
         "Oscillator Coupling Locality JointModes CausalDistance ConfigurationAlgebra LocalMixing MixingPaths",
     "Generator, midpoint and series estimates":
-        "NetworkGenerator GeneratorAnalysis MidpointEvolution MidpointCorrespondence CayleyExpansion CayleyAnalysis ThreeVertexExample",
+        "NetworkGenerator GeneratorAnalysis SecondOrder GraphLaplacian WaveCriterion MidpointEvolution MidpointCorrespondence CayleyExpansion CayleyAnalysis ThreeVertexExample",
     "Complex fields and mode evolution":
         "ComplexRepresentation ComplexGenerator ComplexAdjoint NetworkSpectrum SchrodingerCorrespondence SchrodingerEigenmode ComplexConservation ComplexInterference PhaseInterference SchrodingerEvolution CayleyPhase CayleyEigenmode EigenmodeSubdivision SuperpositionSubdivision NetworkSubdivision",
     "Interference and subdivision examples":
-        "ThreeVertexInterference ThreeVertexComparison ThreeVertexDiscriminant ThreeVertexReadout TwoVertexComparison TwoVertexMagnitudes TwoVertexSubdivision",
+        "ThreeVertexInterference ThreeVertexComparison ThreeVertexDiscriminant ThreeVertexReadout TwoVertexComparison TwoVertexMagnitudes TwoVertexSubdivision FourVertexCycle",
 }
 
 

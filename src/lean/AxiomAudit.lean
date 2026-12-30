@@ -272,3 +272,45 @@ Quot.sound. The print commands report dependencies without enforcing a policy.
 #print axioms StandingWave.midpointSubdivision_solution_tendsto
 #print axioms StandingWave.complex_intensity_error_le
 #print axioms StandingWave.midpointSubdivision_solution_intensity_error
+
+/-! ## Second-order network equations -/
+
+#print axioms StandingWave.realNetworkCoupling_neg
+#print axioms StandingWave.networkNeighborSum_hasDerivAt
+#print axioms StandingWave.realNetworkCoupling_hasDerivAt
+#print axioms StandingWave.network_generator_evolution_at.coupled
+#print axioms StandingWave.network_generator_second_derivatives
+#print axioms StandingWave.network_second_order_at.equation
+#print axioms StandingWave.network_generator_second_order
+#print axioms StandingWave.networkTwoStepSum_return
+#print axioms StandingWave.networkNeighborSum_realNetworkCoupling
+#print axioms StandingWave.realNetworkCoupling_sq_apply
+#print axioms StandingWave.network_second_order_at.expanded
+
+/-! ## Graph Laplacian and irregular degree correction -/
+
+#print axioms StandingWave.networkLaplacian_eq_sum
+#print axioms StandingWave.networkLaplacian_const
+#print axioms StandingWave.networkDegreeCorrection_zero
+#print axioms StandingWave.networkTwoStepSum_laplacian
+#print axioms StandingWave.realNetworkCoupling_sq_laplacian
+#print axioms StandingWave.network_second_order_at.laplacian
+#print axioms StandingWave.network_second_order_at.laplacian_regular
+
+/-! ## Exact agreement with the scalar graph wave operator -/
+
+#print axioms StandingWave.realNetworkCoupling_sum
+#print axioms StandingWave.realNetworkCoupling_sq_sum_one
+#print axioms StandingWave.networkWaveAgreement.tuning
+#print axioms StandingWave.networkWaveAgreement.equal_degree
+#print axioms StandingWave.realNetworkCoupling_sq_tuned
+#print axioms StandingWave.networkWaveAgreement_iff
+#print axioms StandingWave.network_second_order_at.wave
+
+/-! ## Two-step obstruction on a regular periodic network -/
+
+#print axioms StandingWave.networkWaveAgreement.twoStep_zero
+#print axioms StandingWave.FourVertexCycle.degree_two
+#print axioms StandingWave.FourVertexCycle.opposite_sums
+#print axioms StandingWave.FourVertexCycle.opposite_operators
+#print axioms StandingWave.FourVertexCycle.no_wave_agreement

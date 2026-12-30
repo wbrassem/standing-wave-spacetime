@@ -453,3 +453,135 @@ example (z : ℂ) (B : ℝ) (he : ‖z‖ ≤ B) : ‖z‖ ^ 2 ≤ B ^ 2 := by
   simpa [pow_two] using h
 
 end GlobalEvolutionRegression
+
+/-! ## Uncoupled oscillators have unit angular frequency on any network -/
+
+example {V : Type*} [Fintype V] (network : OscillatorNetwork V)
+    (X : ℝ → OscillatorConfiguration V)
+    (hx : ∀ s, network_generator_evolution_at network 0 X s) (t : ℝ) (v : V) :
+    HasDerivAt (deriv (fun s => (X s v).q)) (-(X t v).q) t ∧
+    HasDerivAt (deriv (fun s => (X s v).p)) (-(X t v).p) t := by
+  simpa [realNetworkCoupling] using!
+    network_generator_second_derivatives network 0 X hx t v
+
+/-! ## The two scalar equations alone do not enforce the first-order system -/
+
+example (network : OscillatorNetwork (Fin 1)) :
+    let X : ℝ → OscillatorConfiguration (Fin 1) :=
+      fun t _ => ⟨Real.cos t, 0⟩
+    (∀ t, network_second_order_at network 0 (fun s v => (X s v).q) t ∧
+      network_second_order_at network 0 (fun s v => (X s v).p) t) ∧
+    ¬ network_generator_evolution_at network 0 X 0 := by
+  dsimp only
+  constructor
+  · intro t
+    constructor
+    · intro v
+      refine ⟨(Real.hasDerivAt_cos t).differentiableAt, ?_⟩
+      have hd : deriv Real.cos = fun s => -Real.sin s :=
+        funext fun s => (Real.hasDerivAt_cos s).deriv
+      change HasDerivAt (deriv Real.cos) _ t
+      rw [hd]
+      simpa [realNetworkCoupling] using! (Real.hasDerivAt_sin t).neg
+    · intro v
+      have hz := hasDerivAt_const t (0 : ℝ)
+      refine ⟨hz.differentiableAt, ?_⟩
+      have hd : deriv (fun _ : ℝ => (0 : ℝ)) = fun _ => 0 :=
+        funext fun s => (hasDerivAt_const s (0 : ℝ)).deriv
+      rw [hd]
+      simpa [realNetworkCoupling] using! hz
+  · intro hx
+    have hp := (hx.coupled 0).2
+    have he := hp.unique (hasDerivAt_const (0 : ℝ) (0 : ℝ))
+    norm_num [realNetworkCoupling] at he
+
+/-! ## Two-step walks on the three-vertex chain -/
+
+example (f : Fin 3 → ℝ) :
+    networkTwoStepSum exampleChain f 0 = f 0 + f 2 ∧
+    networkTwoStepSum exampleChain f 1 = f 1 + f 1 ∧
+    networkTwoStepSum exampleChain f 2 = f 0 + f 2 := by
+  norm_num [networkTwoStepSum, networkNeighborSum, Finset.sum_filter,
+    exampleChain, Fin.sum_univ_succ]
+
+/-- A unit displacement at vertex 0 gives acceleration −κ² at vertex 2. -/
+example (κ : ℝ) (u : ℝ → Fin 3 → ℝ)
+    (hu : network_second_order_at exampleChain κ u 0)
+    (h0 : u 0 = fun v => (exampleInitial v).q) :
+    deriv (deriv (fun s => u s 2)) 0 = -(κ ^ 2) := by
+  have he := hu.expanded 2
+  rw [h0] at he
+  norm_num [networkTwoStepSum, networkNeighborSum, Finset.sum_filter,
+    exampleChain, exampleInitial, Fin.sum_univ_succ] at he
+  linarith only [he]
+
+/-! ## The Laplacian and its degree correction on the three-vertex chain -/
+
+example (f : Fin 3 → ℝ) :
+    networkLaplacian exampleChain f 1 = (f 1 - f 0) + (f 1 - f 2) := by
+  rw [networkLaplacian_eq_sum]
+  simp only [networkNeighborSum, Finset.sum_filter]
+  norm_num [exampleChain, Fin.sum_univ_succ]
+
+/-- The constant unit field has zero Laplacian but nonzero degree correction. -/
+example :
+    networkDegreeCorrection exampleChain (fun _ => 1) 0 = 1 ∧
+    networkDegreeCorrection exampleChain (fun _ => 1) 1 = -2 ∧
+    networkDegreeCorrection exampleChain (fun _ => 1) 2 = 1 := by
+  have hdeg (v : Fin 3) : (networkNeighborCount exampleChain v : ℝ) =
+      networkNeighborSum exampleChain v (fun _ => 1) := by
+    unfold networkNeighborCount networkNeighborSum
+    simp
+  unfold networkDegreeCorrection
+  simp only [hdeg, networkNeighborSum,
+    Finset.sum_filter, Fin.sum_univ_succ]
+  norm_num [exampleChain]
+
+/-! ## Exact graph wave agreement depends on the network -/
+
+/-- On a single edge, κ = −1 gives H = L and L² = 2L. -/
+example : networkWaveAgreement TwoVertexComparison.network (-1) 2 := by
+  intro f v
+  rw [realNetworkCoupling_sq_apply, networkLaplacian_eq_sum]
+  simp only [networkTwoStepSum, networkNeighborSum, Finset.sum_filter,
+    Fin.sum_univ_succ]
+  fin_cases v <;> norm_num [TwoVertexComparison.network] <;> ring
+
+/-- The endpoint and centre have different degrees, excluding every κ and b. -/
+example (κ b : ℝ) : ¬ networkWaveAgreement exampleChain κ b := by
+  intro ha
+  have hd := ha.equal_degree 0 1
+  have hc (v : Fin 3) : (networkNeighborCount exampleChain v : ℝ) =
+      networkNeighborSum exampleChain v (fun _ => 1) := by
+    unfold networkNeighborCount networkNeighborSum
+    simp
+  have he := congrArg (fun n : ℕ => (n : ℝ)) hd
+  simp only [hc, networkNeighborSum, Finset.sum_filter, Fin.sum_univ_succ] at he
+  norm_num [exampleChain] at he
+
+/-! ## Regularity alone is insufficient on a periodic four-cycle -/
+
+section FourVertexCycleRegression
+
+open StandingWave.FourVertexCycle
+
+example : (∀ v, networkNeighborCount network v = 2) ∧
+    ¬ ∃ κ b : ℝ, networkWaveAgreement network κ b := by
+  refine ⟨degree_two, ?_⟩
+  rintro ⟨κ, b, ha⟩
+  exact no_wave_agreement κ b ha
+
+/-- At the coupling required by degree two, the opposite vertex has
+acceleration −1/2 while the graph wave equation would give zero. -/
+example (u : ℝ → Fin 4 → ℝ) (hu : network_second_order_at network (-(1 / 2)) u 0)
+    (h0 : u 0 = pulse) :
+    deriv (deriv (fun s => u s 2)) 0 = -(1 / 2) ∧ networkLaplacian network (u 0) 2 = 0 := by
+  obtain ⟨hs, hl⟩ := opposite_operators (-(1 / 2))
+  have he := hu.equation 2
+  rw [h0, hs] at he
+  constructor
+  · linarith only [he]
+  · rw [h0]
+    exact hl
+
+end FourVertexCycleRegression
