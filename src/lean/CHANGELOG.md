@@ -1,5 +1,17 @@
 # StandingWave release notes
 
+## 0.3.1 — Project checks and axiom auditing
+
+- Run `python scripts/check_project.py` for the six checks described in the
+  [build guide](README.md#build-and-check). The runner stops on the first failure.
+- Check explicit module approval against the full import graph. Dependency
+  diagrams now follow directories and use stable identifiers.
+- Audit each distinct imported project name in Lean and report exact axiom
+  combinations. Reject direct project axioms and unapproved dependencies.
+- Exercise import rules and the auditor with isolated regression tests.
+
+The mathematical library and public imports are unchanged from 0.3.0.
+
 ## 0.3.0 — Spectral Evolution and Graph Wave Correspondence
 
 ### Continuous solutions and discrete updates

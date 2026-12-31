@@ -8,7 +8,8 @@ It proves convergence of midpoint updates to continuous evolution and gives a
 to exact agreement with the scalar graph wave equation. These results concern
 the mathematical model. The physical hypotheses in the paper require separate tests.
 The library has its own [build instructions](src/lean/README.md#build-and-check)
-and [license](src/lean/LICENSE).
+and [license](src/lean/LICENSE). From `src/lean`, run `python scripts/check_project.py`
+to check module approval, build the library, verify examples and audit axiom dependencies.
 
 ---
 

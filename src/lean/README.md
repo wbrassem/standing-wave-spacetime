@@ -1,4 +1,4 @@
-# StandingWave 0.3.0
+# StandingWave 0.3.1
 
 [Release notes](CHANGELOG.md) · [Module dependencies](DEPENDENCIES.md)
 
@@ -59,21 +59,63 @@ agreement on selected modes and other generators remain open to investigation.
 
 ## Build and check
 
-Install [elan](https://github.com/leanprover/elan) and Git. From this directory
-(`src/lean`), run the following commands. The project pins Lean and mathlib
-to v4.35.0-rc4. The cache command downloads available mathlib build artifacts.
+Install [elan](https://github.com/leanprover/elan), Git and Python 3.9 or later.
+The scripts use the Python standard library. Lean and mathlib are pinned to
+v4.35.0-rc4. In a fresh checkout, run `lake exe cache get` from `src/lean`
+to fetch available mathlib artifacts. For routine checks, run this command
+from the same directory.
 
 ```sh
-lake exe cache get
-lake build
-lake env lean Verification.lean
-lake env lean AxiomAudit.lean
+python scripts/check_project.py
 ```
 
-`Verification.lean` checks selected results through the public imports.
-`AxiomAudit.lean` prints the axioms of selected declarations. Inspect the output
-for dependencies beyond `propext`, `Classical.choice` and `Quot.sound`, especially
-`sorryAx`. A successful exit alone does not check the list.
+The runner stops at the first failed stage. Run any command below separately
+to investigate. Build the library before running the last two commands.
+
+| Stage | Command |
+| --- | --- |
+| Module approval and map freshness | `python scripts/lean_dependencies.py --check` |
+| Import regression tests | `python scripts/test_lean_dependencies.py` |
+| Auditor regression tests | `python scripts/test_axiom_audit.py` |
+| Library build | `lake build` |
+| Handwritten public interface examples | `lake env lean Verification.lean` |
+| Axiom policy | `lake env lean scripts/DiscoverAxioms.lean` |
+
+The regression scripts use temporary projects. Their deliberately invalid
+cases must fail for the expected reason. A library build alone omits the
+standalone checks. On Windows, if a fresh build struggles with memory,
+try closing VS Code and setting `$env:LEAN_NUM_THREADS = "1"` in a fresh
+PowerShell window before running the checks.
+
+### What the audit covers
+
+[DiscoverAxioms.lean](scripts/DiscoverAxioms.lean) checks each distinct Lean
+name recorded in the imported StandingWave modules, including definitions
+and generated theorems. It reports repeated compiled entries separately.
+The distribution includes empty categories. A project axiom declaration
+fails even if unused. Allowed transitive dependencies are `propext`,
+`Classical.choice` and `Quot.sound`. An unfinished proof using `sorry`
+introduces a forbidden dependency on `sorryAx`.
+
+The auditor also checks that the names listed in [AxiomAudit.lean](AxiomAudit.lean)
+remain present. New declarations are discovered automatically. Use
+`python scripts/check_project.py --reference` to append the original
+per-name reports. Keep [Verification.lean](Verification.lean) handwritten
+so that examples express the intended behavior of the public interface.
+
+### Experiments and module approval
+
+For example, to try a local `StandingWave/Generator/Trial.lean`, leave it
+out of the directory imports and run `lake build StandingWave.Generator.Trial`.
+Experiments may import other experiments. Run
+`python scripts/lean_dependencies.py --check-blessing` to list experiments
+and check isolation independently of map freshness.
+
+To admit the module, add `import StandingWave.Generator.Trial` to
+`StandingWave/Generator.lean`. Admit each experimental prerequisite through
+its own container too. Add relevant examples to `Verification.lean`,
+[refresh the map](DEPENDENCIES.md#keeping-the-map-current) and run the full
+checks. The map includes experimental sources even before approval.
 
 ## Try a theorem
 
