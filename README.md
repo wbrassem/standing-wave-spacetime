@@ -2,6 +2,9 @@
 
 This repository contains the LaTeX source, figures, and simulation code for the *Discrete Standing Wave Spacetime* paper.
 
+Wayne Brassem developed this project in collaboration with OpenAI ChatGPT.
+[Read the author’s account of the collaboration](AI_COLLABORATION.md).
+
 The [StandingWave Lean library](src/lean/README.md) studies finite oscillator networks.
 It proves convergence of midpoint updates to continuous evolution and gives a
 [four-vertex counterexample](src/lean/StandingWave/Examples/FourVertexCycle.lean)

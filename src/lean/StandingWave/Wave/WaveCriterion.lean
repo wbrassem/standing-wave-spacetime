@@ -6,6 +6,9 @@ Authors: Wayne Brassem
 
 import StandingWave.Wave.GraphLaplacian
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Exact agreement with the scalar graph wave operator
 

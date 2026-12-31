@@ -9,4 +9,7 @@ import StandingWave.Wave.GraphLaplacian
 import StandingWave.Wave.WaveCriterion
 import StandingWave.Wave.PeriodicChain
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-! # Second-order equations on oscillator networks -/

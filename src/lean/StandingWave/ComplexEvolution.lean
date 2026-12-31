@@ -7,6 +7,9 @@ Authors: Wayne Brassem
 import StandingWave.Examples.ThreeVertexInterference
 import StandingWave.Examples.TwoVertexSubdivision
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Complex evolution on finite oscillator networks
 

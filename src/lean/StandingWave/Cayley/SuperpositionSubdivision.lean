@@ -7,6 +7,9 @@ Authors: Wayne Brassem
 import StandingWave.Cayley.EigenmodeSubdivision
 import StandingWave.Complex.SchrodingerEvolution
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Finite superpositions under midpoint subdivision
 

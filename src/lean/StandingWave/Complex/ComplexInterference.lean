@@ -6,6 +6,9 @@ Authors: Wayne Brassem
 
 import StandingWave.Complex.ComplexConservation
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Local interference and global conservation
 

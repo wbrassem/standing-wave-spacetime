@@ -8,6 +8,9 @@ import StandingWave.Complex.ComplexInterference
 import StandingWave.Complex.SchrodingerEigenmode
 import StandingWave.Examples.ThreeVertexExample
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # A persistent interference node on the chain 0–1–2
 

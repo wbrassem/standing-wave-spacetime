@@ -6,6 +6,9 @@ Authors: Wayne Brassem
 
 import StandingWave.Wave.WaveCriterion
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # A regular periodic network without exact graph wave agreement
 
