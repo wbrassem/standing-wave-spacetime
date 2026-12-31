@@ -14,12 +14,19 @@ Run `lake env lean scripts/DiscoverAxioms.lean` from the Lean project root
 after building StandingWave. This probe counts compiled declarations by
 originating module, including generated theorems. It checks coverage of the
 existing one-name-per-line audit and samples two logical dependencies.
-It does not enforce an axiom policy.
+Every imported project declaration is checked independently of the reference
+list. Direct project axioms and dependencies outside the allowed set fail
+the command.
 -/
 
 open Lean
 
+set_option maxHeartbeats 0 in
 run_cmd do
+  let allowed : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let mut checkedCount : Nat := 0
+  let mut independentCount : Nat := 0
+  let mut violations : Nat := 0
   let env ← getEnv
   let names := env.header.moduleNames
   let data := env.header.moduleData
@@ -36,6 +43,14 @@ run_cmd do
       declarations := declarations + modData.constants.size
       for info in modData.constants do
         inventory := inventory.insert info.name.toString
+        let axiomsUsed ← Lean.collectAxioms info.name
+        checkedCount := checkedCount + 1
+        if axiomsUsed.isEmpty then
+          independentCount := independentCount + 1
+        for ax in axiomsUsed do
+          unless allowed.contains ax do
+            violations := violations + 1
+            logError m!"{modName} / {info.name} depends on unapproved axiom {ax}"
         match info with
         | .thmInfo thm => theorems := theorems.insert thm.name.toString
         | .axiomInfo ax => projectAxioms := projectAxioms.push ax.name
@@ -61,8 +76,15 @@ run_cmd do
   logInfo m!"Reference entries found as declarations: {selected.size - missing}/{selected.size}"
   logInfo m!"Direct project axiom declarations: {projectAxioms.size}"
   for ax in projectAxioms do
-    logInfo m!"Declared axiom: {ax}"
+    logError m!"Direct project axiom: {ax}"
   for decl in [``StandingWave.interaction_reachable_equivalence,
       ``StandingWave.FourVertexCycle.no_wave_agreement] do
     let used ← Lean.collectAxioms decl
     logInfo m!"{decl} depends on {used.toList}"
+  logInfo m!"Axiom checks: {checkedCount}, with no axioms: {independentCount}"
+  logInfo m!"Unapproved declaration-axiom pairs: {violations}"
+  if checkedCount != declarations || violations != 0 || !projectAxioms.isEmpty then
+    throwError "StandingWave axiom audit failed"
+  if missing != 0 then
+    throwError "Some reference declarations were absent from the project inventory"
+  logInfo "StandingWave axiom audit passed."
