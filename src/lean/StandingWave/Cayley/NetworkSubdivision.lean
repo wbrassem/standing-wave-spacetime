@@ -7,6 +7,9 @@ Authors: Wayne Brassem
 import StandingWave.Complex.NetworkSpectrum
 import StandingWave.Cayley.SuperpositionSubdivision
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Subdivision for arbitrary finite network data
 

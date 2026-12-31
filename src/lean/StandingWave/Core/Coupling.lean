@@ -6,6 +6,9 @@ Authors: Wayne Brassem
 
 import StandingWave.Core.Oscillator
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Pairwise Oscillator Coupling and Magnitude Invariants
 

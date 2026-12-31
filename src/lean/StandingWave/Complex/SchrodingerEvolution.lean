@@ -8,6 +8,9 @@ import StandingWave.Complex.ComplexInterference
 import StandingWave.Complex.SchrodingerEigenmode
 import StandingWave.Complex.NetworkSpectrum
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Global solutions of the finite network equation
 

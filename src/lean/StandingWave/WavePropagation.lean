@@ -8,6 +8,9 @@ import StandingWave.Interaction.CausalDistance
 import StandingWave.Interaction.MixingPaths
 import StandingWave.Cayley.MidpointEvolution
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Wave propagation in discrete oscillator networks
 

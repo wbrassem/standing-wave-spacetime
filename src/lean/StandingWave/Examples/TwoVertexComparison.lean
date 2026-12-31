@@ -8,6 +8,9 @@ import StandingWave.Cayley.CayleyEigenmode
 import StandingWave.Complex.ComplexInterference
 import StandingWave.Complex.SchrodingerEigenmode
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Two modes on a single edge
 

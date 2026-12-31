@@ -14,3 +14,6 @@ import StandingWave.WavePropagation
 import StandingWave.EvolutionAnalysis
 import StandingWave.ComplexEvolution
 import StandingWave.Wave
+
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.

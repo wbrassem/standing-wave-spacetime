@@ -10,4 +10,7 @@ import StandingWave.Core.Locality
 import StandingWave.Core.ConfigurationAlgebra
 import StandingWave.Core.JointModes
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-! # Core modules of StandingWave -/

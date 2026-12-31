@@ -7,6 +7,9 @@ Authors: Wayne Brassem
 import StandingWave.Examples.ThreeVertexComparison
 import StandingWave.Interaction.LocalMixing
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Revealing relative phase by conservative mixing
 

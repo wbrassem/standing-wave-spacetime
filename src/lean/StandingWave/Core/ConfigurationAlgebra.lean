@@ -6,6 +6,9 @@ Authors: Wayne Brassem
 
 import StandingWave.Core.Locality
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Algebra of oscillator configurations
 

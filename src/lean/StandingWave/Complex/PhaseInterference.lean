@@ -6,6 +6,9 @@ Authors: Wayne Brassem
 
 import StandingWave.Complex.ComplexInterference
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Interference under a relative phase shift
 

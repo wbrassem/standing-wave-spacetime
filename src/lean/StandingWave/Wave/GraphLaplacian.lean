@@ -6,6 +6,9 @@ Authors: Wayne Brassem
 
 import StandingWave.Wave.SecondOrder
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # The graph Laplacian in the second-order network equation
 

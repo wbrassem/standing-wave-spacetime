@@ -7,6 +7,9 @@ Authors: Wayne Brassem
 import StandingWave.Examples.TwoVertexComparison
 import StandingWave.Complex.PhaseInterference
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Exact redistribution on a single edge
 

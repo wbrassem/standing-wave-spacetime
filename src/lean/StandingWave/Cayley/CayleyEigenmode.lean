@@ -7,6 +7,9 @@ Authors: Wayne Brassem
 import StandingWave.Complex.ComplexAdjoint
 import StandingWave.Cayley.CayleyPhase
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Cayley evolution of network eigenmodes
 
