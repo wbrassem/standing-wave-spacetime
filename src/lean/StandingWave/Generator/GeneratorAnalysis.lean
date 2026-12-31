@@ -6,6 +6,9 @@ Authors: Wayne Brassem
 
 import StandingWave.Generator.NetworkGenerator
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Locality and bounds for generator powers
 

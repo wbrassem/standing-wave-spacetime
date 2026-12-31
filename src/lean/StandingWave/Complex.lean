@@ -15,4 +15,7 @@ import StandingWave.Complex.ComplexInterference
 import StandingWave.Complex.PhaseInterference
 import StandingWave.Complex.SchrodingerEvolution
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-! # Complex modules of StandingWave -/

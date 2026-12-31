@@ -14,4 +14,7 @@ import StandingWave.Cayley.EigenmodeSubdivision
 import StandingWave.Cayley.SuperpositionSubdivision
 import StandingWave.Cayley.NetworkSubdivision
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-! # Cayley modules of StandingWave -/

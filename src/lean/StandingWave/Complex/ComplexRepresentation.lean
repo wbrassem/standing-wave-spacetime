@@ -6,6 +6,9 @@ Authors: Wayne Brassem
 
 import StandingWave.Core.ConfigurationAlgebra
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Complex coordinates for oscillator configurations
 

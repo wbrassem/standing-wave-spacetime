@@ -7,6 +7,9 @@ Authors: Wayne Brassem
 import StandingWave.Examples.ThreeVertexInterference
 import StandingWave.Cayley.MidpointCorrespondence
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # A single midpoint step can leave the continuous trajectory
 

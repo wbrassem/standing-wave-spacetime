@@ -6,6 +6,9 @@ Authors: Wayne Brassem
 
 import StandingWave.Complex.ComplexGenerator
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Continuous generator evolution and the network Schrödinger equation
 

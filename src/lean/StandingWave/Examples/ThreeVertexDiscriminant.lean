@@ -6,6 +6,9 @@ Authors: Wayne Brassem
 
 import StandingWave.Examples.ThreeVertexComparison
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Peak absolute intensity discriminant on the three-vertex chain
 

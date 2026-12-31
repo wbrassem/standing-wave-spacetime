@@ -6,6 +6,9 @@ Authors: Wayne Brassem
 
 import StandingWave.Complex.ComplexAdjoint
 
+-- Developed in collaboration with OpenAI ChatGPT.
+-- See AI_COLLABORATION.md at the repository root for details.
+
 /-!
 # Spectral decomposition of the finite network coupling
 
