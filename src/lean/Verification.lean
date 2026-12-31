@@ -585,3 +585,20 @@ example (u : ℝ → Fin 4 → ℝ) (hu : network_second_order_at network (-(1 /
     exact hl
 
 end FourVertexCycleRegression
+
+/-! ## Periodic chains -/
+
+/-- The general cycle specializes to the original four-vertex counterexample. -/
+example : PeriodicChain.network 4 = FourVertexCycle.network := by
+  rfl
+
+/-- Both directions wrap correctly at the smallest nondegenerate size. -/
+example (f : Fin 3 → ℝ) :
+    networkNeighborSum (PeriodicChain.network 3) 0 f = f 1 + f 2 ∧
+    networkNeighborSum (PeriodicChain.network 3) 2 f = f 0 + f 1 := by
+  have hs := PeriodicChain.neighbor_sum (N := 3) (by decide) f
+  exact ⟨hs 0, hs 2⟩
+
+example (N : ℕ) (hN : 3 ≤ N) (v : Fin N) :
+    networkNeighborCount (PeriodicChain.network N) v = 2 :=
+  PeriodicChain.degree_two hN v

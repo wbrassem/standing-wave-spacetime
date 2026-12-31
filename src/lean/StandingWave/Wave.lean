@@ -7,5 +7,6 @@ Authors: Wayne Brassem
 import StandingWave.Wave.SecondOrder
 import StandingWave.Wave.GraphLaplacian
 import StandingWave.Wave.WaveCriterion
+import StandingWave.Wave.PeriodicChain
 
 /-! # Second-order equations on oscillator networks -/
