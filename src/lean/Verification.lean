@@ -679,3 +679,28 @@ example : groupVelocity tunedFrequency Real.pi = 0 ∧
   exact ⟨rfl, rfl⟩
 
 end VelocityRegression
+
+section VertexEdgeRegression
+
+open StandingWave.VertexEdge StandingWave.FourVertexCycle
+
+/-- The new generator gives zero opposite acceleration on the P08 test pulse. -/
+example (p : Fin 4 → Fin 4 → ℝ) :
+    (generator network (generator network pulse p).1 (generator network pulse p).2).1 2 =
+      0 := by
+  rw [generator_sq_vertex, (opposite_operators 0).2, neg_zero]
+
+/-- The same acceleration identity holds on the irregular three-vertex chain. -/
+example (q : Fin 3 → ℝ) (v : Fin 3) :
+    VertexEdge.adjoint exampleChain (VertexEdge.gradient exampleChain q) v =
+      networkLaplacian exampleChain q v :=
+  adjoint_gradient exampleChain q v
+
+/-- Initializing every vertex with unit velocity is impossible on this ring. -/
+example (q : Fin 4 → ℝ) (p : Fin 4 → Fin 4 → ℝ) :
+    ¬ (∀ v, (generator network q p).1 v = 1) := by
+  intro h
+  have hz := vertex_rate_sum_zero network q p
+  simp [h] at hz
+
+end VertexEdgeRegression

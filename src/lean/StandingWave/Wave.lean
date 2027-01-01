@@ -11,6 +11,7 @@ import StandingWave.Wave.PeriodicChain
 import StandingWave.Wave.FourierModes
 import StandingWave.Wave.Dispersion
 import StandingWave.Wave.Velocities
+import StandingWave.Wave.VertexEdge
 
 -- Developed in collaboration with OpenAI ChatGPT.
 -- See AI_COLLABORATION.md at the repository root for details.
