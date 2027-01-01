@@ -8,6 +8,8 @@ import StandingWave.Wave.SecondOrder
 import StandingWave.Wave.GraphLaplacian
 import StandingWave.Wave.WaveCriterion
 import StandingWave.Wave.PeriodicChain
+import StandingWave.Wave.FourierModes
+import StandingWave.Wave.Dispersion
 
 -- Developed in collaboration with OpenAI ChatGPT.
 -- See AI_COLLABORATION.md at the repository root for details.

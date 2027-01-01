@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Wayne Brassem. All rights reserved.
+Copyright (c) 2026-2027 Wayne Brassem. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
@@ -605,3 +605,51 @@ example (f : Fin 3 → ℝ) :
 example (N : ℕ) (hN : 3 ≤ N) (v : Fin N) :
     networkNeighborCount (PeriodicChain.network N) v = 2 :=
   PeriodicChain.degree_two hN v
+
+section FourierRegression
+
+open StandingWave.PeriodicChain
+
+/-- The uniform mode sees both neighbors with identical phase. -/
+example (κ : ℝ) : modeFrequency κ (0 : Fin 4) = 1 + 2 * κ := by
+  simp [modeFrequency, modeAngle]
+
+/-- The alternating mode has the opposite adjacency eigenvalue. -/
+example (κ : ℝ) : modeFrequency κ (2 : Fin 4) = 1 - 2 * κ := by
+  have ha : modeAngle (2 : Fin 4) = Real.pi := by
+    change 2 * Real.pi * ((2 : ℕ) : ℝ) / ((4 : ℕ) : ℝ) = Real.pi
+    push_cast
+    ring
+  rw [modeFrequency, ha, Real.cos_pi]
+  ring
+
+/-- Crossing the seam from the last vertex returns to unit amplitude. -/
+example (k : Fin 3) : phaseStep k * fourierMode k 2 = 1 := by
+  rw [← fourierMode_forward]
+  change phaseStep k ^ 0 = 1
+  exact pow_zero _
+
+end FourierRegression
+
+section DispersionRegression
+
+open StandingWave.PeriodicChain
+
+/-- The uniform mode has zero frequency under both laws after tuning. -/
+example : modeFrequency (-(1 / 2)) (0 : Fin 4) = 0 ∧
+    waveFrequency (modeAngle (0 : Fin 4)) = 0 := by
+  rw [modeFrequency_tuned]
+  simp [modeAngle, tunedFrequency, waveFrequency]
+
+/-- At a quarter turn the squared frequencies differ by a factor of two. -/
+example : modeFrequency (-(1 / 2)) (1 : Fin 4) ^ 2 = 1 ∧
+    waveFrequency (modeAngle (1 : Fin 4)) ^ 2 = 2 := by
+  have ha : modeAngle (1 : Fin 4) = Real.pi / 2 := by
+    change 2 * Real.pi * ((1 : ℕ) : ℝ) / ((4 : ℕ) : ℝ) = Real.pi / 2
+    push_cast
+    ring
+  rw [modeFrequency_tuned, waveFrequency_sq, ha, tunedFrequency, laplacianSymbol,
+    Real.cos_pi_div_two]
+  norm_num
+
+end DispersionRegression
