@@ -138,6 +138,24 @@ theorem wave_equation (q : ℝ → V → ℝ) (p : ℝ → V → V → ℝ)
       (-adjoint net (gradient net (q t)) v) t := hd.neg
   rw [hv, hneg.deriv, adjoint_gradient, neg_add_cancel]
 
+/-- The signed vertex sum has zero derivative. Individual rates may be nonzero. -/
+theorem vertexSum_derivative (q : ℝ → V → ℝ) (p : ℝ → V → V → ℝ)
+    (t : ℝ) (he : EvolvesAt net q p t) :
+    HasDerivAt (fun r => ∑ v, q r v) 0 t := by
+  have hz : (∑ v, -adjoint net (p t) v) = 0 :=
+    vertex_rate_sum_zero net (q t) (p t)
+  rw [← hz]
+  exact HasDerivAt.fun_sum (u := Finset.univ) (A := fun v r => q r v)
+    (A' := fun v => -adjoint net (p t) v) (fun v _ => he.1 v)
+
+/-- The total vertex field is constant along every solution, even on irregular graphs. -/
+theorem vertexSum_conserved (q : ℝ → V → ℝ) (p : ℝ → V → V → ℝ)
+    (he : ∀ r, EvolvesAt net q p r) (s t : ℝ) :
+    (∑ v, q t v) = ∑ v, q s v := by
+  have h := fun r => vertexSum_derivative net q p r (he r)
+  exact is_const_of_deriv_eq_zero (f := fun r => ∑ v, q r v)
+    (fun r => (h r).differentiableAt) (fun r => (h r).deriv) t s
+
 /-- Sum of vertex squares plus one half of the ordered edge squares. -/
 noncomputable def magnitudeSq (q : V → ℝ) (p : V → V → ℝ) : ℝ :=
   (∑ v, (q v) ^ 2) + (∑ v, ∑ w, (p v w) ^ 2) / 2

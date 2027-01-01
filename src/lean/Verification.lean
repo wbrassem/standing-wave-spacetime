@@ -703,4 +703,12 @@ example (q : Fin 4 → ℝ) (p : Fin 4 → Fin 4 → ℝ) :
   have hz := vertex_rate_sum_zero network q p
   simp [h] at hz
 
+/-- Both conserved quantities on the irregular chain, relative to time zero. -/
+example (q : ℝ → Fin 3 → ℝ) (p : ℝ → Fin 3 → Fin 3 → ℝ)
+    (he : ∀ r, EvolvesAt exampleChain q p r) (t : ℝ) :
+    (∑ v, q t v) = (∑ v, q 0 v) ∧
+      magnitudeSq (q t) (p t) = magnitudeSq (q 0) (p 0) :=
+  ⟨vertexSum_conserved exampleChain q p he 0 t,
+    magnitudeSq_conserved exampleChain q p he 0 t⟩
+
 end VertexEdgeRegression
