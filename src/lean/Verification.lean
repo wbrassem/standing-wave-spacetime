@@ -653,3 +653,29 @@ example : modeFrequency (-(1 / 2)) (1 : Fin 4) ^ 2 = 1 ∧
   norm_num
 
 end DispersionRegression
+
+section VelocityRegression
+
+open StandingWave.PeriodicChain
+
+/-- The first nonconstant mode on four vertices samples the peak slope. -/
+example : groupVelocity tunedFrequency (modeAngle (1 : Fin 4)) = 1 := by
+  have ha : modeAngle (1 : Fin 4) = Real.pi / 2 := by
+    change 2 * Real.pi * ((1 : ℕ) : ℝ) / ((4 : ℕ) : ℝ) = Real.pi / 2
+    push_cast
+    ring
+  rw [ha, tuned_groupVelocity_peak]
+
+/-- Reversing the quarter turn reverses the group velocity. -/
+example : groupVelocity tunedFrequency (-(Real.pi / 2)) = -1 := by
+  rw [tuned_groupVelocity, Real.sin_neg, Real.sin_pi_div_two]
+
+/-- The alternating mode has nonzero frequency but zero slope for both curves. -/
+example : groupVelocity tunedFrequency Real.pi = 0 ∧
+    groupVelocity waveFrequency Real.pi = 0 := by
+  have hp := Real.pi_pos
+  rw [tuned_groupVelocity, Real.sin_pi, wave_groupVelocity_pos_angle hp (by linarith),
+    Real.cos_pi_div_two]
+  exact ⟨rfl, rfl⟩
+
+end VelocityRegression

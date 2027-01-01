@@ -10,6 +10,7 @@ import StandingWave.Wave.WaveCriterion
 import StandingWave.Wave.PeriodicChain
 import StandingWave.Wave.FourierModes
 import StandingWave.Wave.Dispersion
+import StandingWave.Wave.Velocities
 
 -- Developed in collaboration with OpenAI ChatGPT.
 -- See AI_COLLABORATION.md at the repository root for details.
