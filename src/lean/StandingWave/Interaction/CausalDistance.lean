@@ -864,10 +864,10 @@ theorem execute_history_preserves_component_agreement
       rw [execute_history_cons, execute_history_cons]
       have hNext :
           ∀ z, z ∈ interaction_component N u →
-            apply_admissible_event N event.1 event.2 X z =
-              apply_admissible_event N event.1 event.2 Y z :=
+            apply_admissible_event N event.val event.property X z =
+              apply_admissible_event N event.val event.property Y z :=
         apply_admissible_event_preserves_component_agreement
-          N u event.1 event.2 X Y hXY
+          N u event.val event.property X Y hXY
       exact ih _ _ hNext w hw
 
 /--
@@ -1966,12 +1966,12 @@ theorem execute_history_difference_bounded_by_length
       intro w hw
       rw [execute_history_cons, execute_history_cons] at hw
       obtain ⟨z, hz, hzw⟩ := ih
-        (apply_admissible_event N event.1 event.2 X)
-        (apply_admissible_event N event.1 event.2 Y)
+        (apply_admissible_event N event.val event.property X)
+        (apply_admissible_event N event.val event.property Y)
         w hw
       obtain ⟨a, ha, haz⟩ :=
         apply_admissible_event_difference_within_one_hop
-          N event.1 event.2 X Y z hz
+          N event.val event.property X Y z hz
       refine ⟨a, ha, ?_⟩
       have hbound :
           interaction_hop_distance N a w ≤

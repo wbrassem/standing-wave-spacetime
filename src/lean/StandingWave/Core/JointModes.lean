@@ -1245,10 +1245,9 @@ theorem joint_mode_double_flip_det_eq_or_neg
     solve
       | left
         simp [joint_mode_flip_at, Matrix.det_fin_two]
-        all_goals ring
       | right
         simp [joint_mode_flip_at, Matrix.det_fin_two]
-        all_goals ring
+        ring
 
 /--
 Two arbitrary entrywise phase flips preserve

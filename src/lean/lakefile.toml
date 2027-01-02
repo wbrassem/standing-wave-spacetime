@@ -1,5 +1,5 @@
 name = "StandingWave"
-version = "0.3.1"
+version = "0.4.0"
 keywords = ["math"]
 defaultTargets = ["StandingWave"]
 
@@ -15,7 +15,7 @@ maxSynthPendingDepth = 3
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.35.0-rc4"
+rev = "v4.37.1"
 
 [[lean_lib]]
 name = "StandingWave"

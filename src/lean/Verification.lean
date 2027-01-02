@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 Wayne Brassem. All rights reserved.
+Copyright (c) 2026-2027 Wayne Brassem. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Wayne Brassem
 -/
@@ -588,3 +588,219 @@ example (u : ℝ → Fin 4 → ℝ) (hu : network_second_order_at network (-(1 /
     exact hl
 
 end FourVertexCycleRegression
+
+/-! ## Periodic chains -/
+
+/-- The general cycle specializes to the original four-vertex counterexample. -/
+example : PeriodicChain.network 4 = FourVertexCycle.network := by
+  rfl
+
+/-- Both directions wrap correctly at the smallest nondegenerate size. -/
+example (f : Fin 3 → ℝ) :
+    networkNeighborSum (PeriodicChain.network 3) 0 f = f 1 + f 2 ∧
+    networkNeighborSum (PeriodicChain.network 3) 2 f = f 0 + f 1 := by
+  have hs := PeriodicChain.neighbor_sum (N := 3) (by decide) f
+  exact ⟨hs 0, hs 2⟩
+
+example (N : ℕ) (hN : 3 ≤ N) (v : Fin N) :
+    networkNeighborCount (PeriodicChain.network N) v = 2 :=
+  PeriodicChain.degree_two hN v
+
+section FourierRegression
+
+open StandingWave.PeriodicChain
+
+/-- The uniform mode sees both neighbors with identical phase. -/
+example (κ : ℝ) : modeFrequency κ (0 : Fin 4) = 1 + 2 * κ := by
+  simp [modeFrequency, modeAngle]
+
+/-- The alternating mode has the opposite adjacency eigenvalue. -/
+example (κ : ℝ) : modeFrequency κ (2 : Fin 4) = 1 - 2 * κ := by
+  have ha : modeAngle (2 : Fin 4) = Real.pi := by
+    change 2 * Real.pi * ((2 : ℕ) : ℝ) / ((4 : ℕ) : ℝ) = Real.pi
+    push_cast
+    ring
+  rw [modeFrequency, ha, Real.cos_pi]
+  ring
+
+/-- Crossing the seam from the last vertex returns to unit amplitude. -/
+example (k : Fin 3) : phaseStep k * fourierMode k 2 = 1 := by
+  rw [← fourierMode_forward]
+  change phaseStep k ^ 0 = 1
+  exact pow_zero _
+
+end FourierRegression
+
+section DispersionRegression
+
+open StandingWave.PeriodicChain
+
+/-- The uniform mode has zero frequency under both laws after tuning. -/
+example : modeFrequency (-(1 / 2)) (0 : Fin 4) = 0 ∧
+    waveFrequency (modeAngle (0 : Fin 4)) = 0 := by
+  rw [modeFrequency_tuned]
+  simp [modeAngle, tunedFrequency, waveFrequency]
+
+/-- At a quarter turn the squared frequencies differ by a factor of two. -/
+example : modeFrequency (-(1 / 2)) (1 : Fin 4) ^ 2 = 1 ∧
+    waveFrequency (modeAngle (1 : Fin 4)) ^ 2 = 2 := by
+  have ha : modeAngle (1 : Fin 4) = Real.pi / 2 := by
+    change 2 * Real.pi * ((1 : ℕ) : ℝ) / ((4 : ℕ) : ℝ) = Real.pi / 2
+    push_cast
+    ring
+  rw [modeFrequency_tuned, waveFrequency_sq, ha, tunedFrequency, laplacianSymbol,
+    Real.cos_pi_div_two]
+  norm_num
+
+end DispersionRegression
+
+section VelocityRegression
+
+open StandingWave.PeriodicChain
+
+/-- The first nonconstant mode on four vertices samples the peak slope. -/
+example : groupVelocity tunedFrequency (modeAngle (1 : Fin 4)) = 1 := by
+  have ha : modeAngle (1 : Fin 4) = Real.pi / 2 := by
+    change 2 * Real.pi * ((1 : ℕ) : ℝ) / ((4 : ℕ) : ℝ) = Real.pi / 2
+    push_cast
+    ring
+  rw [ha, tuned_groupVelocity_peak]
+
+/-- Reversing the quarter turn reverses the group velocity. -/
+example : groupVelocity tunedFrequency (-(Real.pi / 2)) = -1 := by
+  rw [tuned_groupVelocity, Real.sin_neg, Real.sin_pi_div_two]
+
+/-- The alternating mode has nonzero frequency but zero slope for both curves. -/
+example : groupVelocity tunedFrequency Real.pi = 0 ∧
+    groupVelocity waveFrequency Real.pi = 0 := by
+  have hp := Real.pi_pos
+  rw [tuned_groupVelocity, Real.sin_pi, wave_groupVelocity_pos_angle hp (by linarith),
+    Real.cos_pi_div_two]
+  exact ⟨rfl, rfl⟩
+
+end VelocityRegression
+
+section VertexEdgeRegression
+
+open StandingWave.VertexEdge StandingWave.FourVertexCycle
+
+/-- The new generator gives zero opposite acceleration on the P08 test pulse. -/
+example (p : Fin 4 → Fin 4 → ℝ) :
+    (generator network (generator network pulse p).1 (generator network pulse p).2).1 2 =
+      0 := by
+  rw [generator_sq_vertex, (opposite_operators 0).2, neg_zero]
+
+/-- The same acceleration identity holds on the irregular three-vertex chain. -/
+example (q : Fin 3 → ℝ) (v : Fin 3) :
+    VertexEdge.adjoint exampleChain (VertexEdge.gradient exampleChain q) v =
+      networkLaplacian exampleChain q v :=
+  adjoint_gradient exampleChain q v
+
+/-- Initializing every vertex with unit velocity is impossible on this ring. -/
+example (q : Fin 4 → ℝ) (p : Fin 4 → Fin 4 → ℝ) :
+    ¬ (∀ v, (generator network q p).1 v = 1) := by
+  intro h
+  have hz := vertex_rate_sum_zero network q p
+  simp [h] at hz
+
+/-- Both conserved quantities on the irregular chain, relative to time zero. -/
+example (q : ℝ → Fin 3 → ℝ) (p : ℝ → Fin 3 → Fin 3 → ℝ)
+    (he : ∀ r, EvolvesAt exampleChain q p r) (t : ℝ) :
+    (∑ v, q t v) = (∑ v, q 0 v) ∧
+      magnitudeSq (q t) (p t) = magnitudeSq (q 0) (p 0) :=
+  ⟨vertexSum_conserved exampleChain q p he 0 t,
+    magnitudeSq_conserved exampleChain q p he 0 t⟩
+
+/-- Arbitrary initial fields on the irregular chain have a unique global solution. -/
+example (q : Fin 3 → ℝ) (p : Fin 3 → Fin 3 → ℝ) :
+    ∃! x : ℝ → VertexEdge.State (Fin 3), x 0 = (q, p) ∧
+      ∀ t, EvolvesAt exampleChain (fun s => (x s).1) (fun s => (x s).2) t :=
+  existsUnique_evolution exampleChain (q, p)
+
+/-- The four-cycle pulse now has an actual trajectory satisfying the wave law. -/
+example (t : ℝ) (v : Fin 4) :
+    let x := VertexEdge.evolution network (pulse, 0)
+    deriv (deriv (fun s => (x s).1 v)) t + networkLaplacian network (x t).1 v = 0 := by
+  let y := VertexEdge.evolution network (pulse, 0)
+  exact VertexEdge.wave_equation network (fun s => (y s).1) (fun s => (y s).2)
+    (evolution_evolvesAt network (pulse, 0)) t v
+
+end VertexEdgeRegression
+
+section ImmediateResponseRegression
+
+open StandingWave.FourVertexCycle
+
+/-- At unit edge length and unit proposed speed, vertex 1 responds before time 1. -/
+example : ∃ t : ℝ, 0 < t ∧ t < 1 ∧ 0 < (VertexEdge.evolution network (pulse, 0) t).1 1 := by
+  have hadj : network.adjacent 1 0 := by norm_num [network]
+  obtain ⟨t, ht, hlt, _, hpos⟩ := VertexEdge.response_before_cone network pulse
+    (source := 0) (target := 1) (by simp [pulse]) (fun w hw => by simp [pulse, hw])
+    (by decide) hadj (length := 1) (c := 1) (deadline := 1) zero_lt_one zero_lt_one zero_lt_one
+  exact ⟨t, ht, hlt, hpos⟩
+
+/-- Every proposed positive constant speed fails on the wraparound edge. -/
+example (c : ℝ) (hc : 0 < c) :
+    ¬ (∀ t : ℝ, 0 < t → c * t < 1 → (VertexEdge.evolution network (pulse, 0) t).1 3 = 0) := by
+  intro h
+  have hadj : network.adjacent 3 0 := by norm_num [network]
+  obtain ⟨t, ht, _, hct, hpos⟩ := VertexEdge.response_before_cone network pulse
+    (source := 0) (target := 3) (by simp [pulse]) (fun w hw => by simp [pulse, hw])
+    (by decide) hadj (length := 1) (deadline := 1) zero_lt_one hc zero_lt_one
+  exact hpos.ne' (h t ht hct)
+
+end ImmediateResponseRegression
+
+section TwoVertexTransferRegression
+
+open StandingWave.TwoVertexTransfer
+
+/-- The unit-rate trajectory reaches the reflected pulse for the first time. -/
+example : IsLeast {t : ℝ | 0 < t ∧ trajectory 1 t = localized 1}
+    (Real.pi / Real.sqrt 2) := by
+  simpa only [transferTime, mul_one] using first_transfer (κ := 1) zero_lt_one
+
+/-- Halving the rate doubles the time to complete transfer. -/
+example : transferTime (1 / 2) = 2 * transferTime 1 := by
+  rw [transferTime, transferTime, mul_one, mul_one_div, div_eq_mul_inv Real.pi,
+    div_eq_mul_inv (Real.sqrt 2), mul_inv_rev, inv_inv]
+  ring
+
+/-- On a fixed edge, halving the rate halves the completion speed. -/
+example (d : ℝ) : d / transferTime (1 / 2) = (d / transferTime 1) / 2 := by
+  rw [transfer_speed d (by norm_num : (0 : ℝ) < 1 / 2), transfer_speed d zero_lt_one]
+  ring
+
+end TwoVertexTransferRegression
+
+section ThreeVertexTransferRegression
+
+/-- The same rate and time give different transfer outcomes on the two graphs. -/
+example (κ : ℝ) (hκ : 0 < κ) :
+    TwoVertexTransfer.trajectory κ (TwoVertexTransfer.transferTime κ) =
+        TwoVertexTransfer.localized 1 ∧
+    ThreeVertexTransfer.trajectory κ (TwoVertexTransfer.transferTime κ) ≠
+        ThreeVertexTransfer.localized 2 :=
+  ⟨TwoVertexTransfer.complete_transfer hκ, ThreeVertexTransfer.no_complete_transfer _ _⟩
+
+/-- Waiting longer cannot restore exact transfer, even at the vertex alone. -/
+example (κ : ℝ) : ¬ ∃ t : ℝ, (ThreeVertexTransfer.trajectory κ t).1 2 = 1 := by
+  rintro ⟨t, ht⟩
+  exact (ThreeVertexTransfer.endpoint_lt_one κ t).ne ht
+
+end ThreeVertexTransferRegression
+
+section ThreeVertexApproximationRegression
+
+open StandingWave.ThreeVertexTransfer
+
+/-- The first two improved approximations occur at odd slow half-turn counts 15 and 209. -/
+example : (turns 1).1 = 7 ∧ (turns 2).1 = 104 := by decide
+
+/-- The same witness beats the tolerance and still fails exact transfer. -/
+example (κ ε : ℝ) (hκ : 0 < κ) (hε : 0 < ε) :
+    ∃ t : ℝ, 0 < t ∧ transferError κ t < ε ∧ trajectory κ t ≠ localized 2 := by
+  obtain ⟨t, ht, _, hclose⟩ := arbitrarily_close hκ hε
+  exact ⟨t, ht, hclose, no_complete_transfer κ t⟩
+
+end ThreeVertexApproximationRegression

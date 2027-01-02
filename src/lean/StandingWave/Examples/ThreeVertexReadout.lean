@@ -32,13 +32,13 @@ def readoutEvent (r : NormalizedRotation) : AdmissibleEvent exampleChain :=
 
 /-- The two participating oscillators preserve their combined squared magnitude. -/
 theorem readoutEvent_conserves (r : NormalizedRotation) :
-    ConservesCombinedMagnitude (readoutEvent r).1.interaction :=
+    ConservesCombinedMagnitude (readoutEvent r).val.interaction :=
   mixing_step_conserves exampleChain 0 1 leftEdge r
 
 /-- Centre intensity after applying the local event to the decoded field. -/
 noncomputable def centreReadout (r : NormalizedRotation) (φ : Fin 3 → ℂ) : ℝ :=
   oscillator_magnitude_sq
-    (apply_admissible_event exampleChain (readoutEvent r).1 (readoutEvent r).2
+    (apply_admissible_event exampleChain (readoutEvent r).val (readoutEvent r).property
       ((oscillator_configuration_complex_equiv (Fin 3)).symm φ) 1)
 
 /-- The target mixes both real coordinates with the same weights. -/

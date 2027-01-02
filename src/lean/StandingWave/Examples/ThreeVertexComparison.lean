@@ -163,7 +163,7 @@ theorem midpoint_intensities (h : ℝ) :
   · rw [map_div₀, map_mul, map_mul]
     congr 1
     all_goals norm_num [u, Complex.normSq_apply, pow_two]
-    all_goals ring
+    ring
   · rw [map_div₀, map_mul]
     have hκ : Complex.normSq (-(coupling : ℂ)) = 1 / 2 := by
       simpa [Complex.normSq_apply, pow_two] using hk
@@ -220,7 +220,7 @@ theorem limitingField_apply (v : Fin 3) :
     limitingField v =
       if v = 0 then -1 / 2 else if v = 1 then -(coupling : ℂ) else 1 / 2 := by
   fin_cases v <;> norm_num [limitingField, modes, low, high, oddMode]
-  all_goals ring
+  ring
 
 /-- The entire field converges as the size of one midpoint step grows. -/
 theorem midpoint_tendsto_limitingField :

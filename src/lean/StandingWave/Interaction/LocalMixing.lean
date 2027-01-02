@@ -43,7 +43,7 @@ theorem mixing_step_conserves
     (h : network.adjacent u v ∧ u ≠ v)
     (r : NormalizedRotation) :
     ConservesCombinedMagnitude
-      (mixing_step network u v h r).1.interaction := by
+      (mixing_step network u v h r).val.interaction := by
   change ConservesCombinedMagnitude (mix_oscillators r)
   exact mix_oscillators_conserves r
 
@@ -57,8 +57,8 @@ theorem mixing_step_target_general
     (r : NormalizedRotation)
     (X : OscillatorConfiguration V) :
     apply_admissible_event network
-      (mixing_step network u v h r).1
-      (mixing_step network u v h r).2
+      (mixing_step network u v h r).val
+      (mixing_step network u v h r).property
       X v =
         ⟨r.s * (X u).q + r.c * (X v).q,
          r.s * (X u).p + r.c * (X v).p⟩ := by
@@ -76,8 +76,8 @@ theorem mixing_step_zero_target
     (X : OscillatorConfiguration V)
     (hzero : X v = ⟨0, 0⟩) :
     apply_admissible_event network
-      (mixing_step network u v h r).1
-      (mixing_step network u v h r).2
+      (mixing_step network u v h r).val
+      (mixing_step network u v h r).property
       X v =
         ⟨r.s * (X u).q,
          r.s * (X u).p⟩ := by
@@ -97,8 +97,8 @@ theorem mixing_step_nonzero_target
     (hs : r.s ≠ 0)
     (hsource : X u ≠ ⟨0, 0⟩) :
     apply_admissible_event network
-      (mixing_step network u v h r).1
-      (mixing_step network u v h r).2
+      (mixing_step network u v h r).val
+      (mixing_step network u v h r).property
       X v ≠ ⟨0, 0⟩ := by
   rw [mixing_step_zero_target network u v h r X hzero]
   intro hz
@@ -130,11 +130,11 @@ theorem mixing_steps_two_hop_target
     (r₁ r₂ : NormalizedRotation)
     (X : OscillatorConfiguration V) :
     apply_admissible_event network
-      (mixing_step network v w hvw r₂).1
-      (mixing_step network v w hvw r₂).2
+      (mixing_step network v w hvw r₂).val
+      (mixing_step network v w hvw r₂).property
       (apply_admissible_event network
-        (mixing_step network u v huv r₁).1
-        (mixing_step network u v huv r₁).2 X) w =
+        (mixing_step network u v huv r₁).val
+        (mixing_step network u v huv r₁).property X) w =
       ⟨r₂.s *
           (r₁.s * (X u).q + r₁.c * (X v).q) +
           r₂.c * (X w).q,
@@ -143,8 +143,8 @@ theorem mixing_steps_two_hop_target
           r₂.c * (X w).p⟩ := by
   let X₁ : OscillatorConfiguration V :=
     apply_admissible_event network
-      (mixing_step network u v huv r₁).1
-      (mixing_step network u v huv r₁).2 X
+      (mixing_step network u v huv r₁).val
+      (mixing_step network u v huv r₁).property X
   have hv : X₁ v =
       ⟨r₁.s * (X u).q + r₁.c * (X v).q,
        r₁.s * (X u).p + r₁.c * (X v).p⟩ := by
@@ -155,13 +155,13 @@ theorem mixing_steps_two_hop_target
     dsimp [X₁]
     exact apply_admissible_event_other
       network
-      (mixing_step network u v huv r₁).1
-      (mixing_step network u v huv r₁).2
+      (mixing_step network u v huv r₁).val
+      (mixing_step network u v huv r₁).property
       X w (Ne.symm huw) (Ne.symm hvw.2)
   change
     apply_admissible_event network
-      (mixing_step network v w hvw r₂).1
-      (mixing_step network v w hvw r₂).2
+      (mixing_step network v w hvw r₂).val
+      (mixing_step network v w hvw r₂).property
       X₁ w = _
   rw [mixing_step_target_general
     network v w hvw r₂ X₁]
@@ -184,16 +184,16 @@ theorem mixing_steps_two_hop_nonzero_target
     (hs₂ : r₂.s ≠ 0)
     (hsource : X u ≠ ⟨0, 0⟩) :
     apply_admissible_event network
-      (mixing_step network v w hvw r₂).1
-      (mixing_step network v w hvw r₂).2
+      (mixing_step network v w hvw r₂).val
+      (mixing_step network v w hvw r₂).property
       (apply_admissible_event network
-        (mixing_step network u v huv r₁).1
-        (mixing_step network u v huv r₁).2
+        (mixing_step network u v huv r₁).val
+        (mixing_step network u v huv r₁).property
         X) w ≠ ⟨0, 0⟩ := by
   let X₁ : OscillatorConfiguration V :=
     apply_admissible_event network
-      (mixing_step network u v huv r₁).1
-      (mixing_step network u v huv r₁).2
+      (mixing_step network u v huv r₁).val
+      (mixing_step network u v huv r₁).property
       X
   have hv_nonzero : X₁ v ≠ ⟨0, 0⟩ := by
     dsimp [X₁]
@@ -204,14 +204,14 @@ theorem mixing_steps_two_hop_nonzero_target
       X₁ w = X w := by
         exact apply_admissible_event_other
           network
-          (mixing_step network u v huv r₁).1
-          (mixing_step network u v huv r₁).2
+          (mixing_step network u v huv r₁).val
+          (mixing_step network u v huv r₁).property
           X w (Ne.symm huw) (Ne.symm hvw.2)
       _ = ⟨0, 0⟩ := hwzero
   change
     apply_admissible_event network
-      (mixing_step network v w hvw r₂).1
-      (mixing_step network v w hvw r₂).2
+      (mixing_step network v w hvw r₂).val
+      (mixing_step network v w hvw r₂).property
       X₁ w ≠ ⟨0, 0⟩
   exact mixing_step_nonzero_target
     network v w hvw r₂ X₁
@@ -233,11 +233,11 @@ theorem mixing_steps_opposing_sources_center
     (r₁ r₂ : NormalizedRotation)
     (X : OscillatorConfiguration V) :
     (apply_admissible_event network
-      (mixing_step network right center hRC r₂).1
-      (mixing_step network right center hRC r₂).2
+      (mixing_step network right center hRC r₂).val
+      (mixing_step network right center hRC r₂).property
       (apply_admissible_event network
-        (mixing_step network left center hLC r₁).1
-        (mixing_step network left center hLC r₁).2
+        (mixing_step network left center hLC r₁).val
+        (mixing_step network left center hLC r₁).property
         X)) center =
       ⟨r₂.s * (X right).q +
           r₂.c *
@@ -249,8 +249,8 @@ theorem mixing_steps_opposing_sources_center
              r₁.c * (X center).p)⟩ := by
   let X₁ : OscillatorConfiguration V :=
     apply_admissible_event network
-      (mixing_step network left center hLC r₁).1
-      (mixing_step network left center hLC r₁).2
+      (mixing_step network left center hLC r₁).val
+      (mixing_step network left center hLC r₁).property
       X
   have hright : X₁ right = X right := by
     dsimp [X₁]
@@ -269,8 +269,8 @@ theorem mixing_steps_opposing_sources_center
       network left center hLC r₁ X
   change
     apply_admissible_event network
-      (mixing_step network right center hRC r₂).1
-      (mixing_step network right center hRC r₂).2
+      (mixing_step network right center hRC r₂).val
+      (mixing_step network right center hRC r₂).property
       X₁ center = _
   rw [mixing_step_target_general
         network right center hRC r₂ X₁,
@@ -290,23 +290,23 @@ theorem mixing_step_target_difference
     (r : NormalizedRotation)
     (X Y : OscillatorConfiguration V) :
     (apply_admissible_event network
-      (mixing_step network u v h r).1
-      (mixing_step network u v h r).2
+      (mixing_step network u v h r).val
+      (mixing_step network u v h r).property
       Y v).q -
     (apply_admissible_event network
-      (mixing_step network u v h r).1
-      (mixing_step network u v h r).2
+      (mixing_step network u v h r).val
+      (mixing_step network u v h r).property
       X v).q =
         r.s * ((Y u).q - (X u).q) +
         r.c * ((Y v).q - (X v).q)
     ∧
     (apply_admissible_event network
-      (mixing_step network u v h r).1
-      (mixing_step network u v h r).2
+      (mixing_step network u v h r).val
+      (mixing_step network u v h r).property
       Y v).p -
     (apply_admissible_event network
-      (mixing_step network u v h r).1
-      (mixing_step network u v h r).2
+      (mixing_step network u v h r).val
+      (mixing_step network u v h r).property
       X v).p =
         r.s * ((Y u).p - (X u).p) +
         r.c * ((Y v).p - (X v).p) := by
@@ -333,12 +333,12 @@ theorem mixing_step_target_difference_nonzero
     (hs : r.s ≠ 0)
     (hsource : X u ≠ Y u) :
     apply_admissible_event network
-      (mixing_step network u v h r).1
-      (mixing_step network u v h r).2
+      (mixing_step network u v h r).val
+      (mixing_step network u v h r).property
       Y v ≠
     apply_admissible_event network
-      (mixing_step network u v h r).1
-      (mixing_step network u v h r).2
+      (mixing_step network u v h r).val
+      (mixing_step network u v h r).property
       X v := by
   intro hout
   obtain ⟨hq, hp⟩ :=
@@ -378,16 +378,16 @@ theorem mixing_step_configuration_difference
     (r : NormalizedRotation)
     (X Y : OscillatorConfiguration V) :
     apply_admissible_event network
-      (mixing_step network u v h r).1
-      (mixing_step network u v h r).2
+      (mixing_step network u v h r).val
+      (mixing_step network u v h r).property
       (oscillator_configuration_difference Y X) =
     oscillator_configuration_difference
       (apply_admissible_event network
-        (mixing_step network u v h r).1
-        (mixing_step network u v h r).2 Y)
+        (mixing_step network u v h r).val
+        (mixing_step network u v h r).property Y)
       (apply_admissible_event network
-        (mixing_step network u v h r).1
-        (mixing_step network u v h r).2 X) := by
+        (mixing_step network u v h r).val
+        (mixing_step network u v h r).property X) := by
   funext w
   by_cases hwu : w = u
   · subst w
@@ -416,16 +416,16 @@ theorem mixing_step_configuration_add
     (r : NormalizedRotation)
     (X Y : OscillatorConfiguration V) :
     apply_admissible_event network
-      (mixing_step network u v h r).1
-      (mixing_step network u v h r).2
+      (mixing_step network u v h r).val
+      (mixing_step network u v h r).property
       (oscillator_configuration_add X Y) =
     oscillator_configuration_add
       (apply_admissible_event network
-        (mixing_step network u v h r).1
-        (mixing_step network u v h r).2 X)
+        (mixing_step network u v h r).val
+        (mixing_step network u v h r).property X)
       (apply_admissible_event network
-        (mixing_step network u v h r).1
-        (mixing_step network u v h r).2 Y) := by
+        (mixing_step network u v h r).val
+        (mixing_step network u v h r).property Y) := by
   funext w
   by_cases hwu : w = u
   · subst w

@@ -58,7 +58,7 @@ theorem cayley_subdivision_angle_error (h ω : ℝ) (N : ℕ) (hN : 0 < N) :
         unfold x
         rw [abs_div, abs_of_pos hp]]
       field_simp
-      all_goals ring
+      ring
 
 /-- A chord of the unit circle is bounded by the unwrapped angular separation. -/
 private theorem phase_chord_le (x y : ℝ) :
@@ -84,7 +84,7 @@ theorem cayley_subdivision_multiplier_error (h ω : ℝ) (N : ℕ) (hN : 0 < N) 
       |h * ω| ^ 3 / (12 * (N : ℝ) ^ 2) := by
   have he : cayleyPhase (h / N * ω / 2) ^ N =
       Complex.exp ((((N : ℝ) * cayleyPhaseAngle (h / N) ω : ℝ) : ℂ) * Complex.I) := by
-    rw [cayleyPhase_frequency_eq_exp, ← Complex.exp_nat_mul]
+    rw [cayleyPhase_frequency_eq_exp, ← Complex.exp_natCast_mul]
     unfold cayleyPhaseAngle
     congr 1
     push_cast
