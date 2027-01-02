@@ -12,6 +12,7 @@ import StandingWave.Wave.FourierModes
 import StandingWave.Wave.Dispersion
 import StandingWave.Wave.Velocities
 import StandingWave.Wave.VertexEdge
+import StandingWave.Wave.VertexEdgeEvolution
 
 -- Developed in collaboration with OpenAI ChatGPT.
 -- See AI_COLLABORATION.md at the repository root for details.

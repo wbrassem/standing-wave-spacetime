@@ -711,4 +711,18 @@ example (q : ℝ → Fin 3 → ℝ) (p : ℝ → Fin 3 → Fin 3 → ℝ)
   ⟨vertexSum_conserved exampleChain q p he 0 t,
     magnitudeSq_conserved exampleChain q p he 0 t⟩
 
+/-- Arbitrary initial fields on the irregular chain have a unique global solution. -/
+example (q : Fin 3 → ℝ) (p : Fin 3 → Fin 3 → ℝ) :
+    ∃! x : ℝ → VertexEdge.State (Fin 3), x 0 = (q, p) ∧
+      ∀ t, EvolvesAt exampleChain (fun s => (x s).1) (fun s => (x s).2) t :=
+  existsUnique_evolution exampleChain (q, p)
+
+/-- The four-cycle pulse now has an actual trajectory satisfying the wave law. -/
+example (t : ℝ) (v : Fin 4) :
+    let x := VertexEdge.evolution network (pulse, 0)
+    deriv (deriv (fun s => (x s).1 v)) t + networkLaplacian network (x t).1 v = 0 := by
+  let y := VertexEdge.evolution network (pulse, 0)
+  exact VertexEdge.wave_equation network (fun s => (y s).1) (fun s => (y s).2)
+    (evolution_evolvesAt network (pulse, 0)) t v
+
 end VertexEdgeRegression
