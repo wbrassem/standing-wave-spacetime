@@ -726,3 +726,27 @@ example (t : ℝ) (v : Fin 4) :
     (evolution_evolvesAt network (pulse, 0)) t v
 
 end VertexEdgeRegression
+
+section ImmediateResponseRegression
+
+open StandingWave.FourVertexCycle
+
+/-- At unit edge length and unit proposed speed, vertex 1 responds before time 1. -/
+example : ∃ t : ℝ, 0 < t ∧ t < 1 ∧ 0 < (VertexEdge.evolution network (pulse, 0) t).1 1 := by
+  have hadj : network.adjacent 1 0 := by norm_num [network]
+  obtain ⟨t, ht, hlt, _, hpos⟩ := VertexEdge.response_before_cone network pulse
+    (source := 0) (target := 1) (by simp [pulse]) (fun w hw => by simp [pulse, hw])
+    (by decide) hadj (length := 1) (c := 1) (deadline := 1) zero_lt_one zero_lt_one zero_lt_one
+  exact ⟨t, ht, hlt, hpos⟩
+
+/-- Every proposed positive constant speed fails on the wraparound edge. -/
+example (c : ℝ) (hc : 0 < c) :
+    ¬ (∀ t : ℝ, 0 < t → c * t < 1 → (VertexEdge.evolution network (pulse, 0) t).1 3 = 0) := by
+  intro h
+  have hadj : network.adjacent 3 0 := by norm_num [network]
+  obtain ⟨t, ht, _, hct, hpos⟩ := VertexEdge.response_before_cone network pulse
+    (source := 0) (target := 3) (by simp [pulse]) (fun w hw => by simp [pulse, hw])
+    (by decide) hadj (length := 1) (deadline := 1) zero_lt_one hc zero_lt_one
+  exact hpos.ne' (h t ht hct)
+
+end ImmediateResponseRegression
