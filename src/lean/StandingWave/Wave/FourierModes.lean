@@ -44,8 +44,8 @@ theorem phaseStep_period (k : Fin N) : phaseStep k ^ N = 1 := by
   have hc := congrArg Complex.ofReal ha
   push_cast at hc
   unfold phaseStep
-  rw [← Complex.exp_nat_mul, ← mul_assoc, hc, mul_assoc,
-    Complex.exp_nat_mul, Complex.exp_two_pi_mul_I, one_pow]
+  rw [← Complex.exp_natCast_mul, ← mul_assoc, hc, mul_assoc,
+    Complex.exp_natCast_mul, Complex.exp_two_pi_mul_I, one_pow]
 
 /-- No spatial mode vanishes at any vertex. -/
 theorem fourierMode_ne_zero (k v : Fin N) : fourierMode k v ≠ 0 :=

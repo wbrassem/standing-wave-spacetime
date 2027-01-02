@@ -121,8 +121,8 @@ theorem mixing_path_state_after_succ
     (i : Fin n) :
     mixing_path_state_after network path X i.succ =
       apply_admissible_event network
-        (mixing_path_event network path i).1
-        (mixing_path_event network path i).2
+        (mixing_path_event network path i).val
+        (mixing_path_event network path i).property
         (mixing_path_state_after network path X i.castSucc) := by
   let H : EventHistory network :=
     mixing_path_history network path
@@ -140,8 +140,8 @@ theorem mixing_path_state_after_succ
   change
     execute_history network (H.take (i.val + 1)) X =
       apply_admissible_event network
-        (mixing_path_event network path i).1
-        (mixing_path_event network path i).2
+        (mixing_path_event network path i).val
+        (mixing_path_event network path i).property
         (execute_history network (H.take i.val) X)
   rw [htake, execute_history_append]
   rfl
@@ -179,8 +179,8 @@ theorem mixing_path_state_after_succ_later
   rw [mixing_path_state_after_succ]
   apply apply_admissible_event_other
     network
-    (mixing_path_event network path i).1
-    (mixing_path_event network path i).2
+    (mixing_path_event network path i).val
+    (mixing_path_event network path i).property
     (mixing_path_state_after network path X i.castSucc)
     (path.vertex j)
   · change path.vertex j ≠ path.vertex i.castSucc

@@ -1331,8 +1331,8 @@ are mutually inverse.
 def so2_to_rotation
     (M : Matrix.specialOrthogonalGroup (Fin 2) ℝ) :
     NormalizedRotation := by
-  let A : Matrix (Fin 2) (Fin 2) ℝ := M.1
-  have h := Matrix.mem_specialOrthogonalGroup_fin_two_iff.mp M.2
+  let A : Matrix (Fin 2) (Fin 2) ℝ := M.val
+  have h := Matrix.mem_specialOrthogonalGroup_fin_two_iff.mp M.property
   refine ⟨A 0 0, A 1 0, ?_⟩
   rcases h with ⟨_, h01, hnorm⟩
   change A 0 1 = -A 1 0 at h01
@@ -1419,13 +1419,13 @@ theorem rotation_to_so2_so2_to_rotation
   apply Subtype.ext
   apply Matrix.ext
   intro i j
-  have h := Matrix.mem_specialOrthogonalGroup_fin_two_iff.mp M.2
+  have h := Matrix.mem_specialOrthogonalGroup_fin_two_iff.mp M.property
   fin_cases i <;> fin_cases j
   · rfl
-  · change -(M.1 1 0) = M.1 0 1
+  · change -(M.val 1 0) = M.val 0 1
     exact h.2.1.symm
   · rfl
-  · change M.1 0 0 = M.1 1 1
+  · change M.val 0 0 = M.val 1 1
     exact h.1
 
 /--

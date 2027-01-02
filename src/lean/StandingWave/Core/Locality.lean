@@ -766,7 +766,7 @@ def execute_history
   history.foldl
     (fun current event =>
       apply_admissible_event
-        network event.1 event.2 current)
+        network event.val event.property current)
     X
 
 /--
@@ -796,7 +796,7 @@ theorem execute_history_cons
     execute_history network (event :: history) X =
       execute_history network history
         (apply_admissible_event
-          network event.1 event.2 X) := by
+          network event.val event.property X) := by
   rfl
 
 /--
@@ -824,7 +824,7 @@ def DisjointAdmissibleEvents
     {V : Type*}
     {network : OscillatorNetwork V}
     (e₁ e₂ : AdmissibleEvent network) : Prop :=
-  DisjointLocalEvents e₁.1 e₂.1
+  DisjointLocalEvents e₁.val e₂.val
 
 /--
 Swapping two consecutive disjoint admissible events
@@ -844,12 +844,12 @@ theorem execute_history_swap_disjoint
     execute_history network [e₁, e₂] X =
       execute_history network [e₂, e₁] X := by
   change
-    apply_admissible_event network e₂.1 e₂.2
-        (apply_admissible_event network e₁.1 e₁.2 X) =
-      apply_admissible_event network e₁.1 e₁.2
-        (apply_admissible_event network e₂.1 e₂.2 X)
+    apply_admissible_event network e₂.val e₂.property
+        (apply_admissible_event network e₁.val e₁.property X) =
+      apply_admissible_event network e₁.val e₁.property
+        (apply_admissible_event network e₂.val e₂.property X)
   exact apply_admissible_events_comm_of_disjoint
-    network e₁.1 e₂.1 e₁.2 e₂.2 hd X
+    network e₁.val e₂.val e₁.property e₂.property hd X
 
 /--
 Swapping consecutive disjoint events anywhere within
@@ -1550,13 +1550,18 @@ theorem swap_after_prefix_index_equiv_val
     (i : Fin (P ++ (a :: b :: S)).length) :
     (swap_after_prefix_index_equiv P a b S i).val =
       adjacent_index P.length i.val := by
+  have hlen : (P ++ (a :: b :: S)).length = (P ++ (b :: a :: S)).length := by
+    simp
+  have hk : P.length + 1 < (P ++ (a :: b :: S)).length := by
+    simp only [List.length_append, List.length_cons]
+    omega
   unfold swap_after_prefix_index_equiv
   change
-    ((Fin.castOrderIso _)
-      (adjacent_occurrence_swap _ _ _ i)).val =
+    ((Fin.castOrderIso hlen)
+      (adjacent_occurrence_swap _ P.length hk i)).val =
       adjacent_index P.length i.val
   rw [Fin.coe_orderIso_apply]
-  exact adjacent_occurrence_swap_val _ _ _ i
+  exact adjacent_occurrence_swap_val _ P.length hk i
 
 /--
 The occurrence-index equivalence for an adjacent swap
