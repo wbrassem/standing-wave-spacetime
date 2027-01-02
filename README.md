@@ -5,14 +5,25 @@ This repository contains the LaTeX source, figures, and simulation code for the 
 Wayne Brassem developed this project in collaboration with OpenAI ChatGPT.
 [Read the author’s account of the collaboration](AI_COLLABORATION.md).
 
-The [StandingWave Lean library](src/lean/README.md) studies finite oscillator networks.
-It proves convergence of midpoint updates to continuous evolution and gives a
-[four-vertex counterexample](src/lean/StandingWave/Examples/FourVertexCycle.lean)
-to exact agreement with the scalar graph wave equation. These results concern
-the mathematical model. The physical hypotheses in the paper require separate tests.
-The library has its own [build instructions](src/lean/README.md#build-and-check)
-and [license](src/lean/LICENSE). From `src/lean`, run `python scripts/check_project.py`
-to check module approval, build the library, verify examples and audit axiom dependencies.
+## What the Lean proofs establish
+
+The [StandingWave library](src/lean/README.md) compares two ways to evolve
+fields on a finite network in continuous time. For oscillators at vertices,
+midpoint updates converge to the continuous solution, yet a
+[four-vertex ring](src/lean/StandingWave/Examples/FourVertexCycle.lean)
+shows that the solution can fail to obey the graph wave equation.
+Giving the edges their own field recovers that equation exactly.
+
+How quickly does a pulse travel? A [neighbor responds](src/lean/StandingWave/Wave/ImmediateResponse.lean)
+arbitrarily soon. Transferring the **entire state** takes a positive time
+on a single edge. On a path of three vertices the state can come arbitrarily
+close to the reflected pulse without ever reaching it. These results test
+the model's assumptions. They leave the physical nature of space and time open.
+
+See the [build instructions](src/lean/README.md#build-and-check)
+and [Lean license](src/lean/LICENSE). From `src/lean`, run
+`python scripts/check_project.py` to check imports, run regression tests,
+build the library, verify examples and audit axiom dependencies.
 
 ---
 
@@ -47,7 +58,7 @@ This produces `build/standing_wave.pdf` just like the command line method.
 ## 📂 Directory Structure
 
 - `src/`  
-  Python source code, virtual environment, and LaTeX source (`standing_wave.tex`, `references.bib`).
+  Lean library (`src/lean/`), Python source code, virtual environment, and LaTeX source (`standing_wave.tex`, `references.bib`).
   
   The python file is used for generating the complete video showing the formation of the Black Surface from flat space and for exporting a set of individual frames used in the PDF output.
 

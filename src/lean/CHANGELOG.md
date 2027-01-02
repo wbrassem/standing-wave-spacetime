@@ -1,5 +1,35 @@
 # StandingWave release notes
 
+## 0.4.0 — Discrete Spatial Networks and Continuous Wave Evolution
+
+A field on the edges lets the vertex field obey the graph wave equation
+exactly. The resulting evolution separates three questions about propagation.
+
+- **How fast do long waves travel?** On a periodic chain, Fourier modes
+  give different dispersion curves for the tuned oscillator and the graph
+  wave. As the spatial angle approaches zero from above, phase and group
+  velocities tend to zero for the oscillator and one for the graph wave
+  in normalized units.
+- **When does a neighbor respond?** Starting from a unit vertex pulse
+  with zero edge field, every distinct neighbor responds at arbitrarily
+  small positive times. This rules out a strict finite propagation speed
+  across a positive-length edge for these dynamics. Whether other
+  evolution laws can enforce a finite speed remains open here.
+- **When does the whole state arrive?** On a single edge, the first
+  complete transfer takes a positive time determined by the common rate.
+  On a three-vertex path, the two frequencies have an irrational ratio.
+  The full state approaches the reflected pulse along an explicit sequence
+  of times but never reaches it.
+
+The [vertex-edge evolution](README.md#a-wave-generator-on-vertices-and-edges)
+has a unique global solution for every initial state on a finite network.
+It preserves the sum of the vertex field and the quadratic magnitude of
+the combined vertex and edge fields.
+
+Lean and mathlib move from v4.35.0-rc4 to v4.37.1. The
+[project checks](README.md#build-and-check) now report elapsed time for
+each stage and the full run.
+
 ## 0.3.1 — Project checks and axiom auditing
 
 - Run `python scripts/check_project.py` for the six checks described in the
