@@ -772,3 +772,20 @@ example (d : ℝ) : d / transferTime (1 / 2) = (d / transferTime 1) / 2 := by
   ring
 
 end TwoVertexTransferRegression
+
+section ThreeVertexTransferRegression
+
+/-- The same rate and time give different transfer outcomes on the two graphs. -/
+example (κ : ℝ) (hκ : 0 < κ) :
+    TwoVertexTransfer.trajectory κ (TwoVertexTransfer.transferTime κ) =
+        TwoVertexTransfer.localized 1 ∧
+    ThreeVertexTransfer.trajectory κ (TwoVertexTransfer.transferTime κ) ≠
+        ThreeVertexTransfer.localized 2 :=
+  ⟨TwoVertexTransfer.complete_transfer hκ, ThreeVertexTransfer.no_complete_transfer _ _⟩
+
+/-- Waiting longer cannot restore exact transfer, even at the vertex alone. -/
+example (κ : ℝ) : ¬ ∃ t : ℝ, (ThreeVertexTransfer.trajectory κ t).1 2 = 1 := by
+  rintro ⟨t, ht⟩
+  exact (ThreeVertexTransfer.endpoint_lt_one κ t).ne ht
+
+end ThreeVertexTransferRegression

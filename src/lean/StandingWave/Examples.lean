@@ -9,6 +9,7 @@ import StandingWave.Examples.ThreeVertexInterference
 import StandingWave.Examples.ThreeVertexComparison
 import StandingWave.Examples.ThreeVertexDiscriminant
 import StandingWave.Examples.ThreeVertexReadout
+import StandingWave.Examples.ThreeVertexTransfer
 import StandingWave.Examples.TwoVertexComparison
 import StandingWave.Examples.TwoVertexMagnitudes
 import StandingWave.Examples.TwoVertexSubdivision
