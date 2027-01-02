@@ -12,6 +12,7 @@ import StandingWave.Examples.ThreeVertexReadout
 import StandingWave.Examples.TwoVertexComparison
 import StandingWave.Examples.TwoVertexMagnitudes
 import StandingWave.Examples.TwoVertexSubdivision
+import StandingWave.Examples.TwoVertexTransfer
 import StandingWave.Examples.FourVertexCycle
 
 -- Developed in collaboration with OpenAI ChatGPT.

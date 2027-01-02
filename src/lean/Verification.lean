@@ -750,3 +750,25 @@ example (c : ℝ) (hc : 0 < c) :
   exact hpos.ne' (h t ht hct)
 
 end ImmediateResponseRegression
+
+section TwoVertexTransferRegression
+
+open StandingWave.TwoVertexTransfer
+
+/-- The unit-rate trajectory reaches the reflected pulse for the first time. -/
+example : IsLeast {t : ℝ | 0 < t ∧ trajectory 1 t = localized 1}
+    (Real.pi / Real.sqrt 2) := by
+  simpa only [transferTime, mul_one] using first_transfer (κ := 1) zero_lt_one
+
+/-- Halving the rate doubles the time to complete transfer. -/
+example : transferTime (1 / 2) = 2 * transferTime 1 := by
+  rw [transferTime, transferTime, mul_one, mul_one_div, div_eq_mul_inv Real.pi,
+    div_eq_mul_inv (Real.sqrt 2), mul_inv_rev, inv_inv]
+  ring
+
+/-- On a fixed edge, halving the rate halves the completion speed. -/
+example (d : ℝ) : d / transferTime (1 / 2) = (d / transferTime 1) / 2 := by
+  rw [transfer_speed d (by norm_num : (0 : ℝ) < 1 / 2), transfer_speed d zero_lt_one]
+  ring
+
+end TwoVertexTransferRegression
