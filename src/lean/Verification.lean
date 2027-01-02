@@ -789,3 +789,18 @@ example (κ : ℝ) : ¬ ∃ t : ℝ, (ThreeVertexTransfer.trajectory κ t).1 2 =
   exact (ThreeVertexTransfer.endpoint_lt_one κ t).ne ht
 
 end ThreeVertexTransferRegression
+
+section ThreeVertexApproximationRegression
+
+open StandingWave.ThreeVertexTransfer
+
+/-- The first two improved approximations occur at odd slow half-turn counts 15 and 209. -/
+example : (turns 1).1 = 7 ∧ (turns 2).1 = 104 := by decide
+
+/-- The same witness beats the tolerance and still fails exact transfer. -/
+example (κ ε : ℝ) (hκ : 0 < κ) (hε : 0 < ε) :
+    ∃ t : ℝ, 0 < t ∧ transferError κ t < ε ∧ trajectory κ t ≠ localized 2 := by
+  obtain ⟨t, ht, _, hclose⟩ := arbitrarily_close hκ hε
+  exact ⟨t, ht, hclose, no_complete_transfer κ t⟩
+
+end ThreeVertexApproximationRegression
